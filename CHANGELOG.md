@@ -20,6 +20,8 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
   rulings they sat beside are kept.
 - The standard's ten part headings and their sections moved down one level, so the file has a single
   top-level heading (the title). No wording, rule id or anchor changed.
+- The release scripts, the release and source-watch workflows and the git hooks are re-copied from
+  the article template. They produce the same Release title and body as before from the same entry.
 
 **Added**
 
