@@ -52,7 +52,7 @@ knowledge_base:
   code_guidelines:
     # Off, on the owner's law of 2026-10-08 (the header above): since 2026-10-05 CodeRabbit reads a SKILL.md at skills/<name>/
     # in the repository root as an Agent Skill code guideline, so the product under review becomes the reviewer's own rule
-    # (14 pull requests in the org list one, UMB3-066). filePatterns can only add patterns, never drop a default, so this
+    # (14 pull requests in the org list one). filePatterns can only add patterns, never drop a default, so this
     # switch is the only way to stop it (docs.coderabbit.ai/knowledge-base/code-guidelines, read 2026-10-21).
     enabled: false
 reviews:
@@ -86,7 +86,7 @@ reviews:
   path_filters:
     - "!LICENSE"
     - "!licence.md"
-    - "!tools/LICENSE"
+    - "!scripts/LICENSE"
     # SUMMARY.md's form is written by GitBook's Git Sync (the zone's two-faces rule 3).
     - "!SUMMARY.md"
     # SVG and image files.

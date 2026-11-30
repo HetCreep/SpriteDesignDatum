@@ -21,12 +21,12 @@ different licences.
   Every markdown file, this LICENSE, CITATION.cff, and any prose added
   later. The standard and everything written around it.
 
-  THE TOOLING — MIT (see tools/LICENSE).
-  tools/ and .github/workflows/. The checker, the source watch, and the
+  THE TOOLING — Apache-2.0 (see scripts/LICENSE).
+  scripts/, tools/, .githooks/ and .github/workflows/. The checker, the source watch, the git gate, and the
   workflows that run them. The repository's configuration files belong here
   too: the files that set up git, the formatter, the site and the funding
-  link (today .gitbook.yaml, .prettierrc.json, .prettierignore, .gitignore
-  and .github/FUNDING.yml). They make the tooling and the site run, and they
+  link (today .gitbook.yaml, .prettierrc.json, .prettierignore, .gitignore,
+  .gitattributes, .coderabbit.yaml and .github/FUNDING.yml). They make the tooling and the site run, and they
   carry nothing of the document.
 
   The split is deliberate. Restricting the DOCUMENT is the point of this

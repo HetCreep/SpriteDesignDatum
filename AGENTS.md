@@ -47,7 +47,7 @@ worse than producing none, because a plausible number gets adopted.
 
 4. **Content keeps whatever Unicode normalization form it already carries—NFC if it is composed at
    all, and never NFKC/NFKD.** <!-- coalmine: verified 2026-09-02 · exemplar UAX #15 §1.2
-   (unicode.org/reports/tr15/), conformed via TheColliery/.claude/rules/ecc/node/runtime.md:63 ·
+   (unicode.org/reports/tr15/) ·
    revalidate 90d --> This is a FORMAL STANDARD's own rule, not a house invention—UAX #15 §1.2:
    _"Normalization Forms KC and KD must **not** be blindly applied to arbitrary text... they may
    remove distinctions that are important to the semantics of the text."_ This document is

@@ -22,6 +22,20 @@ scratchpad/
 # lives only in one clone is lost with the clone, so the line is here.
 PUBLISHING.md
 
+# The house's machine-local governance: a room's own working rules and memory for whoever maintains it with an AI agent.
+# They are never part of the published standard, and a new public article room must not be one `git add -A` from committing them.
+# THE ONE EXCEPTION: a room that SHIPS an AGENTS.md written for its readers' agents (SpriteDesignDatum does) un-ignores AGENTS.md with a `!AGENTS.md` line in its own .gitignore and names that divergence there.
+# CLAUDE.md and MEMORY.md stay ignored in every room.
+CLAUDE.md
+AGENTS.md
+MEMORY.md
+# Named divergence from the article template, the exception it names: this repository SHIPS AGENTS.md, the standard's
+# own instructions to a reader's AI agent, published on purpose, so it is un-ignored here. CLAUDE.md stays on the
+# template's ignore list and is also tracked on purpose: its one line includes AGENTS.md for a reader's Claude Code
+# session, and git keeps tracking a file that was committed before the ignore line. This room's own working rules
+# live under CLAUDE.local.md and .claude/, which can never collide with the shipped pair.
+!AGENTS.md
+
 # Named divergence from the article template: this repo also ignores editor and operating-system
 # files. They predate the template shape here, and none of them is ever part of the published doc.
 .DS_Store
