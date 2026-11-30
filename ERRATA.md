@@ -310,7 +310,7 @@ re-cut on "would a wrong value be a bug" rather than "did you measure it"; and w
 | field        | value                                                                                             |
 | ------------ | ------------------------------------------------------------------------------------------------- |
 | **state**    | **corrected in 2.0.3**—the owner ruled the row's story be rewritten, 2026-09-05; the number stays |
-| **reported** | 2026-09-25, while applying the owner's ruling (queue row ARK-045 c), against primary sources      |
+| **reported** | 2026-09-25, while applying the owner's ruling, against primary sources                            |
 | **found in** | 2.0.2 (earlier versions were not checked)                                                         |
 | **location** | `SPRITE-DESIGN-DATUM.md:712`—the tolerance register, under _Tool default_                         |
 | **kind**     | **over-general scope**, correct number                                                            |

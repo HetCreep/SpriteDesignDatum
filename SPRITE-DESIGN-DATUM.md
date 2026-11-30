@@ -172,11 +172,11 @@ Every value is filed under **who locks it**, and that is the whole point.
 
 <a id="layer-a-locked-by-specification-not-by-us"></a>
 
-# Layer A—locked by specification, not by us
+## Layer A—locked by specification, not by us
 
 <a id="A1"></a>
 
-## A1 · Aspect ratio belongs to geometry, not to the file
+### A1 · Aspect ratio belongs to geometry, not to the file
 
 **Correct wording:** UV coordinates **carry no aspect-ratio information**, therefore aspect must be
 carried by geometry.
@@ -207,7 +207,7 @@ from the other direction.
 
 <a id="A2"></a>
 
-## A2 · Power-of-two and NPOT—a recommendation, not a requirement
+### A2 · Power-of-two and NPOT—a recommendation, not a requirement
 
 Power-of-two dimensions are recommended by every engine and required by none on a modern target.
 
@@ -237,7 +237,7 @@ It returns in full the day a render target regresses to WebGL1.
 
 <a id="A3"></a>
 
-## A3 · Block compression—no divisibility requirement
+### A3 · Block compression—no divisibility requirement
 
 > **This is where an earlier edition was most seriously wrong.** It asserted that ASTC requires the
 > texture dimensions to be a multiple of the block size, built a divisibility table on that
@@ -265,11 +265,11 @@ rather than trusted from this page.**
 
 <a id="layer-a-port-variables-that-appear-when-a-device-target-is-chosen"></a>
 
-# Layer A-port—variables that appear when a device target is chosen
+## Layer A-port—variables that appear when a device target is chosen
 
 <a id="P1"></a>
 
-## P1 · RAM ceiling
+### P1 · RAM ceiling
 
 Compute the decode ceiling as `frames × width × height × 4` bytes (RGBA8). State it as a
 **theoretical ceiling**, never as measured usage—browsers evict decoded bitmaps, and nothing on the
@@ -281,7 +281,7 @@ count, and an eviction policy the page cannot see.
 
 <a id="P2"></a>
 
-## P2 · Resolution floor
+### P2 · Resolution floor
 
 Compute the required device pixels as `CSS box width × devicePixelRatio`, and compare against the
 source width **for the state actually on screen**—a project with different canvases per animation
@@ -299,7 +299,7 @@ for this class of art, and at least one engine ships a floor() to prevent them.
 
 <a id="P3"></a>
 
-## P3 · Render target
+### P3 · Render target
 
 A WebView port to a target [L3](#L3) lists (Capacitor / Cordova) keeps the same renderer and the
 same contract; the standard makes no claim for any other WebView host. A native-engine port changes
@@ -310,13 +310,13 @@ already expects a pivot/offset per sprite.
 
 <a id="the-locked-rules-l1-to-l4"></a>
 
-# The locked rules—L1 to L4
+## The locked rules—L1 to L4
 
 > **What is locked is the mechanism, never a project's numbers.**
 
 <a id="L1"></a>
 
-## L1 · Aspect ownership
+### L1 · Aspect ownership
 
 Any consumer that pins an aspect ratio must (a) be fed matching art, or (b) compensate explicitly
 with a comment naming the source canvas. **Every pinned aspect number must state its provenance.**
@@ -326,7 +326,7 @@ unexplained has met half of L1.
 
 <a id="L2"></a>
 
-## L2 · Crop for one consumer, record it, and walk every other consumer
+### L2 · Crop for one consumer, record it, and walk every other consumer
 
 Cropping or resizing shipped art obliges two things in the **same** commit:
 
@@ -350,7 +350,7 @@ invisible until the animation plays.
 
 <a id="L3"></a>
 
-## L3 · The contract carries across platforms unchanged
+### L3 · The contract carries across platforms unchanged
 
 | target                         | L1                  | L2                                           |
 | ------------------------------ | ------------------- | -------------------------------------------- |
@@ -363,7 +363,7 @@ always 0–1" (see A1).
 
 <a id="L4"></a>
 
-## L4 · Stores govern texture FORMAT and non-texture asset GEOMETRY
+### L4 · Stores govern texture FORMAT and non-texture asset GEOMETRY
 
 **Textures.** No store publishes a dimension or aspect requirement for in-app textures. What a store
 governs is the delivered **format**, and there is one hard failure worth stating plainly: an Android
@@ -385,11 +385,11 @@ See the tolerance register below for the published numbers.
 
 <a id="layer-b-ext-external-conventions-adoptable-with-citation"></a>
 
-# Layer B-ext—external conventions, adoptable with citation
+## Layer B-ext—external conventions, adoptable with citation
 
 <a id="E1"></a>
 
-## E1 · Bottom-centre anchor, on the feet
+### E1 · Bottom-centre anchor, on the feet
 
 For a project that sorts sprites by their ground position, the anchor belongs at the horizontal
 centre of the bottom edge, on the feet.
@@ -415,7 +415,7 @@ position is already relying on this convention whether or not it wrote it down.
 
 <a id="E2"></a>
 
-## E2 · The anchor must survive trimming
+### E2 · The anchor must survive trimming
 
 Whatever anchor a project adopts, it must be expressed in a frame of reference that trimming cannot
 move—i.e. relative to the untrimmed source rect, not to the trimmed bounding box. This is the
@@ -425,7 +425,7 @@ mechanical half of L2 and the reason `sourceSize`-style metadata exists at all.
 
 <a id="E3"></a>
 
-## E3 · World size is DERIVED from texture pixels, never hand-authored
+### E3 · World size is DERIVED from texture pixels, never hand-authored
 
 A sprite drawn into a 3D scene—a billboard, a camera-facing quad, a textured plane—must take its
 world dimensions from a stated conversion between texture pixels and world units, declared **per
@@ -464,7 +464,7 @@ Both are recovered by measuring the project's own corpus, once, per family—not
 
 <a id="layer-b-locked-by-the-adopting-project-s-own-measurement"></a>
 
-# Layer B—locked by the adopting project's own measurement
+## Layer B—locked by the adopting project's own measurement
 
 **No external standard fixes a sprite canvas in pixels.** The sweep checked engine importers, atlas
 packers, store requirements, community sprite standards, and graphics API specifications; the only
@@ -512,7 +512,7 @@ whether a number can be read back.
 
 <a id="layer-c-locked-by-nobody"></a>
 
-# Layer C—locked by nobody
+## Layer C—locked by nobody
 
 Values in this layer are legitimate, are chosen by the project, and **must never be quoted as
 specification**. A project's conformance document lists its own; the classes that always land here
@@ -531,7 +531,7 @@ registers are not a hierarchy—they answer different questions.
 
 <a id="the-anchor-tolerance-register-measured-from-external-corpora"></a>
 
-# The anchor tolerance register—measured from external corpora
+## The anchor tolerance register—measured from external corpora
 
 **These are the numbers nobody publishes.** The sweep confirmed that no tool publishes a cross-frame
 anchor tolerance, and gave the structural reason: no tool stores a per-frame anchor it could
@@ -544,7 +544,7 @@ That makes this a fourth class of evidence, distinct from the three below it:
 
 <a id="method-stated-so-the-numbers-can-be-checked-not-trusted"></a>
 
-## Method—stated so the numbers can be checked, not trusted
+### Method—stated so the numbers can be checked, not trusted
 
 ```
 instrument      alpha threshold 8; foot band = the bottom 3.75% of character height
@@ -563,7 +563,7 @@ right-facing one.
 
 <a id="does-the-tolerance-scale-with-character-size-measured-and-no"></a>
 
-## Does the tolerance scale with character size?—measured, and no
+### Does the tolerance scale with character size?—measured, and no
 
 Tested by building the ceiling from external corpora only (n=314 sets, character heights 24–82 px)
 and scoring a separate body of art against it (n=28 sets, character heights 163–566 px). Building
@@ -585,7 +585,7 @@ is—the error is bounded by the precision of the hand and the tool, not by the 
 
 <a id="the-base"></a>
 
-## The base
+### The base
 
 ```
 alignment error       base = 1 px, ABSOLUTE, does not scale with character height
@@ -623,7 +623,7 @@ that half of good work already fails is not a spec.
 
 <a id="provenance-and-limits-of-these-numbers"></a>
 
-## Provenance and limits of these numbers
+### Provenance and limits of these numbers
 
 ```
 corpora         Universal LPC Spritesheet (Liberated Pixel Cup)
@@ -661,7 +661,7 @@ re-derivation.
 
 <a id="the-tolerance-register-published-external-values"></a>
 
-# The tolerance register—published external values
+## The tolerance register—published external values
 
 Every row carries its source and its strength. **Read the strength column before using a number**: a
 tool default is a considered choice by one vendor, not a rule, and this register keeps them apart
@@ -669,7 +669,7 @@ deliberately.
 
 <a id="hard-a-gatekeeper-or-an-api-rejects-violations"></a>
 
-## Hard—the violating result cannot exist
+### Hard—the violating result cannot exist
 
 | quantity                           | value                                                                                                                                                              | source                                                            |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
@@ -693,7 +693,7 @@ expressed as a range rather than a point, by a gatekeeper that enforces it.
 
 <a id="recommendation-documented-cost-no-rejection"></a>
 
-## Recommendation—documented cost, no rejection
+### Recommendation—documented cost, no rejection
 
 | quantity                | guidance                                                                                                                                | source                                  |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
@@ -703,7 +703,7 @@ expressed as a range rather than a point, by a gatekeeper that enforces it.
 
 <a id="tool-default-one-vendor-s-considered-choice-cited-as-such"></a>
 
-## Tool default—one vendor's considered choice, cited as such
+### Tool default—one vendor's considered choice, cited as such
 
 | quantity                             | value                   | source                       |
 | ------------------------------------ | ----------------------- | ---------------------------- |
@@ -726,7 +726,7 @@ makes no claim about it.
 
 <a id="derived-arithmetic-a-consequence-of-a-real-specification"></a>
 
-## Derived arithmetic—a consequence of a real specification
+### Derived arithmetic—a consequence of a real specification
 
 | quantity              | derivation                                                                                                                                                                                                                                                                                                                                      |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -739,7 +739,7 @@ makes no claim about it.
 
 <a id="the-unbounded-register-quantities-with-no-published-external-value"></a>
 
-# The unbounded register—quantities with no published external value
+## The unbounded register—quantities with no published external value
 
 **This half of the document is as load-bearing as the tolerance register, and it is the honest
 answer to "why not just use the international number?".** For each class below, the sweep looked and
@@ -764,7 +764,7 @@ found nothing—and in most cases can say why nothing exists.
 
 <a id="known-coverage-gap-in-this-register"></a>
 
-## Known coverage gap in this register
+### Known coverage gap in this register
 
 **Not one web-platform source appears in it.** Every finding above is a native engine, a desktop
 atlas packer, a Direct3D page, a container specification, or a store listing. A project rendering
@@ -776,7 +776,7 @@ concerning `devicePixelRatio`, CSS box sizing, `object-fit` behaviour, or browse
 
 <a id="conformance"></a>
 
-# Conformance
+## Conformance
 
 A project bound by this document maintains a **conformance record** of its own—one file, living in
 that project, which for **every** slot above states the project's chosen value, its provenance, and

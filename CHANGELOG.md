@@ -16,6 +16,10 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
   granted for `tools/`, the workflows and the configuration files. Versions published before this
   change keep the licences they carried (MIT for the files that `tools/LICENSE` named). The
   document's licence is unchanged.
+- Two internal tracker references were removed from `ERRATA.md` and `SOURCES.md`; the dates and
+  rulings they sat beside are kept.
+- The standard's ten part headings and their sections moved down one level, so the file has a single
+  top-level heading (the title). No wording, rule id or anchor changed.
 
 **Added**
 

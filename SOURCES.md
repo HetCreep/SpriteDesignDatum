@@ -194,15 +194,15 @@ S-038 open residual: this row cites Unity's Sprite Atlas reference page, last re
 row, and the sweeps in `REVALIDATION.md`). Whether a Sprite Atlas V2 asset shares the 4 px default
 is not on that page and is not verified anywhere in this repository.
 
-**S-041 RESOLVED (2026-09-25, ARK-045 c).** The locator is Godot's `TileSetAtlasSource` class
-reference, property `use_texture_padding`: `bool use_texture_padding = true` (Godot 4.7, the
-`stable` documentation branch), described as "If `true`, generates an internal texture with an
-additional one pixel padding around each tile." The 4.0 class reference carries the same property,
-default and wording, which is why the row says 4.x. That is a documented, default-on 1 px, so the
-standard's number holds; the row is scoped to Godot's TileSet atlas, and the standard's row now says
-so. It is not an engine-wide claim: Godot's generic sprite-sheet importer,
-`ResourceImporterTextureAtlas`, documents no padding property. The two history paragraphs below stay
-as the record of the earlier pass, which searched that importer and found nothing.
+**S-041 RESOLVED (2026-09-25).** The locator is Godot's `TileSetAtlasSource` class reference,
+property `use_texture_padding`: `bool use_texture_padding = true` (Godot 4.7, the `stable`
+documentation branch), described as "If `true`, generates an internal texture with an additional one
+pixel padding around each tile." The 4.0 class reference carries the same property, default and
+wording, which is why the row says 4.x. That is a documented, default-on 1 px, so the standard's
+number holds; the row is scoped to Godot's TileSet atlas, and the standard's row now says so. It is
+not an engine-wide claim: Godot's generic sprite-sheet importer, `ResourceImporterTextureAtlas`,
+documents no padding property. The two history paragraphs below stay as the record of the earlier
+pass, which searched that importer and found nothing.
 
 History—⚠️ **INCONSISTENCY, flagged not resolved (2026-09-03 re-derivation; resolved above).** The
 standard now prints a Godot row at line 712 ("Atlas padding · 1 px · Godot") in the same table this
