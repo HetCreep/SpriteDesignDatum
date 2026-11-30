@@ -1,8 +1,8 @@
-# CodeRabbit configuration for the article repo kind (BB-82, owner 2026-10-08), DERIVED from the published-code canon, never retyped:
+# CodeRabbit configuration for the article repo kind, DERIVED from the published-code canon, never retyped:
 # the hooks and scripts/** blocks are dropped (an article repository ships no hooks and no scripts of its own beyond the parity-held scanner copies, which keep their block);
 # the doc, workflow and scanner blocks and the knowledge_base block are the canon's, byte for byte (scripts/template-workflows.test.mjs holds that).
 #
-# CodeRabbit configuration for the published-code repo kind (AR-46, owner-signed 2026-09-21).
+# CodeRabbit configuration for the published-code repo kind.
 #
 # It carries two things and only two:
 #   1. reviews.profile: assertive -- a MEASURED TRIAL against the organization's Chill profile, to be
@@ -11,7 +11,7 @@
 #   2. reviews.path_instructions that restate this org's written CONTRACTS. Each block names the
 #      document it restates. There is no tone_instructions key and no taste in any block: an
 #      instruction here may encode a contract, never a preference.
-#   3. knowledge_base: the Learnings posture (BB-82, owner 2026-10-08). Learnings stay repository-local and wait the
+#   3. knowledge_base: the Learnings posture. Learnings stay repository-local and wait the
 #      maximum approval delay, so the owner approves or rejects each one in the dashboard before it applies. The
 #      knowledge-base switch itself (data retention) is the organization's dashboard setting and the owner's click;
 #      this file never flips it, so opt_out is not set here (a private repository sets opt_out: true in its own file).
@@ -59,7 +59,7 @@ reviews:
   profile: assertive
   # Findings are read by people and pressed through Fix comments; the extra AI-agent prompt block in each comment adds nothing here.
   enable_prompt_for_ai_agents: false
-  # Slop detection posts an automatic public label on an outsider's pull request; the conduct rule answers an outsider through a person first (CoalBoard D4, kept off when the owner asked).
+  # Slop detection posts an automatic public label on an outsider's pull request; the conduct rule answers an outsider through a person first (kept off when the owner asked).
   slop_detection:
     enabled: false
   auto_approvals:

@@ -43,10 +43,10 @@
 
 # SPRITE DESIGN DATUM
 
-> **Version 2.0.5** · first published 2026-08-11 · © 2026 HetCreep
+> **Version 2.0.6** · first published 2026-08-11 · © 2026 HetCreep
 >
 > **Cite this at**
-> `https://github.com/HetCreep/SpriteDesignDatum/blob/v2.0.5/SPRITE-DESIGN-DATUM.md`—the file at a
+> `https://github.com/HetCreep/SpriteDesignDatum/blob/v2.0.6/SPRITE-DESIGN-DATUM.md`—the file at a
 > signed tag. Rule ids resolve as anchors there: append `#L1`, `#E3`, `#A2`. Cite the id, never the
 > heading text, and always name the version.
 >

@@ -7,7 +7,9 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
 - **MINOR**—a rule or register entry is added; existing conforming work still conforms.
 - **PATCH**—wording, citations, corrections that do not move a value.
 
-## [Unreleased]
+## [2.0.6] - 2026-12-01
+
+Code under one Apache-2.0 licence, a security policy, a single top heading
 
 **Changed**
 
@@ -21,7 +23,10 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
 - The standard's ten part headings and their sections moved down one level, so the file has a single
   top-level heading (the title). No wording, rule id or anchor changed.
 - The release scripts, the release and source-watch workflows and the git hooks are re-copied from
-  the article template. They produce the same Release title and body as before from the same entry.
+  the article template; they produce the same Release title and body as before from the same entry,
+  and their comments lose the tracker's ticket ids and name the wide-text re-read. `.gitignore`'s
+  comments take the template's wording, and the CodeRabbit configuration's header comments lose
+  their ticket ids.
 
 **Added**
 
