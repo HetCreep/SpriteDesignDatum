@@ -15,3 +15,6 @@ scripts/
 # .coderabbit.yaml starts from the org article template's CodeRabbit configuration (BB-82) and adds this repository's own
 # settings; it stays out of Prettier so its canon blocks keep the template's form, for the same reason.
 .coderabbit.yaml
+# SECURITY.md starts from the org article template (its own form, by the template sync) plus one named divergence; it stays
+# out of Prettier for the same reason as the workflows above.
+SECURITY.md

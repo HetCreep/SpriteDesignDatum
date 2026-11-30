@@ -11,7 +11,11 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
 
 **Changed**
 
-- The code (`scripts/`, `tools/`, `.githooks/`, `.github/workflows/` and the configuration files) is under one licence, Apache-2.0 (`scripts/LICENSE`), replacing the MIT licence that `tools/LICENSE` granted for `tools/`, the workflows and the configuration files. Versions published before this change keep the licences they carried (MIT for the files that `tools/LICENSE` named). The document's licence is unchanged.
+- The code (`scripts/`, `tools/`, `.githooks/`, `.github/workflows/` and the configuration files) is
+  under one licence, Apache-2.0 (`scripts/LICENSE`), replacing the MIT licence that `tools/LICENSE`
+  granted for `tools/`, the workflows and the configuration files. Versions published before this
+  change keep the licences they carried (MIT for the files that `tools/LICENSE` named). The
+  document's licence is unchanged.
 
 **Added**
 
