@@ -43,10 +43,10 @@
 
 # SPRITE DESIGN DATUM
 
-> **Version 2.0.6** · first published 2026-08-11 · © 2026 HetCreep
+> **Version 2.0.7** · first published 2026-08-11 · © 2026 HetCreep
 >
 > **Cite this at**
-> `https://github.com/HetCreep/SpriteDesignDatum/blob/v2.0.6/SPRITE-DESIGN-DATUM.md`—the file at a
+> `https://github.com/HetCreep/SpriteDesignDatum/blob/v2.0.7/SPRITE-DESIGN-DATUM.md`—the file at a
 > signed tag. Rule ids resolve as anchors there: append `#L1`, `#E3`, `#A2`. Cite the id, never the
 > heading text, and always name the version.
 >
@@ -160,13 +160,19 @@ Every value is filed under **who locks it**, and that is the whole point.
    sentence to "the spec" once.
 
 > **Provenance.** The first edition was written from one person's measurement alone. It was then
-> handed to an adversarial verification pass over every claim it made—**96 claims: 44 held, 50
-> corrected, 2 unverifiable**—and the live product was opened in a browser and measured. A second
-> sweep then went looking for published external tolerances across engine importers, atlas packers,
-> store requirements, perceptual standards, community sprite standards, and graphics API
-> specifications: **172 published values found, 72 quantities with no published source, 12
-> overclaims caught by a sceptic.** Every point where an earlier edition was wrong is annotated as
-> wrong rather than quietly deleted.
+> handed to an adversarial verification pass over every claim it made, and the live product was
+> opened in a browser and measured. A second sweep went looking for published external tolerances
+> across engine importers, atlas packers, store requirements, perceptual standards, community sprite
+> standards, and graphics API specifications. The item lists of those two rounds were not kept, so
+> their totals cannot be recounted and are not printed here. The document holds **6 correction
+> notes**, **19 values in the tolerance register** and **14 quantities in the unbounded register**.
+> A correction note is a paragraph that names an earlier edition (the Provenance paragraph left
+> out); 6 paragraphs are not 6 corrections, because one paragraph can name two errors and one
+> correction can run over two. A tolerance register value is a row with its source and its strength.
+> An unbounded register quantity is a row for which the sweep found no published external value.
+> `node tools/provenance-counts.mjs` prints the three counts and fails if either file prints a
+> different figure. Where an earlier edition was wrong, the point is annotated as wrong rather than
+> quietly deleted.
 
 ---
 

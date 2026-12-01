@@ -37,14 +37,15 @@ it. **The quoted text is the locator. The line number is a convenience.**
 
 ## Register
 
-| id              | location in `1.0.0`                          | what it is                                                                                                                                                                                                      | state                  |
-| --------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| [E-001](#e-001) | `SPRITE-DESIGN-DATUM.md:625`                 | Unreal's 8192 ceiling **requires** a `BaseDeviceProfiles.ini` change, and an oversized import is silently clamped rather than rejected                                                                          | **corrected in 1.1.0** |
-| [E-002](#e-002) | `SPRITE-DESIGN-DATUM.md:668`                 | The half-texel explanation is attributed to a page that does not contain it. The statement itself is correct                                                                                                    | **corrected in 1.1.0** |
-| [E-003](#e-003) | `SPRITE-DESIGN-DATUM.md:464-470`, `:687-694` | Layer B and the unbounded register are sorted on **two different axes**, printed as though they were one. Three quantities appear in both lists, and for two of them that is correct rather than contradictory. | **corrected in 2.0.0** |
-| [E-004](#e-004) | `SPRITE-DESIGN-DATUM.md:712` (in `2.0.2`)    | The Godot atlas-padding row reads as an engine-wide default. Godot documents 1 px padding only for the TileSet atlas (`TileSetAtlasSource`). The number is right, the scope was too wide                        | **corrected in 2.0.3** |
-| [E-005](#e-005) | `SPRITE-DESIGN-DATUM.md:304` (in `2.0.3`)    | P3 says any WebView port keeps the same renderer and contract. L3, its evidence, lists only Capacitor / Cordova. The claim was wider than the table                                                             | **corrected in 2.0.4** |
-| [E-006](#e-006) | `SPRITE-DESIGN-DATUM.md:702` (in `2.0.4`)    | The Pixel-exact rendering row names Google Play Console Help as its source. The fact is Unity 2D Pixel Perfect's; the row took the source cell of the row it replaced in 1.1.0                                  | **corrected in 2.0.5** |
+| id              | location in `1.0.0`                           | what it is                                                                                                                                                                                                      | state                  |
+| --------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| [E-001](#e-001) | `SPRITE-DESIGN-DATUM.md:625`                  | Unreal's 8192 ceiling **requires** a `BaseDeviceProfiles.ini` change, and an oversized import is silently clamped rather than rejected                                                                          | **corrected in 1.1.0** |
+| [E-002](#e-002) | `SPRITE-DESIGN-DATUM.md:668`                  | The half-texel explanation is attributed to a page that does not contain it. The statement itself is correct                                                                                                    | **corrected in 1.1.0** |
+| [E-003](#e-003) | `SPRITE-DESIGN-DATUM.md:464-470`, `:687-694`  | Layer B and the unbounded register are sorted on **two different axes**, printed as though they were one. Three quantities appear in both lists, and for two of them that is correct rather than contradictory. | **corrected in 2.0.0** |
+| [E-004](#e-004) | `SPRITE-DESIGN-DATUM.md:712` (in `2.0.2`)     | The Godot atlas-padding row reads as an engine-wide default. Godot documents 1 px padding only for the TileSet atlas (`TileSetAtlasSource`). The number is right, the scope was too wide                        | **corrected in 2.0.3** |
+| [E-005](#e-005) | `SPRITE-DESIGN-DATUM.md:304` (in `2.0.3`)     | P3 says any WebView port keeps the same renderer and contract. L3, its evidence, lists only Capacitor / Cordova. The claim was wider than the table                                                             | **corrected in 2.0.4** |
+| [E-006](#e-006) | `SPRITE-DESIGN-DATUM.md:702` (in `2.0.4`)     | The Pixel-exact rendering row names Google Play Console Help as its source. The fact is Unity 2D Pixel Perfect's; the row took the source cell of the row it replaced in 1.1.0                                  | **corrected in 2.0.5** |
+| [E-007](#e-007) | `SPRITE-DESIGN-DATUM.md:162-168` (in `2.0.6`) | The Provenance paragraph prints seven counts that no reader can recount: the lists behind them were never kept                                                                                                  | **corrected in 2.0.7** |
 
 ---
 
@@ -430,3 +431,37 @@ the removed row (S-037) and could not find the Unity citation (S-034, recorded a
 
 The row's source reads "Unity 2D Pixel Perfect 5.0" again. In `SOURCES.md`, S-034 points at the row
 and S-037 is marked as removed in 1.1.0.
+
+---
+
+<a id="e-007"></a>
+
+### E-007 · The Provenance paragraph prints seven counts that no reader can recount
+
+| field        | value                                                                                                                    |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| **state**    | **corrected in 2.0.7**—the owner ruled the counts be replaced, 2026-12-01                                                |
+| **reported** | 2026-12-01, found in review of the Provenance paragraph and ruled by the owner the same day                              |
+| **found in** | 2.0.6                                                                                                                    |
+| **location** | `SPRITE-DESIGN-DATUM.md:162-168` (the Provenance block quote), and the same figures in `README.md`, section "Provenance" |
+| **kind**     | **unrecountable figure**—a number a reader cannot reconstruct from anything the standard holds                           |
+
+**What the standard says**
+
+> … **96 claims: 44 held, 50 corrected, 2 unverifiable** … **172 published values found, 72
+> quantities with no published source, 12 overclaims caught by a sceptic.**
+
+**What is actually wrong**
+
+The seven counts describe the two verification rounds. The item lists of those rounds were never
+kept in this repository, so no reader can recount a single one of them, and the document prints
+numbers it cannot show. The standard's own rule is that a number a reader cannot reconstruct is the
+defect.
+
+**What changes in 2.0.7**
+
+The paragraph prints three figures a reader can recount from the document itself, each with the
+command that counts it: 6 correction notes, 19 values in the tolerance register and 14 quantities in
+the unbounded register (`node tools/provenance-counts.mjs`). The narrative of the two rounds stays.
+The seven counts remain in the text of `2.0.6` and in the history of `CHANGELOG.md`, which are
+frozen: a reader holding `2.0.6` finds them there.

@@ -205,60 +205,35 @@ check('LICENSE enumeration vs tracked files', (fail, note) => {
 })
 
 // ---------------------------------------------------------------------------
-// 3 - the provenance figures are duplicated verbatim across three files.
+// 3 - the provenance figures are printed in two files and counted from the standard.
 //
 // A second copy of a number is the defect this standard spends several pages
-// warning about. These copies exist anyway, so they are pinned.
+// warning about. These copies exist anyway, so they are pinned: not to each other,
+// but to a count of the document itself. tools/provenance-counts.mjs does the
+// counting and is the command the Provenance paragraphs name; this check runs it.
+// The seven figures an earlier check pinned were totals of two verification rounds
+// whose item lists were not kept. They could be compared with each other and with
+// nothing else, and they left both files in 2.0.7.
 // ---------------------------------------------------------------------------
 
-const FIGURES = {
-  claims: /(\d+)\s+claims\b/gi,
-  held: /(\d+)\s+held\b/gi,
-  corrected: /(\d+)\s+corrected\b/gi,
-  unverifiable: /(\d+)\s+unverifiable\b/gi,
-  'published values': /(\d+)\s+published values\b/gi,
-  'unsourced quantities': /(\d+)\s+quantit(?:y|ies) with no published source\b/gi,
-  overclaims: /(\d+)\s+overclaims?\b/gi,
-}
-
-check('cross-file numeric agreement', (fail, note) => {
-  const seen = {}
-  for (const doc of documents()) {
-    for (const b of blocks(doc)) {
-      for (const [key, re] of Object.entries(FIGURES)) {
-        for (const m of b.text.matchAll(re)) {
-          const hit = { n: Number(m[1]), where: `${doc}:${lineAt(b, m.index)}` }
-          if (seen[key]) seen[key].push(hit)
-          else seen[key] = [hit]
-        }
-      }
-    }
-  }
-  for (const [key, hits] of Object.entries(seen)) {
-    if (new Set(hits.map((h) => h.n)).size > 1)
-      fail(
-        hits[0].where,
-        `"${key}" disagrees across copies: ` + hits.map((h) => `${h.n} at ${h.where}`).join(', '),
-      )
-  }
-  const one = (key) => (seen[key] ? seen[key][0] : null)
-  const claims = one('claims')
-  const held = one('held')
-  const corrected = one('corrected')
-  const unver = one('unverifiable')
-  if (claims && held && corrected && unver) {
-    const sum = held.n + corrected.n + unver.n
-    if (sum !== claims.n)
-      fail(
-        claims.where,
-        `${held.n} held + ${corrected.n} corrected + ${unver.n} unverifiable = ${sum}, ` +
-          `not the ${claims.n} claims stated`,
-      )
-  } else if (Object.keys(seen).length) {
-    fail('provenance figures', 'the claims/held/corrected/unverifiable set is incomplete')
-  }
-  const copies = Object.values(seen).reduce((n, h) => n + h.length, 0)
-  note(`${copies} copies of ${Object.keys(seen).length} figures`)
+check('provenance counts', (fail, note) => {
+  const tool = 'tools/provenance-counts.mjs'
+  const r = spawnSync(process.execPath, [join(ROOT, tool)], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    timeout: 60000,
+  })
+  if (r.error || r.status === null)
+    return fail(tool, `could not run, NOT checked (${r.error?.message || 'timed out'})`)
+  const lines = `${r.stdout || ''}`
+    .split('\n')
+    .map((s) => s.trim())
+    .filter(Boolean)
+  const fails = lines.filter((l) => l.startsWith('FAIL '))
+  if (r.status === 0 && !fails.length) return note(lines.join(', '))
+  for (const l of fails) fail(tool, l.slice(5))
+  if (!fails.length)
+    fail(tool, `exited ${r.status}: ${`${r.stderr || ''}`.trim().split('\n').slice(-1)[0]}`)
 })
 
 // ---------------------------------------------------------------------------

@@ -6,7 +6,7 @@ geometry have a real external standard and which parts nobody has ever published
 📄 **The standard itself: [`SPRITE-DESIGN-DATUM.md`](SPRITE-DESIGN-DATUM.md)**
 
 🔗 **Cite
-[`SPRITE-DESIGN-DATUM.md` at a signed tag](https://github.com/HetCreep/SpriteDesignDatum/blob/v2.0.6/SPRITE-DESIGN-DATUM.md)**—rule
+[`SPRITE-DESIGN-DATUM.md` at a signed tag](https://github.com/HetCreep/SpriteDesignDatum/blob/v2.0.7/SPRITE-DESIGN-DATUM.md)**—rule
 ids resolve as anchors there, so a conformance record in another project can point at `#L1` and keep
 working when a heading is reworded.
 
@@ -96,14 +96,21 @@ change, and how to answer for each rule instead of quietly reinterpreting it.
 ## Provenance
 
 The first edition was written from one person's measurement alone. It was then handed to an
-adversarial verification pass over every claim it made—**96 claims: 44 held, 50 corrected, 2
-unverifiable**—and the live product it came from was opened in a browser and measured. A second
-sweep went looking for published external tolerances across engine importers, atlas packers, store
-requirements, perceptual standards, community sprite standards, and graphics API specifications:
-**172 published values found, 72 quantities with no published source, 12 overclaims caught by a
-sceptic.**
+adversarial verification pass over every claim it made, and the live product it came from was opened
+in a browser and measured. A second sweep went looking for published external tolerances across
+engine importers, atlas packers, store requirements, perceptual standards, community sprite
+standards, and graphics API specifications. The item lists of those two rounds were not kept, so
+their totals cannot be recounted and are not printed here.
 
-Every point where an earlier edition was wrong is annotated as wrong rather than quietly deleted.
+The document holds **6 correction notes**, **19 values in the tolerance register** and **14
+quantities in the unbounded register**. A correction note is a paragraph that names an earlier
+edition (the Provenance paragraph left out); 6 paragraphs are not 6 corrections, because one
+paragraph can name two errors and one correction can run over two. A tolerance register value is a
+row with its source and its strength. An unbounded register quantity is a row for which the sweep
+found no published external value. `node tools/provenance-counts.mjs` prints the three counts and
+fails if either file prints a different figure.
+
+Where an earlier edition was wrong, the point is annotated as wrong rather than quietly deleted.
 That is not modesty—a standard that hides its corrections cannot be audited.
 
 ## Licence

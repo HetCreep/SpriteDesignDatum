@@ -7,6 +7,24 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
 - **MINOR**—a rule or register entry is added; existing conforming work still conforms.
 - **PATCH**—wording, citations, corrections that do not move a value.
 
+## [2.0.7] - 2026-12-01
+
+Replace seven unrecountable history counts with three countable figures
+
+**Changed**
+
+- The Provenance paragraph of the standard and of the README prints three countable figures in place
+  of seven that no reader could recount: the lists behind them were never kept. The three are 6
+  correction notes, 19 values in the tolerance register and 14 quantities in the unbounded register.
+  Each has the command that counts it, `node tools/provenance-counts.mjs`, which fails if either
+  file prints a different figure. `tools/check.mjs`'s third check compares the printed figures with
+  the counts.
+- `ERRATA.md` E-007 records the seven counts as a defect of 2.0.6.
+
+PATCH—the standard's wording only. No published tolerance moves, and the Provenance paragraph's
+narrative of the two rounds is kept. The earlier entries, which print the seven numbers, are history
+and are not changed.
+
 ## [2.0.6] - 2026-12-01
 
 Code under one Apache-2.0 licence, a security policy, a single top heading
