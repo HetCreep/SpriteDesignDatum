@@ -13,10 +13,16 @@
 import { readFileSync, existsSync, readdirSync } from 'node:fs'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { join, dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const TAG = (process.argv[2] || '').replace(/^v/, '')
+
+// Checks 7 and 8 live in tools/twin-checks.mjs. It is loaded here, not by a static import, so a
+// missing or broken file is reported as a FAIL by those two checks instead of stopping the run.
+const twin = await import(pathToFileURL(join(ROOT, 'tools/twin-checks.mjs')).href).catch((err) => ({
+  loadError: err?.message || String(err),
+}))
 
 const read = (rel) => (existsSync(join(ROOT, rel)) ? readFileSync(join(ROOT, rel), 'utf8') : null)
 
@@ -340,6 +346,44 @@ check('prettier --check', (fail, note) => {
   }
   if (!named)
     fail('npx prettier', `exited ${r.status}: ${out.trim().split('\n').slice(-3).join(' / ')}`)
+})
+
+// ---------------------------------------------------------------------------
+// 7 - the contents list of the standard must reach the headings it names.
+//
+// The list is a hand-kept second copy of the headings. A heading reworded or moved leaves a link
+// that goes nowhere, or one whose text names a heading that no longer reads that way.
+// ---------------------------------------------------------------------------
+
+check('contents list vs headings', (fail, note) => {
+  const doc = 'SPRITE-DESIGN-DATUM.md'
+  if (twin.loadError)
+    return fail('tools/twin-checks.mjs', `could not load, NOT checked (${twin.loadError})`)
+  const src = read(doc)
+  if (src === null) return fail(doc, 'file is missing')
+  const found = twin.contentsFindings(src)
+  for (const f of found) fail(`${doc}:${f.line}`, f.msg)
+  if (!found.length) note('every link reaches its heading')
+})
+
+// ---------------------------------------------------------------------------
+// 8 - licence.md reproduces LICENSE, and nothing compared the two.
+//
+// The page says it is the same document as LICENSE and that both change in one commit. A change
+// to LICENSE once left the page stating a different licence for the configuration files while
+// checks 1 to 6 all passed.
+// ---------------------------------------------------------------------------
+
+check('licence.md vs LICENSE', (fail, note) => {
+  if (twin.loadError)
+    return fail('tools/twin-checks.mjs', `could not load, NOT checked (${twin.loadError})`)
+  const page = read('licence.md')
+  const lic = read('LICENSE')
+  if (page === null) return fail('licence.md', 'file is missing')
+  if (lic === null) return fail('LICENSE', 'file is missing')
+  const found = twin.licenceTwinFindings(page, lic)
+  for (const f of found) fail(`licence.md:${f.line}`, f.msg)
+  if (!found.length) note('the fenced block equals LICENSE')
 })
 
 // ---------------------------------------------------------------------------

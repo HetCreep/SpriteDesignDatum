@@ -1,0 +1,126 @@
+// Tests for tools/twin-checks.mjs: the contents-list check and the licence-twin check.
+import test from 'node:test'
+import assert from 'node:assert'
+import { readFileSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { contentsFindings, licenceTwinFindings } from './twin-checks.mjs'
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const read = (rel) => readFileSync(join(ROOT, rel), 'utf8')
+
+const DOC = [
+  '# Title',
+  '',
+  '## Contents',
+  '',
+  '- [First part](#first-part)',
+  '- [Rule P1 — the floor](#P1)',
+  '',
+  '---',
+  '',
+  '## First part',
+  '',
+  '<a id="P1"></a>',
+  '',
+  '### Rule P1 — the floor',
+  '',
+  '```',
+  '## Not a heading inside a fence',
+  '```',
+  '',
+].join('\n')
+
+test('a contents list whose links all reach their headings has no finding', () => {
+  assert.deepStrictEqual(contentsFindings(DOC), [])
+})
+
+test('a link to a slug no heading makes is reported on its line', () => {
+  const f = contentsFindings(DOC.replace('(#first-part)', '(#first-parts)'))
+  assert.strictEqual(f.length, 1)
+  assert.strictEqual(f[0].line, 5)
+  assert.match(f[0].msg, /reaches no anchor/)
+})
+
+test('a reworded heading leaves its contents link reported as a text mismatch', () => {
+  const f = contentsFindings(
+    DOC.replace('### Rule P1 — the floor', '### Rule P1 — the lower floor'),
+  )
+  assert.strictEqual(f.length, 1)
+  assert.strictEqual(f[0].line, 6)
+  assert.match(f[0].msg, /does not read as the heading "Rule P1 — the lower floor"/)
+})
+
+test('an explicit anchor with text between it and the next heading is reported', () => {
+  const f = contentsFindings(DOC.replace('<a id="P1"></a>\n', '<a id="P1"></a>\nA line.\n'))
+  assert.strictEqual(f.length, 1)
+  assert.match(f[0].msg, /stands above no heading/)
+})
+
+test('a heading inside a fence makes no slug a link could reach', () => {
+  const doc = DOC.replace(
+    '- [First part](#first-part)',
+    '- [Not a heading inside a fence](#not-a-heading-inside-a-fence)',
+  )
+  const f = contentsFindings(doc)
+  assert.strictEqual(f.length, 1)
+  assert.match(f[0].msg, /reaches no anchor/)
+})
+
+test('a second heading of the same text is reached by its -1 slug', () => {
+  const doc =
+    DOC.replace('- [First part](#first-part)', '- [First part](#first-part-1)') +
+    '\n## First part\n'
+  assert.deepStrictEqual(contentsFindings(doc), [])
+})
+
+test('a file without a Contents heading, or with an empty one, is reported', () => {
+  assert.match(contentsFindings('# Title\n')[0].msg, /no "## Contents"/)
+  assert.match(contentsFindings('## Contents\n\n---\n')[0].msg, /holds no link/)
+})
+
+test('CRLF line endings read the same as LF', () => {
+  assert.deepStrictEqual(contentsFindings(DOC.replace(/\n/g, '\r\n')), [])
+})
+
+test('link text with a hyphen where the heading has an em dash, or emphasis marks, still matches', () => {
+  assert.deepStrictEqual(
+    contentsFindings(DOC.replace('[Rule P1 — the floor]', '[Rule P1 - the **floor**]')),
+    [],
+  )
+})
+
+const LIC = 'A Licence\n\nLine two.\n'
+const PAGE = '# Licence\n\nIntro.\n\n```text\nA Licence\n\nLine two.\n```\n\nAfter.\n'
+
+test('a licence page whose block equals LICENSE has no finding', () => {
+  assert.deepStrictEqual(licenceTwinFindings(PAGE, LIC), [])
+  assert.deepStrictEqual(licenceTwinFindings(PAGE.replace('```text', '```'), LIC), [])
+})
+
+test('a licence page saved with CRLF still equals an LF LICENSE', () => {
+  assert.deepStrictEqual(licenceTwinFindings(PAGE.replace(/\n/g, '\r\n'), LIC), [])
+})
+
+test('a changed line in the block is reported at its page line with the LICENSE line', () => {
+  const f = licenceTwinFindings(PAGE.replace('Line two.', 'Line 2.'), LIC)
+  assert.strictEqual(f.length, 1)
+  assert.strictEqual(f[0].line, 8)
+  assert.match(f[0].msg, /LICENSE:3 has "Line two\."/)
+})
+
+test('a LICENSE line the block lacks is reported', () => {
+  const f = licenceTwinFindings(PAGE, LIC + 'Line three.\n')
+  assert.strictEqual(f.length, 1)
+  assert.match(f[0].msg, /the block ends where LICENSE:4/)
+})
+
+test('a page with no fence, or a fence never closed, is reported', () => {
+  assert.match(licenceTwinFindings('# Licence\n', LIC)[0].msg, /no fenced block/)
+  assert.match(licenceTwinFindings('```\nA Licence\n', LIC)[0].msg, /never closed/)
+})
+
+test("the repository today: the standard's contents list and the licence page agree", () => {
+  assert.deepStrictEqual(contentsFindings(read('SPRITE-DESIGN-DATUM.md')), [])
+  assert.deepStrictEqual(licenceTwinFindings(read('licence.md'), read('LICENSE')), [])
+})

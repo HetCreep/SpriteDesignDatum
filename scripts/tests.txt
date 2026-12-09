@@ -1,3 +1,4 @@
 # This room's own tests, one path per line, run by check.yml (the canon secret-scan tests run in the canon).
 tools/watch-sources.test.mjs
 tools/provenance-counts.test.mjs
+tools/twin-checks.test.mjs
