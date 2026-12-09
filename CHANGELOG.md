@@ -7,6 +7,26 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
 - **MINOR**—a rule or register entry is added; existing conforming work still conforms.
 - **PATCH**—wording, citations, corrections that do not move a value.
 
+## [Unreleased]
+
+### Added
+
+- Two checks in `tools/check.mjs`, as checks 7 and 8, kept in `tools/twin-checks.mjs` and tested by
+  `tools/twin-checks.test.mjs`. Check 7 confirms that every link in the `## Contents` block of
+  `SPRITE-DESIGN-DATUM.md` reaches an anchor in the file, and that its text still reads as the
+  heading it reaches. Check 8 confirms that the first fenced block of `licence.md` equals `LICENSE`
+  line for line. `tools/check.mjs` now reports 8 checks.
+
+### Changed
+
+- The release scripts, the check and release workflows, the secret gate and the secret scanner with
+  their tests, and the CodeRabbit configuration are copied again from the article template. A
+  release now refuses to post when its tag has moved since it was checked, and the release notes
+  check refuses a top CHANGELOG heading that is not a version. The push-time secret gate reads a new
+  branch whole when a push names a bare URL. The CodeRabbit configuration reviews `scripts/` and
+  `tools/`, and names `npx prettier@3` as the one exception to the scripts' zero-dependency rule.
+- The release-notes script deletes its temporary file only when the run created it.
+
 ## [2.0.7] - 2026-12-01
 
 Replace seven unrecountable history counts with three countable figures
