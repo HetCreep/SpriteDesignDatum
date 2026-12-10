@@ -47,8 +47,15 @@ test('a heading holding an autolink keeps the address as its text', () => {
 })
 
 test('a heading holding an image keeps none of the image in its text', () => {
-  const doc = withHeading('- [Shapes](#shapes)', '## ![logo](a.svg) Shapes')
+  const doc = withHeading('- [Shapes](#-shapes)', '## ![logo](a.svg) Shapes')
   assert.deepStrictEqual(contentsFindings(doc), [])
+})
+
+test("a slug keeps the hyphen of a heading's leading space and every space, as github-slugger does", () => {
+  const dead = contentsFindings(withHeading('- [Shapes](#shapes)', '## ![logo](a.svg) Shapes'))
+  assert.strictEqual(dead.length, 1)
+  assert.match(dead[0].msg, /reaches no anchor/)
+  assert.deepStrictEqual(contentsFindings(withHeading('- [A  B](#a--b)', '## A  B')), [])
 })
 
 test('a backtick line whose info string holds a backtick opens no fence', () => {

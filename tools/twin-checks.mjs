@@ -48,16 +48,15 @@ function fenced(lines) {
 // ---------------------------------------------------------------------------
 
 // GitHub's heading slug (the github-slugger rules): lowercase, drop every character that is not a
-// letter, number, mark, hyphen, underscore or space, trim, spaces to hyphens, and a -1, -2 suffix
-// for each repeat of a slug already seen.
+// letter, number, mark, hyphen, underscore or space, each space to a hyphen (no trim, so a leading
+// space a dropped image leaves becomes a leading hyphen), and a -1, -2 suffix for each repeat.
 function slugger() {
   const seen = new Map()
   return (text) => {
     const s = text
       .toLowerCase()
       .replace(/[^\p{L}\p{N}\p{M}\-_ ]+/gu, '')
-      .trim()
-      .replace(/\s+/g, '-')
+      .replace(/ /g, '-')
     const n = seen.get(s) || 0
     seen.set(s, n + 1)
     return n === 0 ? s : `${s}-${n}`
@@ -79,7 +78,6 @@ function headingText(line) {
     .replace(/<[^>]+>/g, '')
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, (s, t) => (s[0] === '!' ? '' : t))
     .replace(HELD, (s, n) => spans[n])
-    .trim()
 }
 
 // Link text and heading text are compared without emphasis or code marks, and with the three dashes
@@ -98,10 +96,12 @@ export function contentsFindings(text) {
   const bySlug = new Map()
   for (let i = 0; i < lines.length; i++) {
     if (inFence[i]) continue
-    const heading = headingText(lines[i])
+    const raw = headingText(lines[i]) // untrimmed: the slug keeps a space an image leaves
+    if (raw === null) continue
+    const heading = raw.trim()
     if (!heading) continue
     headings.set(i, heading)
-    bySlug.set(slug(heading.replace(/`/g, '')), heading)
+    bySlug.set(slug(raw.replace(/`/g, '')), heading)
   }
 
   // An explicit anchor names the heading on its own line, or the one that follows it across blank
