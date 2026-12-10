@@ -26,9 +26,10 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
   version. The push-time secret gate reads a new branch whole when a push names a bare URL. It reads
   every pushed commit with replace refs off and with its own diff options, so a replace ref or the
   pusher's git configuration cannot hide an added line or a commit message. The CodeRabbit
-  configuration reviews `scripts/` and `tools/`, and names `npx prettier@3` as the one exception to
-  the scripts' zero-dependency rule.
-- The release-notes script deletes its temporary file only when the run created it.
+  configuration names `npx prettier@3` as the one exception to the scripts' zero-dependency rule.
+- Not recorded when it shipped: version 2.0.7 already carried an earlier copy from the article
+  template, in which the release-notes script deletes its temporary file only when the run created
+  it and the CodeRabbit configuration reviews `scripts/` and `tools/`.
 
 ## [2.0.7] - 2026-12-01
 
