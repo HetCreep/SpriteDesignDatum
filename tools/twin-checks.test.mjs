@@ -120,6 +120,70 @@ test('a page with no fence, or a fence never closed, is reported', () => {
   assert.match(licenceTwinFindings('```\nA Licence\n', LIC)[0].msg, /never closed/)
 })
 
+test('a Contents block without its --- line ends at the next level-2 heading', () => {
+  const doc = DOC.replace('\n---\n', '\n') + '\nSee [P1](#P1).\n'
+  assert.deepStrictEqual(contentsFindings(doc), [])
+})
+
+test('an anchor written inside its heading line reaches that heading by its text', () => {
+  const doc = DOC.replace('<a id="P1"></a>\n\n### Rule P1', '### <a id="P1"></a>Rule P1')
+  assert.deepStrictEqual(contentsFindings(doc), [])
+})
+
+test('a heading holding an inline link is reached by the slug of its rendered text', () => {
+  const doc =
+    DOC.replace('- [First part](#first-part)', '- [See LICENSE](#see-license)') +
+    '\n## See [LICENSE](LICENSE)\n'
+  assert.deepStrictEqual(contentsFindings(doc), [])
+})
+
+test('a heading ending in # with no space before it keeps the #', () => {
+  const doc = DOC.replace('- [First part](#first-part)', '- [C#](#c)') + '\n## C#\n'
+  assert.deepStrictEqual(contentsFindings(doc), [])
+})
+
+test('a Contents link the pattern cannot read is reported, not skipped', () => {
+  const f = contentsFindings(
+    DOC.replace('- [First part](#first-part)', '- [First part](#first-part "t")'),
+  )
+  assert.strictEqual(f.length, 1)
+  assert.strictEqual(f[0].line, 5)
+  assert.match(f[0].msg, /cannot read/)
+})
+
+test('a backtick line inside a tilde fence does not close it', () => {
+  const doc =
+    DOC.replace('- [First part](#first-part)', '- [Hidden](#hidden)') +
+    '\n~~~\n```\n## Hidden\n~~~\n'
+  const f = contentsFindings(doc)
+  assert.strictEqual(f.length, 1)
+  assert.match(f[0].msg, /reaches no anchor/)
+})
+
+test('a shorter backtick line inside a longer backtick fence does not close it', () => {
+  const doc =
+    DOC.replace('- [First part](#first-part)', '- [Hidden](#hidden)') +
+    '\n````\n```\n## Hidden\n````\n'
+  const f = contentsFindings(doc)
+  assert.strictEqual(f.length, 1)
+  assert.match(f[0].msg, /reaches no anchor/)
+})
+
+test('a link after the --- line is not a Contents entry', () => {
+  const doc = DOC.replace('\n---\n', '\n---\n\nSee [nowhere](#nowhere).\n')
+  assert.deepStrictEqual(contentsFindings(doc), [])
+})
+
+test('a LICENSE saved with a byte-order mark still equals the page', () => {
+  assert.deepStrictEqual(licenceTwinFindings(PAGE, String.fromCharCode(0xfeff) + LIC), [])
+})
+
+test('a shorter fence line inside the licence block does not close it', () => {
+  const page = '# Licence\n\n````\nA Licence\n\n```\n````\n'
+  const f = licenceTwinFindings(page, 'A Licence\n\n```\n')
+  assert.deepStrictEqual(f, [])
+})
+
 test("the repository today: the standard's contents list and the licence page agree", () => {
   assert.deepStrictEqual(contentsFindings(read('SPRITE-DESIGN-DATUM.md')), [])
   assert.deepStrictEqual(licenceTwinFindings(read('licence.md'), read('LICENSE')), [])

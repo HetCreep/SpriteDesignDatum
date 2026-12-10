@@ -120,12 +120,18 @@ function documents() {
 // ---------------------------------------------------------------------------
 
 const results = []
+// A check that throws is reported as a FAIL of that check, so the checks after it still run and the
+// summary still prints.
 function check(name, fn) {
   const r = { name, found: [], note: '' }
-  fn(
-    (where, msg) => r.found.push({ where, msg }),
-    (msg) => (r.note = msg),
-  )
+  try {
+    fn(
+      (where, msg) => r.found.push({ where, msg }),
+      (msg) => (r.note = msg),
+    )
+  } catch (err) {
+    r.found.push({ where: name, msg: `the check threw: ${err?.message || err}` })
+  }
   results.push(r)
 }
 
