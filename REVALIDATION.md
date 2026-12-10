@@ -217,9 +217,9 @@ filed the way it is; read that before changing anything here:
 ## Sweep 2026-12-10 (human verdicts, the repository's caretaker)
 
 The six rows due at 90 days, each page read and compared with the standard's sentence. The Android
-page was read as full page text. The Google Play Console Help page (S-026 to S-029) and the App
-Store Connect Help page (S-030) were each fetched raw on 2026-12-10, and every figure the standard
-cites from them was found in the raw page's text.
+page was read as full page text. The Google Play Console Help page (S-026, S-028 and S-029; S-027
+below) and the App Store Connect Help page (S-030) were each fetched raw on 2026-12-10, and every
+figure the standard cites from them was found in the raw page's text.
 
 | id    | verdict | note |
 | ----- | ------- | ---- |
