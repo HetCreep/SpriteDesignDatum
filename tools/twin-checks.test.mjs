@@ -31,6 +31,38 @@ const DOC = [
   '',
 ].join('\n')
 
+// A Contents list with one entry swapped for `entry`, and `heading` appended to the body.
+const withHeading = (entry, heading) =>
+  DOC.replace('- [First part](#first-part)', `- [First part](#first-part)\n${entry}`) +
+  `\n${heading}\n`
+
+test('a heading holding a code span keeps the code text in its slug and its text', () => {
+  const doc = withHeading('- [Array`<T>` rule](#arrayt-rule)', '## Array`<T>` rule')
+  assert.deepStrictEqual(contentsFindings(doc), [])
+})
+
+test('a heading holding an autolink keeps the address as its text', () => {
+  const doc = withHeading('- [See https://x.org](#see-httpsxorg)', '## See <https://x.org>')
+  assert.deepStrictEqual(contentsFindings(doc), [])
+})
+
+test('a heading holding an image keeps none of the image in its text', () => {
+  const doc = withHeading('- [Shapes](#-shapes)', '## ![logo](a.svg) Shapes')
+  assert.deepStrictEqual(contentsFindings(doc), [])
+})
+
+test("a slug keeps the hyphen of a heading's leading space and every space, as github-slugger does", () => {
+  const dead = contentsFindings(withHeading('- [Shapes](#shapes)', '## ![logo](a.svg) Shapes'))
+  assert.strictEqual(dead.length, 1)
+  assert.match(dead[0].msg, /reaches no anchor/)
+  assert.deepStrictEqual(contentsFindings(withHeading('- [A  B](#a--b)', '## A  B')), [])
+})
+
+test('a backtick line whose info string holds a backtick opens no fence', () => {
+  const doc = DOC.replace('---\n\n## First part', '---\n\n```a`\n\n## First part')
+  assert.deepStrictEqual(contentsFindings(doc), [])
+})
+
 test('a contents list whose links all reach their headings has no finding', () => {
   assert.deepStrictEqual(contentsFindings(DOC), [])
 })

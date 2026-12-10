@@ -10,6 +10,14 @@ function linesOf(text) {
   return lines
 }
 
+// The fence run a line opens, or null. A backtick fence's info string may hold no backtick
+// (CommonMark 4.5): such a line is the start of an inline code span, not a fence.
+function opener(line) {
+  const o = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line)
+  if (!o || (o[1][0] === '`' && o[2].includes('`'))) return null
+  return o[1]
+}
+
 // Fenced code blocks, as CommonMark reads them: a fence opens on three or more backticks or tildes
 // (indented at most three spaces) and closes only on a line of the same character, at least as long,
 // with nothing after it but spaces. Returns, per line, whether it is part of a fence.
@@ -23,8 +31,8 @@ function fenced(lines) {
       out.push(true)
       continue
     }
-    const o = /^ {0,3}(`{3,}|~{3,})/.exec(l)
-    if (o) open = o[1]
+    const o = opener(l)
+    if (o) open = o
     out.push(Boolean(o))
   }
   return out
@@ -40,31 +48,36 @@ function fenced(lines) {
 // ---------------------------------------------------------------------------
 
 // GitHub's heading slug (the github-slugger rules): lowercase, drop every character that is not a
-// letter, number, mark, hyphen, underscore or space, trim, spaces to hyphens, and a -1, -2 suffix
-// for each repeat of a slug already seen.
+// letter, number, mark, hyphen, underscore or space, each space to a hyphen (no trim, so a leading
+// space a dropped image leaves becomes a leading hyphen), and a -1, -2 suffix for each repeat.
 function slugger() {
   const seen = new Map()
   return (text) => {
     const s = text
       .toLowerCase()
       .replace(/[^\p{L}\p{N}\p{M}\-_ ]+/gu, '')
-      .trim()
-      .replace(/\s+/g, '-')
+      .replace(/ /g, '-')
     const n = seen.get(s) || 0
     seen.set(s, n + 1)
     return n === 0 ? s : `${s}-${n}`
   }
 }
 
-// A heading's text as GitHub renders it: no HTML tags, a link read as its text, and a closing run of
-// # removed only where a space stands before it.
+// A heading's text as GitHub renders it: a code span kept as written, an autolink read as its
+// address, no other HTML tag, a link read as its text, an image dropped, and a closing run of #
+// removed only where a space stands before it.
+const HOLD = String.fromCharCode(0) // marks a code span held aside; a heading line never holds one
+const HELD = new RegExp(`${HOLD}(\\d+)${HOLD}`, 'g')
 function headingText(line) {
   const m = /^#{1,6}\s+(.+?)(?:\s+#+)?\s*$/.exec(line)
   if (!m) return null
+  const spans = []
   return m[1]
+    .replace(/`[^`]*`/g, (s) => `${HOLD}${spans.push(s) - 1}${HOLD}`)
+    .replace(/<((?:https?|mailto):[^>]+)>/g, '$1')
     .replace(/<[^>]+>/g, '')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .trim()
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, (s, t) => (s[0] === '!' ? '' : t))
+    .replace(HELD, (s, n) => spans[n])
 }
 
 // Link text and heading text are compared without emphasis or code marks, and with the three dashes
@@ -83,10 +96,12 @@ export function contentsFindings(text) {
   const bySlug = new Map()
   for (let i = 0; i < lines.length; i++) {
     if (inFence[i]) continue
-    const heading = headingText(lines[i])
+    const raw = headingText(lines[i]) // untrimmed: the slug keeps a space an image leaves
+    if (raw === null) continue
+    const heading = raw.trim()
     if (!heading) continue
     headings.set(i, heading)
-    bySlug.set(slug(heading.replace(/`/g, '')), heading)
+    bySlug.set(slug(raw.replace(/`/g, '')), heading)
   }
 
   // An explicit anchor names the heading on its own line, or the one that follows it across blank
@@ -170,7 +185,7 @@ export function licenceTwinFindings(licenceMd, license) {
 
 // Whether a line closes the fence a given opening line starts.
 function closes(openLine, line) {
-  const o = /^ {0,3}(`{3,}|~{3,})/.exec(openLine)
+  const o = opener(openLine)
   const c = /^ {0,3}(`{3,}|~{3,})\s*$/.exec(line)
-  return Boolean(o && c && c[1][0] === o[1][0] && c[1].length >= o[1].length)
+  return Boolean(o && c && c[1][0] === o[0] && c[1].length >= o.length)
 }
