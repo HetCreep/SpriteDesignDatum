@@ -75,6 +75,9 @@ caretaker pass. The revision before that said `SOURCES.md` was still being built
 it was written, caught the same day. Both kept: a register that quietly repairs its own prose is the
 thing this file exists not to be.)_
 
+_(2026-12-10: the first human verdicts are in the sweep of that date below; the paragraph above is
+kept as written.)_
+
 ## Sweep 2026-08-11
 
 Run by `tools/watch-sources.mjs`. 46 rows in `SOURCES.md`, 36 fetched, 10 skipped (UNREACHABLE or
@@ -210,3 +213,22 @@ filed the way it is; read that before changing anything here:
 
 - S-024: class `EXTERNAL-MEASURED` is outside the four-class schema
 - S-025: class `EXTERNAL-MEASURED` is outside the four-class schema
+
+## Sweep 2026-12-10 (human verdicts, the repository's caretaker)
+
+The six rows due at 90 days, each page read and compared with the standard's sentence. The Android
+page was read as full page text. The Google Play Console Help page (S-026, S-028 and S-029; S-027
+below) and the App Store Connect Help page (S-030) were each fetched raw on 2026-12-10, and every
+figure the standard cites from them was found in the raw page's text.
+
+| id    | verdict | note |
+| ----- | ------- | ---- |
+| S-017 | held    |      |
+| S-026 | held    |      |
+| S-028 | held    |      |
+| S-029 | held    |      |
+| S-030 | held    |      |
+
+S-027 is given no verdict: the page's wording differs from the standard's value, which none of the
+three verdicts covers, and the value is the owner's to rule on. Its `accessed` date in `SOURCES.md`
+stays at 2026-08-11 until then.
