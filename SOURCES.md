@@ -42,8 +42,9 @@ today is recorded. Two rows could not be re-derived this way and were marked `UN
 (S-034 was resolved in 2.0.5; S-042 still is)—see their notes.
 
 **Full re-derivation, 2026-12-16.** Every row's `line` was re-derived again by the same method
-against `SPRITE-DESIGN-DATUM.md` as it stands on 2026-12-16 (801 lines). S-042 stays `UNRESOLVED`:
-its cited title matches no line of the standard. S-037 has no line, as before.
+against `SPRITE-DESIGN-DATUM.md` as it stands on 2026-12-16 (801 lines). A citation that wraps
+across lines is recorded at the line where its text begins. S-042 stays `UNRESOLVED`: its cited
+title matches no line of the standard. S-037 has no line, as before.
 
 ## Class
 
@@ -163,7 +164,7 @@ Unreal page; only the Unity locator can be supplied without guessing.
 
 | id    | cited as                                                              | line                 | class          | url                                                                                                    | version     | accessed   | revalidate |
 | ----- | --------------------------------------------------------------------- | -------------------- | -------------- | ------------------------------------------------------------------------------------------------------ | ----------- | ---------- | ---------- |
-| S-017 | "An Android App Bundle that targets texture compression formats…"     | 376                  | VENDOR_DOC     | https://developer.android.com/guide/playcore/asset-delivery/texture-compression                        | unversioned | 2026-12-10 | 90d        |
+| S-017 | "An Android App Bundle that targets texture compression formats…"     | 375                  | VENDOR_DOC     | https://developer.android.com/guide/playcore/asset-delivery/texture-compression                        | unversioned | 2026-12-10 | 90d        |
 | S-026 | Google Play Console Help, _Add preview assets_ (screenshot, per side) | 682                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-12-10 | 90d        |
 | S-027 | Google Play Console Help (screenshot, aspect)                         | 683                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-08-11 | 90d        |
 | S-028 | Google Play Console Help (listing icon)                               | 684                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-12-10 | 90d        |
@@ -255,13 +256,14 @@ so the owner has the right URL in hand when deciding what, if anything, to do ab
 **S-042's `line` is UNRESOLVED as of 2026-09-03**—no distinct citation of "Bilinear Texture
 Filtering" was found anywhere in the current standard; the half-texel-offset discussion this row
 used to sit beside (old line 668) has been consolidated into the single derived-arithmetic table row
-now carrying S-044/S-045 (line 735), and that row cites Coordinate Systems + Vulkan by name but not
-this URL. The url itself is not in question—only whether the standard still cites it at all. Left
-unresolved rather than pointed at the merged row it may no longer belong to.
+now carrying S-044/S-045 (line 742, re-derived 2026-12-16), and that row cites Coordinate Systems +
+Vulkan by name but not this URL. The url itself is not in question—only whether the standard still
+cites it at all. Left unresolved rather than pointed at the merged row it may no longer belong to.
 
 S-042 is live and the page is exactly what its title says, but the substance the standard attributes
 to it is not on it. S-044 and S-045 are where that substance actually lives—now consolidated into
-one table row (line 735) rather than the separate prose line each held at 08-11.
+one table row (line 742, re-derived 2026-12-16) rather than the separate prose line each held at
+08-11.
 
 S-046 supplies the vendor-level locator for the ASTC padding correction. The standard states at line
 253 (re-derived 2026-09-03; was line 237 at 08-11) that the correction is "corroborated at **vendor
