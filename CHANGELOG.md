@@ -18,6 +18,8 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
   line for line. `tools/check.mjs` now reports 8 checks.
 - The anchor-tolerance figure has a dark version, shown to a reader whose system asks for a dark
   colour scheme. The light figure stays the default; every number, label and mark is the same.
+- Section E1 has a figure, in a light and a dark version, that shows one sprite with its anchor at
+  the centre of the box and at the bottom centre. It illustrates the text and changes no rule.
 
 ### Changed
 
