@@ -72,7 +72,9 @@ test('a revalidate-never row with no URL is still skipped, and the run passes', 
 test('both tools fetch the same one exact version of prettier, never a range', () => {
   const pin = (file) =>
     [
-      ...readFileSync(join(dirname(SCRIPT), file), 'utf8').matchAll(/'--yes', '(prettier[^']*)'/g),
+      ...readFileSync(join(dirname(SCRIPT), file), 'utf8').matchAll(
+        /--yes(?:', '| )(prettier[^' ]*)/g,
+      ),
     ].map((m) => m[1])
   const pins = [...pin('check.mjs'), ...pin('watch-sources.mjs')]
   assert.equal(pins.length, 2)
