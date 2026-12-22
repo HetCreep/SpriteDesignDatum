@@ -332,12 +332,18 @@ check('prettier --check', (fail, note) => {
   // prettier has no parser for; without it every run fails for a reason that has
   // nothing to do with formatting, and a reader learns to ignore the check.
   const scope = tracked() || ['.']
-  const r = spawnSync('npx', ['--yes', 'prettier@3', '--check', '--ignore-unknown', ...scope], {
-    cwd: ROOT,
-    shell: true,
-    encoding: 'utf8',
-    timeout: 180000,
-  })
+  // One exact version, the same in tools/watch-sources.mjs: a range would let a new release change
+  // this verdict, and run new code here, with no commit in this repository.
+  const r = spawnSync(
+    'npx',
+    ['--yes', 'prettier@3.10.3', '--check', '--ignore-unknown', ...scope],
+    {
+      cwd: ROOT,
+      shell: true,
+      encoding: 'utf8',
+      timeout: 180000,
+    },
+  )
   if (r.error || r.status === null)
     return fail('npx prettier', `could not run, NOT checked (${r.error?.message || 'timed out'})`)
   const out = `${r.stdout || ''}${r.stderr || ''}`.replace(ANSI, '')

@@ -27,6 +27,14 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
   every pushed commit with replace refs off and with its own diff options, so a replace ref or the
   pusher's git configuration cannot hide an added line or a commit message. The CodeRabbit
   configuration names `npx prettier@3` as the one exception to the scripts' zero-dependency rule.
+- The secret scanner, its gate and their tests, and the workflows' `actions/setup-node` pin
+  (v7.2.0), are copied again from the article template. The scanner now also finds a password in a
+  `.netrc` file when its value stands on the next line. It reads a key in a wide spelling up to a
+  bound of 8 MiB, and the gate refuses a push when such a run was cut there, whatever is
+  acknowledged. The gate's report names every match instead of the first five.
+- `tools/check.mjs` and `tools/watch-sources.mjs` fetch one exact version of prettier, 3.10.3,
+  instead of a major range and no version at all, so a new release cannot change the format check or
+  run new code without a commit here.
 - Not recorded when it shipped: version 2.0.7 already carried an earlier copy from the article
   template, in which the release-notes script deletes its temporary file only when the run created
   it and the CodeRabbit configuration reviews `scripts/` and `tools/`.

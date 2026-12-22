@@ -338,7 +338,7 @@ writeFileSync(REGISTER, prior.replace(/\s*$/, '\n') + out, 'utf8')
 // every sweep is noise in a report whose whole value is that its output gets read.
 spawnSync(
   process.platform === 'win32' ? 'npx.cmd' : 'npx',
-  ['--yes', 'prettier', '--write', 'REVALIDATION.md'],
+  ['--yes', 'prettier@3.10.3', '--write', 'REVALIDATION.md'],
   {
     cwd: ROOT,
     stdio: 'ignore',
