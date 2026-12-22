@@ -607,7 +607,7 @@ depicted movement     NOT absolute — a larger character's stride really does c
 | **locomotion** (walk, run, jump, climb)                 | **±2 px** (2 × base) | —                 | **≤ 27% of character height** |
 | **action** (slash, thrust, shoot, and similar)          | **±3 px** (3 × base) | —                 | **≤ 23% of character height** |
 
-![Table of anchor tolerance by animation kind: pose-hold ±1px with no depicted movement (body planted), locomotion ±2px alignment with depicted movement capped at 27% of character height, action ±3px alignment with depicted movement capped at 23% of character height—the movement ceiling narrows for action rather than escalating with the alignment tolerance.](assets/s2-anchor-tolerance-table.svg)
+<figure><picture><source srcset="assets/s2-anchor-tolerance-table-dark.svg" media="(prefers-color-scheme: dark)" /><img src="assets/s2-anchor-tolerance-table.svg" alt="Table of anchor tolerance by animation kind: pose-hold ±1px with no depicted movement (body planted), locomotion ±2px alignment with depicted movement capped at 27% of character height, action ±3px alignment with depicted movement capped at 23% of character height—the movement ceiling narrows for action rather than escalating with the alignment tolerance." /></picture></figure>
 
 _Figure—**derived from the table above**, restated visually. The table is the citable source: it is
 what `tools/check.mjs` cross-checks, what a reader cites by line at a tag, and what a screen reader
