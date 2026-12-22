@@ -29,13 +29,15 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
   configuration names `npx prettier@3` as the one exception to the scripts' zero-dependency rule.
 - The secret scanner, its gate and their tests, and the workflows' `actions/setup-node` pin
   (v7.2.0), are copied again from the article template. The scanner now also finds a password in a
-  `.netrc` file when its value stands on the next line. It reads a key in a wide spelling up to a
-  bound of 8 MiB, and the gate refuses a push when such a run was cut there, whatever is
-  acknowledged. The gate's report names every match instead of the first five.
+  `.netrc` file, on the keyword's line or the next, and a private key kept in a binary container. It
+  reads a key in a wide spelling up to a bound of 8 MiB, and the gate refuses a push when such a run
+  was cut there, whatever is acknowledged. The gate's report names every match instead of the first
+  five.
 - `tools/check.mjs` and `tools/watch-sources.mjs` fetch one exact version of prettier, 3.10.3,
   instead of a major range and no version at all, so a new release cannot change the format check or
   run new code without a commit here. The sweep now also formats `REVALIDATION.md` on Windows, where
-  the call failed silently.
+  the call failed silently. The format check names a tracked file whose name holds a shell character
+  and does not pass that name to the shell.
 - Not recorded when it shipped: version 2.0.7 already carried an earlier copy from the article
   template, in which the release-notes script deletes its temporary file only when the run created
   it and the CodeRabbit configuration reviews `scripts/` and `tools/`.

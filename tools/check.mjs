@@ -332,6 +332,13 @@ check('prettier --check', (fail, note) => {
   // prettier has no parser for; without it every run fails for a reason that has
   // nothing to do with formatting, and a reader learns to ignore the check.
   const scope = tracked() || ['.']
+  // The names below reach a shell, and a pull request can add any name: one that holds anything but
+  // letters, digits, `_`, `.`, `/` and `-` fails here and is never part of the command.
+  const odd = scope.filter((f) => !/^[\w./-]+$/.test(f) || f.startsWith('-'))
+  if (odd.length)
+    return odd.forEach((f) =>
+      fail(JSON.stringify(f), 'has a name the format check cannot pass to a shell'),
+    )
   // One exact version, the same in tools/watch-sources.mjs: a range would let a new release change
   // this verdict, and run new code here, with no commit in this repository.
   const r = spawnSync(
