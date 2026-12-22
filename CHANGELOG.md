@@ -16,6 +16,8 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
   `SPRITE-DESIGN-DATUM.md` reaches an anchor in the file, and that its text still reads as the
   heading it reaches. Check 8 confirms that the first fenced block of `licence.md` equals `LICENSE`
   line for line. `tools/check.mjs` now reports 8 checks.
+- The anchor-tolerance figure has a dark version, shown to a reader whose system asks for a dark
+  colour scheme. The light figure stays the default; every number, label and mark is the same.
 
 ### Changed
 
