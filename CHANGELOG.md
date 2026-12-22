@@ -46,6 +46,8 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
 - Not recorded when it shipped: version 2.0.7 already carried an earlier copy from the article
   template, in which the release-notes script deletes its temporary file only when the run created
   it and the CodeRabbit configuration reviews `scripts/` and `tools/`.
+- `LICENSE` and `licence.md` now name the figures that are images among the documents, under CC
+  BY-NC-ND 4.0. Before, the list named them in neither part. No other term changes.
 
 ## [2.0.7] - 2026-12-01
 

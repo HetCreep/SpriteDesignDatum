@@ -18,8 +18,9 @@ This repository holds two different kinds of thing and they carry two
 different licences.
 
   THE DOCUMENTS — CC BY-NC-ND 4.0.
-  Every markdown file, this LICENSE, CITATION.cff, and any prose added
-  later. The standard and everything written around it.
+  Every markdown file, this LICENSE, CITATION.cff, every figure that is an
+  image (today those in assets/), and any prose added later. The standard and
+  everything written around it.
 
   THE TOOLING — Apache-2.0 (see scripts/LICENSE).
   scripts/, tools/, .githooks/ and .github/workflows/. The checker, the source watch, the git gate, and the
