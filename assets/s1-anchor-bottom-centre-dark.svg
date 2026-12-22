@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 452" width="640" height="452" role="img" aria-labelledby="s1-title s1-desc">
+  <title id="s1-title">Two places to put a sprite's anchor</title>
+  <desc id="s1-desc">The same standing figure in the same dashed sprite rectangle, twice, on a ground line. Left: a crosshair at the centre of the rectangle, on the body, labelled centre of the box, a default in some tools. Right: a round mark at the middle of the rectangle's bottom edge, on the ground between the feet, labelled bottom centre, on the feet, for sorting by ground position.</desc>
+  <!-- Contrast on #1d1d1d (WCAG 2.2, computed): text and crosshair #f2f0ed 14.82:1, figure #6aa6e0 6.54:1, dashed frame #8c8c8c 5.01:1, anchor mark #f0a63c 8.21:1. Both marks carry a casing in the canvas colour, so they touch only the canvas. -->
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f2f0ed; text-anchor: middle; }
+    .name { font-size: 27px; font-weight: 700; }
+    .when { font-size: 22px; }
+  </style>
+  <defs>
+    <g id="s1-fig">
+      <circle cx="0" cy="-234" r="28"/>
+      <path d="M-34 -198H34Q42 -198 42 -190V-104H-42V-190Q-42 -198 -34 -198Z"/>
+      <path d="M-55 -186L-62 -104M55 -186L62 -104" fill="none" stroke-width="20" stroke-linecap="round"/>
+      <path d="M-42 -106H-3L-20 0H-56Q-56 -12 -46 -15ZM42 -106H3L20 0H56Q56 -12 46 -15Z"/>
+    </g>
+  </defs>
+  <rect width="640" height="452" fill="#1d1d1d"/>
+  <g fill="#6aa6e0" stroke="#6aa6e0" stroke-width="0">
+  <path d="M56 324V20M264 324V20M56 20H264" fill="none" stroke="#8c8c8c" stroke-width="2.5" stroke-dasharray="10.4 7.7"/>
+  <use href="#s1-fig" x="160" y="324"/>
+  <path d="M26 324H294" stroke="#f2f0ed" stroke-width="4" stroke-linecap="round"/>
+  <path d="M376 324V20M584 324V20M376 20H584" fill="none" stroke="#8c8c8c" stroke-width="2.5" stroke-dasharray="10.4 7.7"/>
+  <use href="#s1-fig" x="480" y="324"/>
+  <path d="M346 324H614" stroke="#f2f0ed" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M133 172h54M160 145v54" fill="none" stroke="#1d1d1d" stroke-width="13" stroke-linecap="round"/>
+  <path d="M133 172h54M160 145v54" fill="none" stroke="#f2f0ed" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="480" cy="324" r="13" fill="#f0a63c" stroke="#1d1d1d" stroke-width="5"/>
+  <text class="name" x="160" y="370">Centre of the box</text>
+  <text class="when" x="160" y="402">a default in some tools</text>
+  <text class="name" x="480" y="370">Bottom centre</text>
+  <text class="when" x="480" y="402">on the feet, for sorting</text>
+  <text class="when" x="480" y="430">by ground position</text>
+</svg>

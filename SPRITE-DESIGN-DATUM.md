@@ -408,6 +408,11 @@ box makes tall and short characters swap depth against each other even when thei
 ordered; sorting by the foot position does not. Any project whose renderer already sorts by ground
 position is already relying on this convention whether or not it wrote it down.
 
+<figure><picture><source srcset="assets/s1-anchor-bottom-centre-dark.svg" media="(prefers-color-scheme: dark)" /><img src="assets/s1-anchor-bottom-centre.svg" alt="The same standing figure in the same dashed sprite rectangle, twice, on a ground line. Left: a crosshair at the centre of the rectangle, on the body, labelled centre of the box, a default in some tools. Right: one round mark at the middle of the bottom edge, between the feet, labelled bottom centre, on the feet, for sorting by ground position." /></picture></figure>
+
+_Figure—One sprite, two anchors: the centre of the box falls on the body, the bottom centre falls
+where the feet meet the ground._
+
 > **Two corrections to how earlier editions argued this.**
 >
 > **Bottom-centre is a real convention but it is NOT the industry default.** Tool defaults across
