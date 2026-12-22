@@ -36,8 +36,9 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
 - `tools/check.mjs` and `tools/watch-sources.mjs` fetch one exact version of prettier, 3.10.3,
   instead of a major range and no version at all, so a new release cannot change the format check or
   run new code without a commit here. The sweep now also formats `REVALIDATION.md` on Windows, where
-  the call failed silently. The format check names a tracked file whose name holds a shell character
-  and does not pass that name to the shell.
+  the call failed silently. The format check refuses, by name, a tracked file whose name holds
+  anything but letters, digits, `_`, `.`, `/` and `-`, so no file name can be read as a shell
+  command.
 - Not recorded when it shipped: version 2.0.7 already carried an earlier copy from the article
   template, in which the release-notes script deletes its temporary file only when the run created
   it and the CodeRabbit configuration reviews `scripts/` and `tools/`.
