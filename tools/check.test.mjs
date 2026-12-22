@@ -12,6 +12,8 @@ import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
+// A git hook sets GIT_DIR and others; a child that inherited them would write into the real repository.
+const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^GIT_/i.test(k)))
 
 test('a tracked name that holds a shell character fails the format check and never reaches the shell', () => {
   const root = mkdtempSync(join(tmpdir(), 'check-test-'))
@@ -19,11 +21,12 @@ test('a tracked name that holds a shell character fails the format check and nev
     mkdirSync(join(root, 'tools'))
     copyFileSync(join(HERE, 'check.mjs'), join(root, 'tools', 'check.mjs'))
     writeFileSync(join(root, 'a;echo hit;.md'), '# a\n')
-    execFileSync('git', ['init', '-q'], { cwd: root, timeout: 30000 })
-    execFileSync('git', ['add', '-A'], { cwd: root, timeout: 30000, stdio: 'ignore' })
+    execFileSync('git', ['init', '-q'], { cwd: root, timeout: 30000, env })
+    execFileSync('git', ['add', '-A'], { cwd: root, timeout: 30000, stdio: 'ignore', env })
     const r = spawnSync(process.execPath, [join(root, 'tools', 'check.mjs')], {
       encoding: 'utf8',
       timeout: 200000,
+      env,
     })
     assert.equal(r.status, 1, r.stdout + r.stderr)
     assert.match(
