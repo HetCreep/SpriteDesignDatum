@@ -333,18 +333,14 @@ const prior = existsSync(REGISTER) ? readFileSync(REGISTER, 'utf8') : '# Revalid
 writeFileSync(REGISTER, prior.replace(/\s*$/, '\n') + out, 'utf8')
 
 // Best effort: keep the register formatted so tools/check.mjs stays green after a sweep.
-// `shell: true` here raised DEP0190 on every run — Node warns that arguments are concatenated
-// rather than escaped. Nothing here is attacker-controlled, but a deprecation warning printed on
-// every sweep is noise in a report whose whole value is that its output gets read.
-spawnSync(
-  process.platform === 'win32' ? 'npx.cmd' : 'npx',
-  ['--yes', 'prettier', '--write', 'REVALIDATION.md'],
-  {
-    cwd: ROOT,
-    stdio: 'ignore',
-    timeout: 120000,
-  },
-)
+// One command string, so the shell gets no argument array: an array with `shell: true` raises
+// DEP0190, and Windows refuses `npx.cmd` with no shell (EINVAL), so the register stayed unformatted.
+spawnSync('npx --yes prettier@3.10.3 --write REVALIDATION.md', {
+  cwd: ROOT,
+  shell: true,
+  stdio: 'ignore',
+  timeout: 120000,
+})
 
 console.log(`Appended sweep ${TODAY} to REVALIDATION.md.`)
 failOnBlankUrls()

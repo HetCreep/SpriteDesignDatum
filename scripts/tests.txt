@@ -2,3 +2,4 @@
 tools/watch-sources.test.mjs
 tools/provenance-counts.test.mjs
 tools/twin-checks.test.mjs
+tools/check.test.mjs

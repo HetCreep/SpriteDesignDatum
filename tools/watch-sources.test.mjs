@@ -7,7 +7,7 @@
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, copyFileSync, writeFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, copyFileSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { join, dirname } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -67,4 +67,17 @@ test('a backslash in a cell is escaped in the register table, so the markdown ke
 test('a revalidate-never row with no URL is still skipped, and the run passes', () => {
   const r = run(['| S-904 | Example corpus | 10 | SPECIFICATION |  | 1.0 | 2026-09-01 | never |'])
   assert.equal(r.status, 0, r.out)
+})
+
+test('both tools fetch the same one exact version of prettier, never a range', () => {
+  const pin = (file) =>
+    [
+      ...readFileSync(join(dirname(SCRIPT), file), 'utf8').matchAll(
+        /--yes(?:', '| )(prettier[^' ]*)/g,
+      ),
+    ].map((m) => m[1])
+  const pins = [...pin('check.mjs'), ...pin('watch-sources.mjs')]
+  assert.equal(pins.length, 2)
+  assert.match(pins[0], /^prettier@\d+\.\d+\.\d+$/)
+  assert.equal(pins[1], pins[0])
 })
