@@ -37,6 +37,8 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
   reads a key in a wide spelling up to a bound of 8 MiB, and the gate refuses a push when such a run
   was cut there, whatever is acknowledged. The gate's report names every match instead of the first
   five.
+- The secret scanner, its gate, their tests and the git hooks are copied again from the article
+  template. The tests now stand in eight files, and the CodeRabbit configuration names all of them.
 - `tools/check.mjs` and `tools/watch-sources.mjs` fetch one exact version of prettier, 3.10.3,
   instead of a major range and no version at all, so a new release cannot change the format check or
   run new code without a commit here. The sweep now also formats `REVALIDATION.md` on Windows, where
