@@ -111,11 +111,12 @@ therefore recorded as unverified rather than guessed.
 | S-043 | HTTP standards define the `max-age` **mechanism**        | 768  | SPECIFICATION | https://www.rfc-editor.org/rfc/rfc9111.html                                                                              | RFC 9111 (June 2022)    | 2026-08-11 | never      |
 
 **`registry.khronos.org` blocks automated fetches.** Four distinct URLs on that host returned 403,
-including the one the standard's own honest-weakness note (lines 258 to 261, "the external sweep
-could not reach a Khronos _specification_") says the sweep could not reach. The standard was right
-about the reach; the block is at the host, not the document. S-004 is reachable only because Khronos
-also publishes the Vulkan specification on `docs.vulkan.org`, which does not block. No equivalent
-unblocked mirror was found for WebGL 1.0, GLES 2.0, or OpenGL 1.0.
+including the one the standard's own honest-weakness note (lines 258 to 261, re-derived 2026-12-30;
+line 252 at 2026-09-03 and line 236 at 08-11; "the external sweep could not reach a Khronos
+_specification_") says the sweep could not reach. The standard was right about the reach; the block
+is at the host, not the document. S-004 is reachable only because Khronos also publishes the Vulkan
+specification on `docs.vulkan.org`, which does not block. No equivalent unblocked mirror was found
+for WebGL 1.0, GLES 2.0, or OpenGL 1.0.
 
 S-005 resolves and serves a PDF, but the file exceeds the fetch size limit, so its content and
 version string are unread. The locator is confirmed live; the citation is not confirmed present.
@@ -272,8 +273,9 @@ one table row (line 747, re-derived 2026-12-22) rather than the separate prose l
 08-11.
 
 S-046 supplies the vendor-level locator for the ASTC padding correction. The standard states at
-lines 259 and 260 that the correction is "corroborated at **vendor level only** (block-compression
-documentation from tooling vendors)" and names no vendor—this is Arm's own encoder documentation,
-and it states the padding behaviour directly. The standard's "Honest weakness" note, which begins at
-line 258, stands unchanged: this is vendor documentation, not the Khronos specification, and it must
-keep being cited as such.
+lines 259 and 260 (re-derived 2026-12-30; line 253 at 2026-09-03 and line 237 at 08-11) that the
+correction is "corroborated at **vendor level only** (block-compression documentation from tooling
+vendors)" and names no vendor—this is Arm's own encoder documentation, and it states the padding
+behaviour directly. The standard's "Honest weakness" note, which begins at line 258 (re-derived
+2026-12-30; line 252 at 2026-09-03 and line 236 at 08-11), stands unchanged: this is vendor
+documentation, not the Khronos specification, and it must keep being cited as such.
