@@ -43,10 +43,10 @@
 
 # SPRITE DESIGN DATUM
 
-> **Version 2.0.7** · first published 2026-08-11 · © 2026 HetCreep
+> **Version 3.0.0** · first published 2026-08-11 · © 2026 HetCreep
 >
 > **Cite this at**
-> `https://github.com/HetCreep/SpriteDesignDatum/blob/v2.0.7/SPRITE-DESIGN-DATUM.md`—the file at a
+> `https://github.com/HetCreep/SpriteDesignDatum/blob/v3.0.0/SPRITE-DESIGN-DATUM.md`—the file at a
 > signed tag. Rule ids resolve as anchors there: append `#L1`, `#E3`, `#A2`. Cite the id, never the
 > heading text, and always name the version.
 >
@@ -102,7 +102,7 @@ not the heading text.
 - [Layer A—locked by specification, not by us](#layer-a-locked-by-specification-not-by-us)
   - [A1 · Aspect ratio belongs to geometry, not to the file](#A1)
   - [A2 · Power-of-two and NPOT—a recommendation, not a requirement](#A2)
-  - [A3 · Block compression—no divisibility requirement](#A3)
+  - [A3 · ASTC block compression—no divisibility requirement](#A3)
 - [Layer A-port—variables that appear when a device target is chosen](#layer-a-port-variables-that-appear-when-a-device-target-is-chosen)
   - [P1 · RAM ceiling](#P1)
   - [P2 · Resolution floor](#P2)
@@ -127,7 +127,7 @@ not the heading text.
   - [Hard—the violating result cannot exist](#hard-a-gatekeeper-or-an-api-rejects-violations)
   - [Recommendation—documented cost, no rejection](#recommendation-documented-cost-no-rejection)
   - [Tool default—one vendor's considered choice, cited as such](#tool-default-one-vendor-s-considered-choice-cited-as-such)
-  - [Derived arithmetic—a consequence of a real specification](#derived-arithmetic-a-consequence-of-a-real-specification)
+  - [Derived arithmetic—worked out, not published as a number](#derived-arithmetic-a-consequence-of-a-real-specification)
 - [The unbounded register—quantities with no published external value](#the-unbounded-register-quantities-with-no-published-external-value)
   - [Known coverage gap in this register](#known-coverage-gap-in-this-register)
 - [Conformance](#conformance)
@@ -168,11 +168,11 @@ Every value is filed under **who locks it**, and that is the whole point.
 > notes**, **19 values in the tolerance register** and **14 quantities in the unbounded register**.
 > A correction note is a paragraph that names an earlier edition (the Provenance paragraph left
 > out); 6 paragraphs are not 6 corrections, because one paragraph can name two errors and one
-> correction can run over two. A tolerance register value is a row with its source and its strength.
-> An unbounded register quantity is a row for which the sweep found no published external value.
-> `node tools/provenance-counts.mjs` prints the three counts and fails if either file prints a
-> different figure. Where an earlier edition was wrong, the point is annotated as wrong rather than
-> quietly deleted.
+> correction can run over two. A tolerance register value is a row with its source or derivation;
+> its table's heading gives the strength. An unbounded register quantity is a row for which the
+> sweep found no published external value. `node tools/provenance-counts.mjs` prints the three
+> counts and fails if either file prints a different figure. Where an earlier edition was wrong, the
+> point is annotated as wrong rather than quietly deleted.
 
 ---
 
@@ -202,20 +202,22 @@ carried by geometry.
 compensate explicitly with a comment naming the source canvas. **Every pinned aspect number must
 state its provenance.**
 
-**External corroboration at BREAKS_IF_VIOLATED strength**, inside a vendor's own pixel-exact
-pipeline:
+**A related vendor recommendation, not the same rule.** It comes from inside a vendor's own
+pixel-exact pipeline:
 
 > "After importing your textures into the project as Sprites, set all Sprites to the same Pixels Per
 > Unit value."—Unity 2D Pixel Perfect package 5.0, _Pixel Perfect Camera_ (VENDOR_DOC)
 
-A single px→world scale shared by every sprite in a scene is the same invariant this rule states,
-from the other direction.
+One Pixels Per Unit value shared by a whole scene fixes how pixels turn into world units. It is a
+separate convention: a consumer that stretches a sprite still breaks this rule. Its strength is the
+one the register gives it, a recommendation.
 
 <a id="A2"></a>
 
 ### A2 · Power-of-two and NPOT—a recommendation, not a requirement
 
-Power-of-two dimensions are recommended by every engine and required by none on a modern target.
+Unity recommends power-of-two dimensions; on a WebGL2 or WebGPU target nothing here requires them
+(see the end of this section). This document holds no Godot or Unreal page for the recommendation.
 
 > "Ideally, Texture dimension sizes should be powers of two on each side (that is, 2, 4, 8, 16, 32,
 > 64, 128, 256, 512, 1024, 2048 pixels (px), and so on)."—Unity Manual, _Import a texture_
@@ -243,7 +245,7 @@ It returns in full the day a render target regresses to WebGL1.
 
 <a id="A3"></a>
 
-### A3 · Block compression—no divisibility requirement
+### A3 · ASTC block compression—no divisibility requirement
 
 > **This is where an earlier edition was most seriously wrong.** It asserted that ASTC requires the
 > texture dimensions to be a multiple of the block size, built a divisibility table on that
@@ -289,13 +291,13 @@ count, and an eviction policy the page cannot see.
 
 ### P2 · Resolution floor
 
-Compute the required device pixels as `CSS box width × devicePixelRatio`, and compare against the
+Compute the required device pixels as `painted width × devicePixelRatio`, and compare against the
 source width **for the state actually on screen**—a project with different canvases per animation
 state has a different floor per state, and the worst case is the one that matters.
 
-**Include any runtime scale factor in the box width.** A box that is multiplied by a perspective or
-depth scale does not have one width, it has a range, and the floor must be computed at the end of
-the range that demands the most pixels.
+**The painted width is the CSS width the image is really drawn at.** Under a contain fit the fitted
+axis decides it. Any runtime scale factor is included, once: a perspective or depth scale gives a
+range of widths, and the floor must be computed at the end that demands the most pixels.
 
 **External finding worth carrying:** non-integer upscale factors are documented as a distinct defect
 for this class of art, and at least one engine ships a floor() to prevent them.
@@ -478,17 +480,21 @@ Both are recovered by measuring the project's own corpus, once, per family—not
 ## Layer B—locked by the adopting project's own measurement
 
 **No external standard fixes a sprite canvas in pixels.** The sweep checked engine importers, atlas
-packers, store requirements, community sprite standards, and graphics API specifications; the only
-external bounds on canvas dimensions are **upper ceilings** (see the register) and the NPOT
-recommendation. Everything between those ceilings is a project decision.
+packers, store requirements, community sprite standards, and graphics API specifications. The
+external bounds on canvas dimensions are **upper ceilings** (see the register), the NPOT
+recommendation, and conditions of one format, API or feature—such as the multiple of four for BCn on
+Direct3D 11 and earlier (`A3`) and the 32 × 32 px minimum for a tight sprite mesh (see the
+register). Everything those leave open is a project decision.
 
 A project fills these slots in its conformance document, each with its provenance:
 
 - the anchor's position inside the canvas—**measurable; bounded by nobody**
-- canvas dimensions, per animation set—**measurable; bounded above only** (the register's texture
-  ceilings)
-- frame count per direction, and the number of directions—**measurable; bounded by nobody**
-- animation-set lengths and playback cadence—**measurable; bounded by nobody**
+- canvas dimensions, per animation set—**measurable; bounded only by the ceilings and conditions
+  above**
+
+**Not Layer B slots, by the entry test below:** frame count per direction, the number of directions,
+animation-set length and playback cadence. Another value there is a different design, not an error.
+They are Layer C and are filed in the unbounded register.
 
 **Not a Layer B slot:** the mapping from a direction to an index—which number in a filename means
 _facing south_. No instrument can produce that from the art; it is a label, and it is filed in the
@@ -498,13 +504,14 @@ not the absence of cost. Treat a change as a breaking migration of every file al
 
 **Layer B and the unbounded register sort on different axes, and a value may sit on both.**
 
-Layer B asks: _can the adopting project measure this against its own material?_ The unbounded
-register asks: _does any external body bound this?_
+Layer B asks: _can the adopting project measure this against its own material, so that a wrong value
+would show?_ The unbounded register asks: _does any external body bound this?_
 
 Those are independent. A value can be measurable by the project and unbounded by everyone else at
-the same time—a frame count is exactly that: you can count the delivered files, and no vendor
-publishes a number you should have counted against. Such a value belongs in **both** lists, and its
-conformance row says so: measured by us, bounded by nobody.
+the same time—the anchor's position inside the canvas is exactly that: an instrument finds it in the
+art, and nobody outside bounds it. Such a value sits on **both** axes, and its conformance row says
+so: measured by us, bounded by nobody. The unbounded register has no row for the position itself;
+its two anchor rows are about tolerance.
 
 **A value enters Layer B only if a wrong value would be a demonstrable error against something that
 exists independently of the declaration.** A canvas declared at 63 px when the file ships 64 px is
@@ -544,14 +551,15 @@ registers are not a hierarchy—they answer different questions.
 
 ## The anchor tolerance register—measured from external corpora
 
-**These are the numbers nobody publishes.** The sweep confirmed that no tool publishes a cross-frame
-anchor tolerance, and gave the structural reason: no tool stores a per-frame anchor it could
-validate (see the unbounded register). A tolerance can still be recovered—not by reading a
+**These numbers were found published nowhere.** The sweep found no tool that publishes a cross-frame
+anchor tolerance, and gave the structural reason: no tool it checked stores a per-frame anchor it
+could validate (see the unbounded register). A tolerance can still be recovered—not by reading a
 specification, but by **measuring the shipped work of people who have been tuning this for years**,
-with an instrument stated precisely enough that anyone can re-run it.
+with an instrument whose steps are stated below, so that it can be run again. One thing those steps
+leave open is how the foot band is rounded.
 
-That makes this a fourth class of evidence, distinct from the three below it:
-**EXTERNAL-MEASURED—not published anywhere, derived by measuring an external corpus.**
+That makes this a class of evidence of its own: **EXTERNAL-MEASURED—no published value found,
+derived by measuring an external corpus.**
 
 <a id="method-stated-so-the-numbers-can-be-checked-not-trusted"></a>
 
@@ -566,6 +574,9 @@ foot centre     horizontal centre of the alpha inside the foot band, NOT of the 
 two axes        inDir : drift within one direction's own cycle
                 xDir  : drift between the MEAN foot line of each direction
 ```
+
+The foot band is often not a whole number of rows: 3.75% of 24 px is 0.9 of a row. This document
+gives no rule for the part of a row. An adopting project states its own.
 
 The two axes answer different questions and must never be merged. `inDir` may legitimately be
 large—a stride lifts a foot, a lunge leaves the ground. `xDir` has no such excuse: nothing about any
@@ -603,7 +614,7 @@ alignment error       base = 1 px, ABSOLUTE, does not scale with character heigh
                       per-kind multiplier applies
 
 depicted movement     NOT absolute — a larger character's stride really does cross more pixels
-                      expressed as a fraction of character height
+                      a fraction of character height, not rounded: 27% of 24 px is 6.48 px
 ```
 
 | animation kind                                          | `xDir`—alignment     | `inDir`—alignment | `inDir`—depicted movement     |
@@ -619,12 +630,13 @@ what `tools/check.mjs` cross-checks, what a reader cites by line at a tag, and w
 reads as cells. **A change to the table means this figure is regenerated**; if the two ever
 disagree, the table wins._
 
-Every figure is the **p90 of the external corpora**, rounded up to a whole pixel. p90 rather than
-max because a corpus of that size contains its own defects, and rather than median because a spec
-that half of good work already fails is not a spec.
+Every figure is the **p90 of the external corpora**; the pixel figures are rounded up to a whole
+pixel—a share of height is not. p90 rather than max because a corpus of that size contains its own
+defects, and rather than median because a spec that half of good work already fails is not a spec.
 
 > **These are ceilings evidenced from outside, not targets.** The corpora measured have characters
-> 24–82 px tall and cannot resolve drift finer than one pixel. Art drawn at several hundred pixels
+> 24–82 px tall. One frame's foot line is a whole row, so drift between single frames is never finer
+> than one pixel; the mean of several frames can differ by less. Art drawn at several hundred pixels
 > has an order of magnitude more room, and the well-made sets in that range measure **0**. Quote the
 > ceiling when judging; quote your own best work when setting a target.
 
@@ -659,8 +671,9 @@ what was used   MEASUREMENTS ONLY. No pixel of either corpus was copied into any
 sample          314 external animation sets after kind classification
 kind labels     unambiguous in LPC (the filename IS the animation name); inferred from
                 filenames in Wesnoth, which is coarser — a drawn-bow "attack" whose feet
-                never move was classified as action, so the action band is, if anything,
-                slightly wider than the truth
+                never move was classified as action. Feet that never move can only lower
+                the p90 or leave it, so the action ceiling on depicted movement is, if
+                anything, lower than the truth; how much was not measured
 not covered     no web-platform corpus, no commercial corpus, no 3D-rendered-to-sprite corpus
 ```
 
@@ -674,33 +687,34 @@ re-derivation.
 
 ## The tolerance register—published external values
 
-Every row carries its source and its strength. **Read the strength column before using a number**: a
-tool default is a considered choice by one vendor, not a rule, and this register keeps them apart
-deliberately.
+Every row carries its source or its derivation; its strength is the heading of its table. **Read
+that heading before using a number**: a tool default is a considered choice by one vendor, not a
+rule, and this register keeps them apart deliberately.
 
 <a id="hard-a-gatekeeper-or-an-api-rejects-violations"></a>
 
 ### Hard—the violating result cannot exist
 
-| quantity                           | value                                                                                                                                                              | source                                                                      |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
-| Store listing screenshot, per side | **320 – 3840 px inclusive**                                                                                                                                        | Google Play Console Help, _Add preview assets_                              |
-| Store listing screenshot, aspect   | **max dimension ≤ 2 × min dimension**—any aspect from 1:2 to 2:1                                                                                                   | Google Play Console Help                                                    |
-| Store listing icon                 | **exactly 512 × 512 px**, 32-bit PNG with alpha, **≤ 1024 KB**                                                                                                     | Google Play Console Help                                                    |
-| Store feature graphic              | **exactly 1024 × 500 px**, JPEG or 24-bit PNG, no alpha                                                                                                            | Google Play Console Help                                                    |
-| Apple screenshot sizes             | a **set** of accepted sizes per display class, not one fixed size                                                                                                  | Apple, App Store Connect Help                                               |
-| Texture dimension ceiling          | **16384 × 16384 px**—importer will not accept larger                                                                                                               | Unity Manual, _Import a texture_                                            |
-| Texture dimension ceiling          | **8192 × 8192 px**, and only **with** an `.INI` change—set `MaxLODSize` in `BaseDeviceProfiles.ini`. Without it an imported 8192 texture renders at 4096, silently | Unreal Engine, _Texture Format Support and Settings_ (VENDOR_DOC)           |
-| Minimum size for tight sprite mesh | **32 × 32 px**—below this the engine silently forces Full Rect                                                                                                     | Unity Manual, _Sprite (2D and UI) texture Import Settings window reference_ |
+| quantity                           | value                                                                                                                                                                                             | source                                                                      |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Store listing screenshot, per side | **320 – 3840 px inclusive**                                                                                                                                                                       | Google Play Console Help, _Add preview assets_                              |
+| Store listing screenshot, aspect   | **max dimension ≤ 2.3 × min dimension** for standard phone and tablet screenshots—any aspect from 1:2.3 to 2.3:1                                                                                  | Google Play Console Help                                                    |
+| Store listing icon                 | **exactly 512 × 512 px**, 32-bit PNG with alpha, **≤ 1024 KB**                                                                                                                                    | Google Play Console Help                                                    |
+| Store feature graphic              | **exactly 1024 × 500 px**, JPEG or 24-bit PNG, no alpha                                                                                                                                           | Google Play Console Help                                                    |
+| Apple screenshot sizes             | a **set** of accepted sizes per display class, not one fixed size                                                                                                                                 | Apple, App Store Connect Help                                               |
+| Texture dimension ceiling          | **16384 × 16384 px**—importer will not accept larger                                                                                                                                              | Unity Manual, _Import a texture_                                            |
+| Texture dimension ceiling          | **8192 × 8192 px**, and only **with** an `.INI` change—set `MaxLODSize` to 8192 in `BaseDeviceProfiles.ini` and restart the editor. Without it an imported 8192 texture renders at 4096, silently | Unreal Engine, _Texture Format Support and Settings_ (VENDOR_DOC)           |
+| Minimum size for tight sprite mesh | **32 × 32 px**—below this the engine silently forces Full Rect                                                                                                                                    | Unity Manual, _Sprite (2D and UI) texture Import Settings window reference_ |
 
 A row belongs here when the violating output **cannot be produced**, by either of two mechanisms: a
 gatekeeper refuses the upload, or the engine silently overrides you. The second is the more
 dangerous of the two and is why the test is inviolability rather than rejection—an override leaves
-you with a result you did not ask for and no error to tell you so. Each row below says which
-mechanism applies.
+you with a result you did not ask for and no error to tell you so. The three engine rows above say
+which mechanism applies. The five store rows do not; they stand here as a gatekeeper's published
+requirements.
 
-**The 2:1 ratio rule is the strongest evidence this register contains**—it is a published tolerance
-expressed as a range rather than a point, by a gatekeeper that enforces it.
+**The 2.3:1 ratio rule is the strongest evidence this register contains**—it is a published
+tolerance expressed as a range rather than a point, by a gatekeeper that enforces it.
 
 <a id="recommendation-documented-cost-no-rejection"></a>
 
@@ -708,9 +722,10 @@ expressed as a range rather than a point, by a gatekeeper that enforces it.
 
 | quantity                | guidance                                                                                                                                | source                                  |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Power-of-two dimensions | preferred; NPOT costs memory and sample speed                                                                                           | Unity, corroborated by Godot and Unreal |
+| Power-of-two dimensions | preferred; NPOT costs memory and sample speed                                                                                           | Unity (no Godot or Unreal page is held) |
 | Integer upscale factors | fractional scaling distorts pixel-exact art; engines ship a floor() to avoid it                                                         | Godot 4, _Multiple resolutions_         |
 | Pixel-exact rendering   | one identical Pixels Per Unit across every sprite in a scene—nothing rejects, clamps, or detects a mismatch; it renders and looks wrong | Unity 2D Pixel Perfect 5.0              |
+| Atlas padding           | **"at least 2"**—a gutter between packed sprites, not empty canvas inside a frame (see the warning below the next table)                | TexturePacker                           |
 
 <a id="tool-default-one-vendor-s-considered-choice-cited-as-such"></a>
 
@@ -720,7 +735,6 @@ expressed as a range rather than a point, by a gatekeeper that enforces it.
 | ------------------------------------ | ----------------------- | ---------------------------- |
 | Atlas padding between packed sprites | **4 px** default        | Unity Sprite Atlas           |
 | Atlas padding                        | **2 px**                | libGDX TexturePacker         |
-| Atlas padding                        | **"at least 2"**        | TexturePacker                |
 | Atlas padding around each tile       | **1 px**, on by default | Godot 4.x TileSetAtlasSource |
 
 The Godot row is Godot's TileSet system, not its general image importer. `TileSetAtlasSource`'s
@@ -729,22 +743,23 @@ additional one pixel padding around each tile" (Godot 4.x documentation). Godot'
 sprite-sheet importer, `ResourceImporterTextureAtlas`, documents no padding property, so this row
 makes no claim about it.
 
-> ⚠️ **Do not spend these numbers on the wrong quantity.** Every one of them is a gutter inside one
-> packed texture—**between two sprites**, or for Godot **around each tile**—so that bilinear
-> filtering cannot sample a neighbour. Empty canvas **inside a single frame**—margin under a
-> character's feet, headroom above it—is a different quantity that happens to share the English word
-> "padding". The sceptic pass caught this register about to make exactly that substitution.
+> ⚠️ **Do not spend these numbers on the wrong quantity.** Every padding row here and above is a
+> gutter inside one packed texture—**between two sprites**, or for Godot **around each tile**—so
+> that bilinear filtering cannot sample a neighbour. Empty canvas **inside a single frame**—margin
+> under a character's feet, headroom above it—is a different quantity that happens to share the
+> English word "padding". The sceptic pass caught this register about to make exactly that
+> substitution.
 
 <a id="derived-arithmetic-a-consequence-of-a-real-specification"></a>
 
-### Derived arithmetic—a consequence of a real specification
+### Derived arithmetic—worked out, not published as a number
 
-| quantity              | derivation                                                                                                                                                                                                                                                                                                                                      |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Decode footprint      | `frames × w × h × 4` bytes at RGBA8                                                                                                                                                                                                                                                                                                             |
-| Block-compressed size | `ceil(w / bw) × ceil(h / bh) × 16` bytes—any `w`, `h`                                                                                                                                                                                                                                                                                           |
-| Contain-fit scale     | `min(boxW / srcW, boxH / srcH)`; the fitted axis determines the on-screen size                                                                                                                                                                                                                                                                  |
-| Half-texel offset     | a texel’s centre sits half a texel from the integer grid line, so the two conventions differ by exactly 0.5 and that gap is the offset, not a discrepancy (Microsoft Learn, _Coordinate Systems_ (Direct3D 10): “Linear sampling: Left Texel # = floor(U − 0.5)” · Vulkan specification, texel coordinate systems) (SPECIFICATION + VENDOR_DOC) |
+| quantity              | derivation                                                                                                                                                                                                                                                                                                                                                                    |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Decode footprint      | `frames × w × h × 4` bytes at RGBA8                                                                                                                                                                                                                                                                                                                                           |
+| Block-compressed size | ASTC: `ceil(w / bw) × ceil(h / bh) × 16` bytes—any `w`, `h`; vendor-level evidence, not a specification (`A3`)                                                                                                                                                                                                                                                                |
+| Contain-fit scale     | `min(boxW / srcW, boxH / srcH)`; the fitted axis determines the on-screen size                                                                                                                                                                                                                                                                                                |
+| Half-texel offset     | a texel’s centre sits half a texel from the integer grid line, so the two conventions differ by exactly 0.5 and that gap is the offset, not a discrepancy (Microsoft Learn, _Coordinate Systems_ (Direct3D 10), for a scaled coordinate: “Linear sampling: Left Texel # = floor(U − 0.5)”) (VENDOR_DOC). The Vulkan specification's texel coordinate section was not verified |
 
 ---
 
@@ -756,22 +771,22 @@ makes no claim about it.
 answer to "why not just use the international number?".** For each class below, the sweep looked and
 found nothing—and in most cases can say why nothing exists.
 
-| quantity                                                                                                  | why no external source exists                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Per-frame anchor consistency**—how far a foot line or an anchor may drift between the frames of one set | **The strongest negative result of the sweep.** Four tools were checked for a cross-frame anchor consistency check; **none publishes one**, because none stores a per-frame anchor it could validate. Pivot data, where it exists at all, is optional and user-authored. Nobody can publish a tolerance on a quantity their format does not record. **The finding stands—and the number was recovered anyway, by measuring external corpora rather than citing one. See the anchor tolerance register above.** |
-| Anchor tolerance in general                                                                               | Same evidence: five tools, zero published tolerances, zero validation hooks, one human-eyeball preview. **Same resolution: measured, never cited.**                                                                                                                                                                                                                                                                                                                                                            |
-| Frame count per direction; animation-set length                                                           | An animation-density choice traded against file count and RAM. Tools publish frame _ordering_ support and never a frame _count_—there is no interoperation surface.                                                                                                                                                                                                                                                                                                                                            |
-| Direction-to-index mapping                                                                                | An application-private key into a filename template. No external consumer exists, so no external body can bound it.                                                                                                                                                                                                                                                                                                                                                                                            |
-| Filename templates                                                                                        | A private contract between a project's art side and its own loader.                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Playback cadence, sampling stride, movement constants, camera scale ramps                                 | Feel-tuning constants. Standards publish timing only where it crosses safety or interop (flash thresholds, frame pacing); a cadence crosses neither. Violating them changes how a game **feels**.                                                                                                                                                                                                                                                                                                              |
-| Component box geometry and its internal margins                                                           | Layout of one component in one application. No external consumer, therefore no external bound even in principle.                                                                                                                                                                                                                                                                                                                                                                                               |
-| Cache lifetime for shipped assets                                                                         | HTTP standards define the `max-age` **mechanism** and deliberately never a value: the correct TTL is a function of deploy cadence and whether URLs are content-addressed.                                                                                                                                                                                                                                                                                                                                      |
-| Art payload budget                                                                                        | Set by target download time on target networks—a product decision, not a format property.                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Image format choice among universally-supported options                                                   | Standards publish what a decoder must **accept**, never which accepted format a producer should **emit**.                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Acceptability of a RAM ceiling                                                                            | The number derives cleanly; its acceptability does not. No vendor publishes a per-app texture-RAM budget for a browser tab.                                                                                                                                                                                                                                                                                                                                                                                    |
-| Requiring every frame of one set to share a canvas                                                        | **No format requires this, and the industry answer is the opposite**: carry the untrimmed frame of reference in per-frame metadata and let frames differ. A project may still adopt the stricter rule—but as its own Layer B choice, not as a standard.                                                                                                                                                                                                                                                        |
-| Number of directions in a set                                                                             | A coverage choice traded against art budget—four directions, eight, or a mirrored set. Nothing outside the project bounds it: no tool publishes a direction count, and no consumer of the files can tell you what yours should be. Countable off the delivery once it exists; not derivable before it does.                                                                                                                                                                                                    |
-| Device-fleet format support percentages                                                                   | Telemetry that moves month to month as the installed base turns over. Re-check at port-decision time; never carry the number forward.                                                                                                                                                                                                                                                                                                                                                                          |
+| quantity                                                                                                  | why no external source exists                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Per-frame anchor consistency**—how far a foot line or an anchor may drift between the frames of one set | **The strongest negative result of the sweep.** A published tolerance, or a check for it, was looked for: **none was found among the tools that were checked**, and the list was not kept, so no count is given. None of those tools stores a per-frame anchor it could validate. Pivot data, where it exists at all, is optional and user-authored. None of them can give a tolerance on a quantity its format does not store. **The finding stands—and the number was recovered anyway, by measuring external corpora rather than citing one. See the anchor tolerance register above.** |
+| Anchor tolerance in general                                                                               | Same evidence: no published tolerance and no validation hook was found among the tools that were checked, and one of them has a preview judged by eye. The list was not kept, so no count is given. **Same resolution: measured, never cited.**                                                                                                                                                                                                                                                                                                                                            |
+| Frame count per direction; animation-set length                                                           | An animation-density choice traded against file count and RAM. Tools publish frame _ordering_ support and never a frame _count_—there is no interoperation surface.                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Direction-to-index mapping                                                                                | An application-private key into a filename template. No external consumer exists, so no external body can bound it.                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Filename templates                                                                                        | A private contract between a project's art side and its own loader.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Playback cadence, sampling stride, movement constants, camera scale ramps                                 | Feel-tuning constants. Standards publish timing only where it crosses safety or interop (flash thresholds, frame pacing); a cadence crosses neither. Violating them changes how a game **feels**.                                                                                                                                                                                                                                                                                                                                                                                          |
+| Component box geometry and its internal margins                                                           | Layout of one component in one application. No external consumer, therefore no external bound even in principle.                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Cache lifetime for shipped assets                                                                         | HTTP standards define the `max-age` **mechanism** and deliberately never a value: the correct TTL is a function of deploy cadence and whether URLs are content-addressed.                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Art payload budget                                                                                        | Set by target download time on target networks—a product decision, not a format property.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Image format choice among universally-supported options                                                   | Standards publish what a decoder must **accept**, never which accepted format a producer should **emit**.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Acceptability of a RAM ceiling                                                                            | The number derives cleanly; its acceptability does not. No vendor publishes a per-app texture-RAM budget for a browser tab.                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Requiring every frame of one set to share a canvas                                                        | **No format requires this, and the industry answer is the opposite**: carry the untrimmed frame of reference in per-frame metadata and let frames differ. A project may still adopt the stricter rule—but as its own Layer C choice, not as a standard.                                                                                                                                                                                                                                                                                                                                    |
+| Number of directions in a set                                                                             | A coverage choice traded against art budget—four directions, eight, or a mirrored set. Nothing outside the project bounds it: no tool publishes a direction count, and no consumer of the files can tell you what yours should be. Countable off the delivery once it exists; not derivable before it does.                                                                                                                                                                                                                                                                                |
+| Device-fleet format support percentages                                                                   | Telemetry that moves month to month as the installed base turns over. Re-check at port-decision time; never carry the number forward.                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
 <a id="known-coverage-gap-in-this-register"></a>
 

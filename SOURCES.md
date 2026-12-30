@@ -51,17 +51,22 @@ title matches no line of the standard. S-037 has no line, as before.
 stands below the figure moved by five, and each citation was found again at its new line. The rows
 above the figure did not move.
 
+**Shifted again, 2026-12-30, with the corrections that `CHANGELOG.md` lists under `[3.0.0]`.** They
+add one line in section A1, one in section A2, and more below line 480. The 38 rows whose citation
+stands after line 218 were taken again, and S-040 moved to the Recommendation table. The rows above
+did not move.
+
 ## Class
 
 The standard's third standing rule: every citation states whether it is a **specification**, a
 **vendor document**, a **tool default**, or a **recommendation**. They do not weigh the same. The
-standard itself tags only seven of its citations inline, all of them `VENDOR_DOC` or
-`RECOMMENDATION`; `SPECIFICATION` and `TOOL_DEFAULT` appear zero times as a citation tag, though
-`TOOL_DEFAULT` names a register heading. Every class assignment below not carried by an inline tag
-in the standard was made here, by the caretaker, and is open to the owner's correction.
+standard itself tags nine of its citations inline, seven `VENDOR_DOC` and two `RECOMMENDATION`;
+`SPECIFICATION` and `TOOL_DEFAULT` appear zero times as a citation tag, though `TOOL_DEFAULT` names
+a register heading. Every class assignment below not carried by an inline tag in the standard was
+made here, by the caretaker, and is open to the owner's correction.
 
 **One value outside the four.** The corpus rows (S-024, S-025) are classed `EXTERNAL-MEASURED`—the
-standard's own fourth evidence class. A corpus is material a measurement was taken from, not a
+standard's own class for a measured corpus. A corpus is material a measurement was taken from, not a
 document making a claim, and forcing it into one of the four would be the mis-attribution this
 register exists to prevent. This is a fifth enum value and a checker built to the four-value schema
 will reject it. That rejection is the intended signal, not an oversight.
@@ -105,13 +110,13 @@ therefore recorded as unverified rather than guessed.
 | S-003 | "the only one WebGL/WebGPU exposes" (UV 0–1)             | 191  | SPECIFICATION | UNREACHABLE—403 on `registry.khronos.org/webgl/specs/latest/1.0/`                                                        | WebGL 1.0               | 2026-08-11 | never      |
 | S-004 | `VkSamplerCreateInfo::unnormalizedCoordinates = VK_TRUE` | 192  | SPECIFICATION | https://docs.vulkan.org/spec/latest/chapters/samplers.html                                                               | spec `latest` (rolling) | 2026-08-11 | 1y         |
 | S-005 | `constexpr sampler s(coord::pixel, …)`                   | 193  | SPECIFICATION | https://developer.apple.com/metal/Metal-Shading-Language-Specification.pdf                                               | unversioned at the URL  | 2026-08-11 | 1y         |
-| S-009 | "On WebGL1 specifically"—NPOT sampling restrictions      | 233  | SPECIFICATION | UNREACHABLE—403 on `registry.khronos.org/webgl/specs/latest/1.0/`                                                        | WebGL 1.0 / GLES 2.0    | 2026-08-11 | never      |
-| S-011 | "could not reach a Khronos _specification_" (ASTC)       | 258  | SPECIFICATION | UNREACHABLE—403 across `registry.khronos.org`                                                                            | —                       | 2026-08-11 | 2y         |
-| S-018 | OpenGL 1.0 (1992)                                        | 387  | SPECIFICATION | UNREACHABLE—403 on `registry.khronos.org/OpenGL/specs/gl/glspec10.pdf` and on `registry.khronos.org/OpenGL/index_gl.php` | 1.0 (1992)              | 2026-08-11 | never      |
-| S-043 | HTTP standards define the `max-age` **mechanism**        | 768  | SPECIFICATION | https://www.rfc-editor.org/rfc/rfc9111.html                                                                              | RFC 9111 (June 2022)    | 2026-08-11 | never      |
+| S-009 | "On WebGL1 specifically"—NPOT sampling restrictions      | 235  | SPECIFICATION | UNREACHABLE—403 on `registry.khronos.org/webgl/specs/latest/1.0/`                                                        | WebGL 1.0 / GLES 2.0    | 2026-08-11 | never      |
+| S-011 | "could not reach a Khronos _specification_" (ASTC)       | 260  | SPECIFICATION | UNREACHABLE—403 across `registry.khronos.org`                                                                            | —                       | 2026-08-11 | 2y         |
+| S-018 | OpenGL 1.0 (1992)                                        | 389  | SPECIFICATION | UNREACHABLE—403 on `registry.khronos.org/OpenGL/specs/gl/glspec10.pdf` and on `registry.khronos.org/OpenGL/index_gl.php` | 1.0 (1992)              | 2026-08-11 | never      |
+| S-043 | HTTP standards define the `max-age` **mechanism**        | 783  | SPECIFICATION | https://www.rfc-editor.org/rfc/rfc9111.html                                                                              | RFC 9111 (June 2022)    | 2026-08-11 | never      |
 
 **`registry.khronos.org` blocks automated fetches.** Four distinct URLs on that host returned 403,
-including the one the standard's own honest-weakness note (lines 258 to 261, re-derived 2026-12-30;
+including the one the standard's own honest-weakness note (lines 260 to 263, re-derived 2026-12-30;
 line 252 at 2026-09-03 and line 236 at 08-11; "the external sweep could not reach a Khronos
 _specification_") says the sweep could not reach. The standard was right about the reach; the block
 is at the host, not the document. S-004 is reachable only because Khronos also publishes the Vulkan
@@ -126,23 +131,23 @@ version string are unread. The locator is confirmed live; the citation is not co
 | id    | cited as                                                                    | line | class          | url                                                                                                                     | version                  | accessed   | revalidate |
 | ----- | --------------------------------------------------------------------------- | ---- | -------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------ | ---------- | ---------- |
 | S-006 | Unity 2D Pixel Perfect package 5.0, _Pixel Perfect Camera_                  | 209  | VENDOR_DOC     | https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@5.0/manual/index.html                                      | package 5.0.3            | 2026-08-11 | 180d       |
-| S-007 | Unity Manual, _Import a texture_                                            | 221  | RECOMMENDATION | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-008 | Unity Manual, _Import a texture_                                            | 231  | VENDOR_DOC     | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-010 | "MDN tutorial prose"                                                        | 237  | VENDOR_DOC     | https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/Tutorial/Using_textures_in_WebGL                             | unversioned              | 2026-08-11 | 180d       |
-| S-012 | BCn on **Direct3D 11 and earlier**                                          | 255  | VENDOR_DOC     | https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression | page updated 2025-04-15  | 2026-08-11 | never      |
-| S-013 | Godot 4 documentation, _Multiple resolutions_                               | 303  | RECOMMENDATION | https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html                                    | `/en/stable/` serves 4.7 | 2026-08-11 | 180d       |
-| S-014 | Aseprite (`sourceSize` / `spriteSourceSize`)                                | 344  | VENDOR_DOC     | https://gist.github.com/dacap/db18e5747a4b6e208d3c                                                                      | unversioned              | 2026-08-11 | 1y         |
-| S-015 | libGDX (`offsetX` / `originalWidth`)                                        | 345  | VENDOR_DOC     | https://github.com/libgdx/libgdx/blob/master/gdx/src/com/badlogic/gdx/graphics/g2d/TextureAtlas.java                    | `master`                 | 2026-08-11 | 1y         |
-| S-016 | Unity (`Sprite.pivot` in import metadata)                                   | 345  | VENDOR_DOC     | https://docs.unity3d.com/ScriptReference/Sprite-pivot.html                                                              | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-019 | `SpriteAlignment.BottomCenter`—Unity ScriptReference                        | 403  | VENDOR_DOC     | https://docs.unity3d.com/ScriptReference/SpriteAlignment.BottomCenter.html                                              | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-022 | `Sprite.pixelsPerUnit`—Unity ScriptReference                                | 445  | VENDOR_DOC     | https://docs.unity3d.com/ScriptReference/Sprite-pixelsPerUnit.html                                                      | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-023 | `SpriteBase3D.pixel_size`—Godot 4 documentation                             | 448  | VENDOR_DOC     | https://docs.godotengine.org/en/stable/classes/class_spritebase3d.html                                                  | `/en/stable/` serves 4.7 | 2026-08-11 | 180d       |
-| S-031 | Unity Manual, _Import a texture_ (texture dimension ceiling)                | 692  | VENDOR_DOC     | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-032 | Unreal Engine, _Texture Format Support and Settings_                        | 693  | VENDOR_DOC     | https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-format-support-and-settings-in-unreal-engine        | UE 5.8 documentation     | 2026-08-11 | 180d       |
-| S-033 | Unity Manual, _Sprite (2D and UI) texture Import Settings window reference_ | 694  | VENDOR_DOC     | https://docs.unity3d.com/Manual/texture-type-sprite.html                                                                | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-034 | Unity 2D Pixel Perfect 5.0                                                  | 713  | VENDOR_DOC     | https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@5.0/manual/index.html                                      | package 5.0.3            | 2026-08-11 | 180d       |
-| S-035 | Unity, corroborated by Godot and Unreal                                     | 711  | RECOMMENDATION | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-036 | Godot 4, _Multiple resolutions_                                             | 712  | RECOMMENDATION | https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html                                    | `/en/stable/` serves 4.7 | 2026-08-11 | 180d       |
+| S-007 | Unity Manual, _Import a texture_                                            | 223  | RECOMMENDATION | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-008 | Unity Manual, _Import a texture_                                            | 233  | VENDOR_DOC     | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-010 | "MDN tutorial prose"                                                        | 239  | VENDOR_DOC     | https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/Tutorial/Using_textures_in_WebGL                             | unversioned              | 2026-08-11 | 180d       |
+| S-012 | BCn on **Direct3D 11 and earlier**                                          | 257  | VENDOR_DOC     | https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression | page updated 2025-04-15  | 2026-08-11 | never      |
+| S-013 | Godot 4 documentation, _Multiple resolutions_                               | 305  | RECOMMENDATION | https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html                                    | `/en/stable/` serves 4.7 | 2026-08-11 | 180d       |
+| S-014 | Aseprite (`sourceSize` / `spriteSourceSize`)                                | 346  | VENDOR_DOC     | https://gist.github.com/dacap/db18e5747a4b6e208d3c                                                                      | unversioned              | 2026-08-11 | 1y         |
+| S-015 | libGDX (`offsetX` / `originalWidth`)                                        | 347  | VENDOR_DOC     | https://github.com/libgdx/libgdx/blob/master/gdx/src/com/badlogic/gdx/graphics/g2d/TextureAtlas.java                    | `master`                 | 2026-08-11 | 1y         |
+| S-016 | Unity (`Sprite.pivot` in import metadata)                                   | 347  | VENDOR_DOC     | https://docs.unity3d.com/ScriptReference/Sprite-pivot.html                                                              | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-019 | `SpriteAlignment.BottomCenter`—Unity ScriptReference                        | 405  | VENDOR_DOC     | https://docs.unity3d.com/ScriptReference/SpriteAlignment.BottomCenter.html                                              | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-022 | `Sprite.pixelsPerUnit`—Unity ScriptReference                                | 447  | VENDOR_DOC     | https://docs.unity3d.com/ScriptReference/Sprite-pixelsPerUnit.html                                                      | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-023 | `SpriteBase3D.pixel_size`—Godot 4 documentation                             | 450  | VENDOR_DOC     | https://docs.godotengine.org/en/stable/classes/class_spritebase3d.html                                                  | `/en/stable/` serves 4.7 | 2026-08-11 | 180d       |
+| S-031 | Unity Manual, _Import a texture_ (texture dimension ceiling)                | 705  | VENDOR_DOC     | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-032 | Unreal Engine, _Texture Format Support and Settings_                        | 706  | VENDOR_DOC     | https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-format-support-and-settings-in-unreal-engine        | UE 5.8 documentation     | 2026-08-11 | 180d       |
+| S-033 | Unity Manual, _Sprite (2D and UI) texture Import Settings window reference_ | 707  | VENDOR_DOC     | https://docs.unity3d.com/Manual/texture-type-sprite.html                                                                | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-034 | Unity 2D Pixel Perfect 5.0                                                  | 727  | VENDOR_DOC     | https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@5.0/manual/index.html                                      | package 5.0.3            | 2026-08-11 | 180d       |
+| S-035 | Unity (no Godot or Unreal page is held)                                     | 725  | RECOMMENDATION | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-036 | Godot 4, _Multiple resolutions_                                             | 726  | RECOMMENDATION | https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html                                    | `/en/stable/` serves 4.7 | 2026-08-11 | 180d       |
 
 **Godot's `/en/stable/` is a moving pointer, not a version.** On the access date it serves **Godot
 4.7**. A reader following these URLs a year from now will be reading a different engine release
@@ -161,22 +166,22 @@ then cited this package a second time under the wrong name, and a search for "Un
 5.0" found only S-006. 2.0.5 restores the source (`ERRATA.md`, E-006), and S-034 points at the row
 again.
 
-One title is corrected and one attribution stays open, neither of them a defect in substance. The
+One title is corrected and one attribution is taken back, neither of them a defect in substance. The
 standard now cites S-033 by its page's title, _"Sprite (2D and UI) texture Import Settings window
-reference"_; it used to say _"Sprite texture type reference"_. S-035's attribution names Godot and
-Unreal as corroborating the Unity recommendation but names no Godot or Unreal page; only the Unity
-locator can be supplied without guessing.
+reference"_; it used to say _"Sprite texture type reference"_. S-035's attribution used to name
+Godot and Unreal as corroborating the Unity recommendation, with no page of either; the standard now
+says that it holds none.
 
 ## Store and platform policy
 
 | id    | cited as                                                              | line                 | class          | url                                                                                                    | version     | accessed   | revalidate |
 | ----- | --------------------------------------------------------------------- | -------------------- | -------------- | ------------------------------------------------------------------------------------------------------ | ----------- | ---------- | ---------- |
-| S-017 | "An Android App Bundle that targets texture compression formats…"     | 375                  | VENDOR_DOC     | https://developer.android.com/guide/playcore/asset-delivery/texture-compression                        | unversioned | 2026-12-10 | 90d        |
-| S-026 | Google Play Console Help, _Add preview assets_ (screenshot, per side) | 687                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-12-10 | 90d        |
-| S-027 | Google Play Console Help (screenshot, aspect)                         | 688                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-08-11 | 90d        |
-| S-028 | Google Play Console Help (listing icon)                               | 689                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-12-10 | 90d        |
-| S-029 | Google Play Console Help (feature graphic)                            | 690                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-12-10 | 90d        |
-| S-030 | Apple, App Store Connect Help (screenshot sizes)                      | 691                  | VENDOR_DOC     | https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications | unversioned | 2026-12-10 | 90d        |
+| S-017 | "An Android App Bundle that targets texture compression formats…"     | 377                  | VENDOR_DOC     | https://developer.android.com/guide/playcore/asset-delivery/texture-compression                        | unversioned | 2026-12-10 | 90d        |
+| S-026 | Google Play Console Help, _Add preview assets_ (screenshot, per side) | 700                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-12-10 | 90d        |
+| S-027 | Google Play Console Help (screenshot, aspect)                         | 701                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-12-10 | 90d        |
+| S-028 | Google Play Console Help (listing icon)                               | 702                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-12-10 | 90d        |
+| S-029 | Google Play Console Help (feature graphic)                            | 703                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-12-10 | 90d        |
+| S-030 | Apple, App Store Connect Help (screenshot sizes)                      | 704                  | VENDOR_DOC     | https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications | unversioned | 2026-12-10 | 90d        |
 | S-037 | Google Play Console Help (listing aspect targets)                     | **REMOVED in 1.1.0** | RECOMMENDATION | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-08-11 | never      |
 
 **S-037 is no longer cited.** Its row, "Store listing aspect targets", left the standard in 1.1.0
@@ -189,14 +194,14 @@ carries the shortest interval in the register.
 
 ## Tool defaults and atlas packers
 
-| id    | cited as                     | line | class        | url                                                                                           | version                | accessed   | revalidate |
-| ----- | ---------------------------- | ---- | ------------ | --------------------------------------------------------------------------------------------- | ---------------------- | ---------- | ---------- |
-| S-020 | cocos2d-x                    | 419  | TOOL_DEFAULT | https://docs.cocos2d-x.org/api-ref/cplusplus/v4x/d3/d5c/classcocos2d_1_1_sprite.html          | v4.x                   | 2026-08-11 | 1y         |
-| S-021 | Tiled                        | 423  | TOOL_DEFAULT | https://doc.mapeditor.org/en/stable/manual/objects/                                           | `/en/stable/` → 1.12   | 2026-08-11 | 1y         |
-| S-038 | Unity Sprite Atlas           | 721  | TOOL_DEFAULT | https://docs.unity3d.com/6000.3/Documentation/Manual/sprite/atlas/sprite-atlas-reference.html | Unity 6.3 LTS (6000.3) | 2026-08-11 | 180d       |
-| S-039 | libGDX TexturePacker         | 722  | TOOL_DEFAULT | https://libgdx.com/wiki/tools/texture-packer                                                  | unversioned (wiki)     | 2026-08-11 | 1y         |
-| S-040 | TexturePacker                | 723  | TOOL_DEFAULT | https://www.codeandweb.com/texturepacker/documentation/texture-settings                       | unversioned            | 2026-08-11 | 1y         |
-| S-041 | Godot 4.x TileSetAtlasSource | 724  | TOOL_DEFAULT | https://docs.godotengine.org/en/stable/classes/class_tilesetatlassource.html                  | Godot 4.7 (`stable`)   | 2026-09-25 | 180d       |
+| id    | cited as                     | line | class          | url                                                                                           | version                | accessed   | revalidate |
+| ----- | ---------------------------- | ---- | -------------- | --------------------------------------------------------------------------------------------- | ---------------------- | ---------- | ---------- |
+| S-020 | cocos2d-x                    | 421  | TOOL_DEFAULT   | https://docs.cocos2d-x.org/api-ref/cplusplus/v4x/d3/d5c/classcocos2d_1_1_sprite.html          | v4.x                   | 2026-08-11 | 1y         |
+| S-021 | Tiled                        | 425  | TOOL_DEFAULT   | https://doc.mapeditor.org/en/stable/manual/objects/                                           | `/en/stable/` → 1.12   | 2026-08-11 | 1y         |
+| S-038 | Unity Sprite Atlas           | 736  | TOOL_DEFAULT   | https://docs.unity3d.com/6000.3/Documentation/Manual/sprite/atlas/sprite-atlas-reference.html | Unity 6.3 LTS (6000.3) | 2026-08-11 | 180d       |
+| S-039 | libGDX TexturePacker         | 737  | TOOL_DEFAULT   | https://libgdx.com/wiki/tools/texture-packer                                                  | unversioned (wiki)     | 2026-08-11 | 1y         |
+| S-040 | TexturePacker                | 728  | RECOMMENDATION | https://www.codeandweb.com/texturepacker/documentation/texture-settings                       | unversioned            | 2026-08-11 | 1y         |
+| S-041 | Godot 4.x TileSetAtlasSource | 738  | TOOL_DEFAULT   | https://docs.godotengine.org/en/stable/classes/class_tilesetatlassource.html                  | Godot 4.7 (`stable`)   | 2026-09-25 | 180d       |
 
 S-038 is the one row that had to be version-pinned: the versionless
 `docs.unity3d.com/Manual/sprite-atlas-reference.html` returns 404, and the page lives under a
@@ -232,15 +237,14 @@ unreachable rather than filled with a plausible URL. It is a third citation with
 source, alongside the two the audit already named.
 
 S-040's page states the "at least" guidance the standard quotes but publishes no default value for
-it, which makes `TOOL_DEFAULT` the weaker of the two possible classes for that row; `RECOMMENDATION`
-is arguably the truer one. Owner's call—the register does not reclassify a citation on its own.
+it, so the standard files the row under Recommendation and its class here is `RECOMMENDATION`.
 
 ## Corpora
 
 | id    | cited as                                        | line | class             | url                                                                                | version               | accessed   | revalidate |
 | ----- | ----------------------------------------------- | ---- | ----------------- | ---------------------------------------------------------------------------------- | --------------------- | ---------- | ---------- |
-| S-024 | Universal LPC Spritesheet (Liberated Pixel Cup) | 640  | EXTERNAL-MEASURED | https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator | unversioned (rolling) | 2026-08-11 | 1y         |
-| S-025 | Battle for Wesnoth                              | 647  | EXTERNAL-MEASURED | https://github.com/wesnoth/wesnoth                                                 | unversioned (rolling) | 2026-08-11 | 1y         |
+| S-024 | Universal LPC Spritesheet (Liberated Pixel Cup) | 652  | EXTERNAL-MEASURED | https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator | unversioned (rolling) | 2026-08-11 | 1y         |
+| S-025 | Battle for Wesnoth                              | 659  | EXTERNAL-MEASURED | https://github.com/wesnoth/wesnoth                                                 | unversioned (rolling) | 2026-08-11 | 1y         |
 
 Both repositories exist, both ship the per-file credit files the standard names (`CREDITS.csv`,
 `copyrights.csv`), and both describe the per-file licence structure the standard describes. The
@@ -249,33 +253,36 @@ two citations in the whole document that carry any locator at all.
 
 ## Locators for claims the standard makes without naming a source
 
-These rows are **not** citations in the standard. Each supplies the locator for a claim the standard
-states with no attribution, or with an attribution an audit has questioned. They are recorded here
-so the owner has the right URL in hand when deciding what, if anything, to do about the frozen text.
+These rows are **not** citations in the standard, except S-044, which it cites by name. Each of the
+others supplies the locator for a claim the standard states, or once stated, with no attribution or
+with one an audit has questioned. They are recorded here so the owner has the right URL in hand when
+deciding what, if anything, to do about the frozen text.
 
 | id    | cited as                                                                  | line           | class         | url                                                                                                               | version                 | accessed   | revalidate |
 | ----- | ------------------------------------------------------------------------- | -------------- | ------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------- | ---------- | ---------- |
 | S-042 | Microsoft Learn, _Bilinear Texture Filtering_                             | **UNRESOLVED** | VENDOR_DOC    | https://learn.microsoft.com/en-us/windows/win32/direct3d9/bilinear-texture-filtering                              | page updated 2025-03-11 | 2026-08-11 | never      |
-| S-044 | _(not attributed)_—Coordinate Systems (Direct3D 10)                       | 747            | VENDOR_DOC    | https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-coordinates | page updated 2025-03-11 | 2026-08-11 | never      |
-| S-045 | _(not attributed)_—Vulkan sampling coordinate systems                     | 747            | SPECIFICATION | https://docs.vulkan.org/spec/latest/chapters/textures.html                                                        | spec `latest` (rolling) | 2026-08-11 | 1y         |
-| S-046 | _(not attributed)_—"block-compression documentation from tooling vendors" | 260            | VENDOR_DOC    | https://github.com/ARM-software/astc-encoder/blob/main/Docs/FileFormat.md                                         | `main`                  | 2026-08-11 | 1y         |
+| S-044 | Microsoft Learn, _Coordinate Systems_ (Direct3D 10)                       | 762            | VENDOR_DOC    | https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-coordinates | page updated 2025-03-11 | 2026-08-11 | never      |
+| S-045 | _(named as not verified, not cited)_—Vulkan sampling coordinate systems   | 762            | SPECIFICATION | https://docs.vulkan.org/spec/latest/chapters/textures.html                                                        | spec `latest` (rolling) | 2026-08-11 | 1y         |
+| S-046 | _(not attributed)_—"block-compression documentation from tooling vendors" | 262            | VENDOR_DOC    | https://github.com/ARM-software/astc-encoder/blob/main/Docs/FileFormat.md                                         | `main`                  | 2026-08-11 | 1y         |
 
 **S-042's `line` is UNRESOLVED as of 2026-09-03**—no distinct citation of "Bilinear Texture
 Filtering" was found anywhere in the current standard; the half-texel-offset discussion this row
 used to sit beside (old line 668) has been consolidated into the single derived-arithmetic table row
-now carrying S-044/S-045 (line 747, re-derived 2026-12-22), and that row cites Coordinate Systems +
-Vulkan by name but not this URL. The url itself is not in question—only whether the standard still
-cites it at all. Left unresolved rather than pointed at the merged row it may no longer belong to.
+now carrying S-044/S-045 (line 762, re-derived 2026-12-30; line 747 at 2026-12-22), and that row
+cites Coordinate Systems by name, and names Vulkan only to say that it was not verified; it does not
+carry this URL. The url itself is not in question—only whether the standard still cites it at all.
+Left unresolved rather than pointed at the merged row it may no longer belong to.
 
 S-042 is live and the page is exactly what its title says, but the substance the standard attributes
-to it is not on it. S-044 and S-045 are where that substance actually lives—now consolidated into
-one table row (line 747, re-derived 2026-12-22) rather than the separate prose line each held at
-08-11.
+to it is not on it. S-044 is where that substance actually lives. S-045 is the locator of the Vulkan
+page; its texel coordinate section was not verified (`ERRATA.md`, E-002). Both are now consolidated
+into one table row (line 762, re-derived 2026-12-30; line 747 at 2026-12-22) rather than the
+separate prose line each held at 08-11.
 
 S-046 supplies the vendor-level locator for the ASTC padding correction. The standard states at
-lines 259 and 260 (re-derived 2026-12-30; line 253 at 2026-09-03 and line 237 at 08-11) that the
+lines 261 and 262 (re-derived 2026-12-30; line 253 at 2026-09-03 and line 237 at 08-11) that the
 correction is "corroborated at **vendor level only** (block-compression documentation from tooling
 vendors)" and names no vendor—this is Arm's own encoder documentation, and it states the padding
-behaviour directly. The standard's "Honest weakness" note, which begins at line 258 (re-derived
+behaviour directly. The standard's "Honest weakness" note, which begins at line 260 (re-derived
 2026-12-30; line 252 at 2026-09-03 and line 236 at 08-11), stands unchanged: this is vendor
 documentation, not the Khronos specification, and it must keep being cited as such.

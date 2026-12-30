@@ -232,3 +232,12 @@ figure the standard cites from them was found in the raw page's text.
 S-027 is given no verdict: the page's wording differs from the standard's value, which none of the
 three verdicts covers, and the value is the owner's to rule on. Its `accessed` date in `SOURCES.md`
 stays at 2026-08-11 until then.
+
+_(2026-12-10, after the ruling: the owner ruled that the standard follows the page. The sentence
+read is:_
+
+> For standard phone and tablet screenshots, the maximum dimension can't be more than 2.3 times as
+> long as the minimum dimension.
+
+_The row moves from 2 × to 2.3 × (`ERRATA.md` E-018), and S-027's `accessed` date in `SOURCES.md` is
+now 2026-12-10. The paragraph above is kept as written.)_

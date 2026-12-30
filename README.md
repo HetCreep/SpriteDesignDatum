@@ -1,12 +1,12 @@
 # Sprite Design Datum
 
 **A geometry standard for 2D sprite art—and, more usefully, an honest map of which parts of that
-geometry have a real external standard and which parts nobody has ever published.**
+geometry have a real external standard and for which parts no published one was found.**
 
 📄 **The standard itself: [`SPRITE-DESIGN-DATUM.md`](SPRITE-DESIGN-DATUM.md)**
 
 🔗 **Cite
-[`SPRITE-DESIGN-DATUM.md` at a signed tag](https://github.com/HetCreep/SpriteDesignDatum/blob/v2.0.7/SPRITE-DESIGN-DATUM.md)**—rule
+[`SPRITE-DESIGN-DATUM.md` at a signed tag](https://github.com/HetCreep/SpriteDesignDatum/blob/v3.0.0/SPRITE-DESIGN-DATUM.md)**—rule
 ids resolve as anchors there, so a conformance record in another project can point at `#L1` and keep
 working when a heading is reworded.
 
@@ -21,9 +21,9 @@ of the page. Measured—0 of 13 rule anchors survive the render, 13 of 13 surviv
 
 Ask "what canvas size should my sprites be?" and you will get confident answers from a dozen
 sources, none of which agree, none of which cite anything. Ask "how far may a character's feet drift
-between the frames of one animation?" and you will get nothing at all—because **no engine, no atlas
-packer, and no store publishes that number.** Four tools were checked; none stores a per-frame
-anchor it could validate, so none can publish a tolerance on it.
+between the frames of one animation?" and you may get nothing at all: **no published number was
+found for it among the tools that were checked,** and the list was not kept, so no count is given.
+None of them stores a per-frame anchor it could validate, so none can publish a tolerance on it.
 
 That gap is the problem. A team fills it by guessing, the guess becomes a convention, the convention
 becomes "the way it's done", and three renderers later nobody can say why the same character renders
@@ -40,8 +40,8 @@ This document does two things about it:
    precedent, your own measurement, or nobody. A value nobody locks is written as unlocked, never
    promoted to spec to make a table look complete.
 
-2. **Recovers the numbers nobody published, by measuring instead of citing.** Where no authority
-   exists, two large public sprite corpora were measured with a stated, re-runnable instrument, and
+2. **Recovers numbers no published source was found for, by measuring, not citing.** Where none was
+   found, two large public sprite corpora were measured with a stated, re-runnable instrument, and
    the method is published alongside the result so you can check it rather than trust it.
 
 ## Why "datum"
@@ -106,9 +106,10 @@ The document holds **6 correction notes**, **19 values in the tolerance register
 quantities in the unbounded register**. A correction note is a paragraph that names an earlier
 edition (the Provenance paragraph left out); 6 paragraphs are not 6 corrections, because one
 paragraph can name two errors and one correction can run over two. A tolerance register value is a
-row with its source and its strength. An unbounded register quantity is a row for which the sweep
-found no published external value. `node tools/provenance-counts.mjs` prints the three counts and
-fails if either file prints a different figure.
+row with its source or derivation; its table's heading gives the strength. An unbounded register
+quantity is a row for which the sweep found no published external value.
+`node tools/provenance-counts.mjs` prints the three counts and fails if either file prints a
+different figure.
 
 Where an earlier edition was wrong, the point is annotated as wrong rather than quietly deleted.
 That is not modesty—a standard that hides its corrections cannot be audited.

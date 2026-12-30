@@ -7,7 +7,81 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
 - **MINOR**—a rule or register entry is added; existing conforming work still conforms.
 - **PATCH**—wording, citations, corrections that do not move a value.
 
-## [Unreleased]
+## [3.0.0] - 2026-12-30
+
+Move five choices to Layer C, change the P2 floor, align the checklist
+
+This version is MAJOR because rules change meaning: work that conformed to 2.0.7 may stop
+conforming. A claim against 2.0.7 is no longer a claim about the current version (`GOVERNANCE.md`,
+What a version bump does to a live conformance claim), so check the points below again before you
+change the version in your record. No figure in the anchor tolerance table moves; one figure of the
+tolerance register does (point 12). If your project conformed to 2.0.7, go through these points:
+
+1. **Frame count, number of directions, set length, playback cadence.** They move from Layer B to
+   Layer C: choose them, say that they are your choice, and never quote them as specification. Eight
+   frames instead of twelve is a different animation, not a wrong count. A record that files them
+   under Layer B must file them under Layer C before it claims 3.0.0. This takes back what the 2.0.0
+   entry and `E-003` said of a frame count, and what `E-003` said of the playback cadence.
+2. **One canvas size shared by a whole set.** Choosing this is now Layer C too, so a record moves it
+   in the same way. The canvas dimensions themselves stay in Layer B and are still measured. The
+   checklist no longer says that your project has made the choice.
+3. **The resolution floor (`P2`).** Compute it from the width the image is really painted at, with
+   any runtime scale counted once, and not from the width of the box. A 512 × 512 image fitted in a
+   1024 × 500 box is painted 500 px wide: at a `devicePixelRatio` of 1 it needs 500 px, where 2.0.7
+   asked for 1024. Art that is scaled up past its box may have passed and may now fail. The
+   checklist has a new line for this, for the person who draws and the person who accepts: check
+   each state at its largest painted width.
+4. **One Pixels Per Unit value for a scene (`A1`).** It is a recommendation, as the register already
+   said; `A1` of 2.0.7 called it the same rule as its own, at breaking strength. A scene with two
+   values does not break `A1`. A scene with one value still does, where a consumer stretches a
+   sprite.
+5. **The foot measurement (anchor tolerance register).** State how your project rounds the foot
+   band: 3.75% of 24 px is 0.9 of a row, and the document gives no rule for the part of a row. Only
+   the pixel figures are rounded up; a ceiling given as a share of height is not. 27% of 24 px is
+   6.48 px, so feet that move 7 px fail. If you rounded that ceiling up to 7 and passed a set, check
+   the set again. The mean of several frames can differ by less than one pixel; 2.0.7 said that
+   nothing finer than one pixel can be seen.
+6. **One set of files for several boxes (checklist).** 2.0.7 called this the failure. It is allowed,
+   and each box that pins an aspect ratio gets matching art or compensates with a comment that names
+   the source canvas. Every pinned aspect number says where it comes from (`L1`).
+7. **A crop or a resize of shipped art (checklist).** 2.0.7 forbade it when it served one consumer.
+   It is allowed if the same commit records the original geometry somewhere other than version
+   control history and lists every consumer with the effect on it (`L2`).
+8. **A deviation stated at delivery (checklist).** 2.0.7 accepted any deviation the code side knew
+   of in advance. Stating it is enough for a Layer C value only. For any other layer, the table in
+   "How to read this" says who may change the value and how. Points 6 to 8 bring the checklist into
+   line with rules that the standard already had.
+9. **Three more changes in the checklist.** A horizontal centre that stays stable across directions
+   is advice, because the standard has no rule or tolerance for it. "Sizes come from the art" is
+   asked of a sprite drawn into a 3D scene only. The opening says that a line with a pointer points
+   into the standard, that a missing file may fail loudly, and that your project may have checks of
+   its own.
+10. **TexturePacker's "at least 2" (tolerance register).** It is now a Recommendation, not a Tool
+    default, because its page publishes no default. The number is the same. If your record files it
+    as a tool default, file it again.
+11. **Two steps that 2.0.7 left out (tolerance register).** For an 8192 px texture in Unreal, set
+    `MaxLODSize` to 8192 and restart the editor. The half-texel formula takes a scaled coordinate:
+    if you used it with a normalized one, correct that. The row no longer cites the Vulkan
+    specification, which was not verified.
+12. **Google Play's screenshot aspect (tolerance register).** The longer side may be at most 2.3
+    times the shorter one, for standard phone and tablet screenshots; 2.0.7 said 2 times. The value
+    follows the page the row cites, read on 2026-12-10. A set that kept to 2 times still conforms.
+    If you cropped or refused a screenshot between the two, look at it again (`ERRATA.md`, E-018).
+
+What a reader of 2.0.7 could have relied on:
+
+| Where                                            | 2.0.7 said                                                                                                                | 3.0.0 says                                                                                                                                                  | Does the conclusion stand?                                                                             |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `A3`; block-compressed size                      | Block compression has no divisibility requirement, and the size formula holds for any `w`, `h`.                           | Both are said of ASTC, on vendor-level evidence.                                                                                                            | For ASTC, yes. BCn on Direct3D 11 and earlier needs a multiple of four, as `A3` said further down.     |
+| `A2`; Recommendation table                       | Every engine recommends power-of-two sizes, and none requires them on a modern target.                                    | Unity recommends them; no Godot or Unreal page is held. Nothing here requires them on a WebGL2 or WebGPU target.                                            | In part. It stands for Unity and for those two targets. No source was held for the rest.               |
+| Layer B                                          | The only external bounds on a canvas are upper ceilings and the power-of-two recommendation.                              | One format, API or feature can set a condition too: a multiple of four for BCn on Direct3D 11 and earlier, and at least 32 × 32 px for a tight sprite mesh. | No. A canvas under every ceiling can still miss such a condition.                                      |
+| Anchor tolerance and unbounded registers; README | No tool publishes a tolerance for the anchor. Four tools were checked, or five.                                           | None was found among the tools that were checked. The list was not kept, so no count is given.                                                              | In part. It holds for the tools that were checked. The tolerances were measured and do not rest on it. |
+| Tolerance register                               | Every row has a source, every formula follows from a real specification, and every Hard row says which mechanism applies. | Some rows are worked out here, two of them on vendor evidence. The three engine rows say which mechanism applies; the five store rows do not.               | No. The numbers in the rows are the same, but for the screenshot aspect (point 12).                    |
+| Limits of the anchor tolerances                  | The action band is, if anything, slightly wider than the truth.                                                           | The action ceiling on depicted movement is, if anything, lower than the truth, by an amount not measured.                                                   | The ceiling of 23% stands. The direction of its error does not.                                        |
+| Example, `P1`                                    | The shipped corpus is 292 frames and 4,022,272 B.                                                                         | That is the sum of the frames of the six body sheets. The `wisp`'s shadow sheet is 16,384 B more.                                                           | For the body sheets, yes. For everything that ships, no.                                               |
+| Example, `E2`                                    | The `wisp` separates from its shadow by up to 4 px.                                                                       | It can separate. 4 px is the range of its heights, and how far the anchor moves was not measured.                                                           | In part. The defect is there; its size is not known.                                                   |
+| Example, `A2`                                    | Four of six canvases are not powers of two.                                                                               | Five of six families are not, on four of the five canvas sizes.                                                                                             | Yes. The example still claims no power-of-two compliance.                                              |
+| Example, `P2`                                    | An integer-scale display mode closes the open item.                                                                       | It closes the whole-number half; the floor half stays open.                                                                                                 | No.                                                                                                    |
 
 ### Added
 
@@ -52,6 +126,51 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
   BY-NC-ND 4.0. Before, the list named them in neither part. No other term changes.
 - The tight-mesh row cites the Unity page by its own title, and two notes in `SOURCES.md` point at
   the lines of the standard where the quoted words stand. No rule and no value changes.
+
+### Fixed
+
+`SPRITE-DESIGN-DATUM.md`
+
+- Layer B: the example of a value that sits on both axes is now the anchor's position inside the
+  canvas, not a frame count.
+- Layer B: the question the layer asks now adds "so that a wrong value would show", which its entry
+  test already required. The text says that the unbounded register has no row for the anchor's
+  position.
+- Anchor tolerance register: "a fourth class of evidence" is now a class of its own.
+- Tolerance register: "read the strength column" named a column that does not exist; the strength is
+  the heading of the table. The heading "Derived arithmetic—a consequence of a real specification"
+  now reads "worked out, not published as a number". The register keeps its 19 rows.
+
+`CHECKLIST.md`
+
+- The line on locomotion and action sets now names the two axes: alignment error is `xDir`, depicted
+  movement is `inDir`.
+
+`EXAMPLE-CONFORMANCE.md`
+
+- The foot-centre reading is no longer called an `xDir` figure. The villager's walk (0.6 s) and the
+  merchant's idle (1.2 s) are printed.
+- The frame-count row of the unbounded register now names the `villager`'s walk of 6 frames beside
+  the walk of 8.
+- The untrimmed `wisp` sheet would be 263,040 B, over the 212,992 B of its frames, not "toward" it.
+- A base of 2 px would change no verdict and a base of 0 would open five more. The text said that
+  only `hero` slash could change.
+- The record now says that it answers version 2.0.3 and that later changes to the standard are not
+  carried into it, but for the screenshot aspect (`ERRATA.md`, E-018).
+
+`SOURCES.md` and `README.md`
+
+- The count of inline class tags is nine: seven `VENDOR_DOC` and two `RECOMMENDATION`. It said
+  seven. S-035 and S-040 follow the standard, and the `line` column is taken again.
+- The note on S-044 and S-045 said that both hold the half-texel explanation. S-044 does; the Vulkan
+  page's section was not verified.
+- The README's definition of a tolerance register value follows the standard's.
+- The README's first line and its second point, and the abstract in `CITATION.cff`, said that nobody
+  has published some values. They now say that no published one was found.
+
+`ERRATA.md`
+
+- E-008 to E-018 record the faults of 2.0.7 that this version corrects. `E-003` has one dated line.
 
 ## [2.0.7] - 2026-12-01
 

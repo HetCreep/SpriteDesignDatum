@@ -37,15 +37,26 @@ it. **The quoted text is the locator. The line number is a convenience.**
 
 ## Register
 
-| id              | location in `1.0.0`                           | what it is                                                                                                                                                                                                      | state                  |
-| --------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| [E-001](#e-001) | `SPRITE-DESIGN-DATUM.md:625`                  | Unreal's 8192 ceiling **requires** a `BaseDeviceProfiles.ini` change, and an oversized import is silently clamped rather than rejected                                                                          | **corrected in 1.1.0** |
-| [E-002](#e-002) | `SPRITE-DESIGN-DATUM.md:668`                  | The half-texel explanation is attributed to a page that does not contain it. The statement itself is correct                                                                                                    | **corrected in 1.1.0** |
-| [E-003](#e-003) | `SPRITE-DESIGN-DATUM.md:464-470`, `:687-694`  | Layer B and the unbounded register are sorted on **two different axes**, printed as though they were one. Three quantities appear in both lists, and for two of them that is correct rather than contradictory. | **corrected in 2.0.0** |
-| [E-004](#e-004) | `SPRITE-DESIGN-DATUM.md:712` (in `2.0.2`)     | The Godot atlas-padding row reads as an engine-wide default. Godot documents 1 px padding only for the TileSet atlas (`TileSetAtlasSource`). The number is right, the scope was too wide                        | **corrected in 2.0.3** |
-| [E-005](#e-005) | `SPRITE-DESIGN-DATUM.md:304` (in `2.0.3`)     | P3 says any WebView port keeps the same renderer and contract. L3, its evidence, lists only Capacitor / Cordova. The claim was wider than the table                                                             | **corrected in 2.0.4** |
-| [E-006](#e-006) | `SPRITE-DESIGN-DATUM.md:702` (in `2.0.4`)     | The Pixel-exact rendering row names Google Play Console Help as its source. The fact is Unity 2D Pixel Perfect's; the row took the source cell of the row it replaced in 1.1.0                                  | **corrected in 2.0.5** |
-| [E-007](#e-007) | `SPRITE-DESIGN-DATUM.md:162-168` (in `2.0.6`) | The Provenance paragraph prints seven counts that no reader can recount: the lists behind them were never kept                                                                                                  | **corrected in 2.0.7** |
+| id              | location in `1.0.0`                                                                | what it is                                                                                                                                                                                                      | state                  |
+| --------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| [E-001](#e-001) | `SPRITE-DESIGN-DATUM.md:625`                                                       | Unreal's 8192 ceiling **requires** a `BaseDeviceProfiles.ini` change, and an oversized import is silently clamped rather than rejected                                                                          | **corrected in 1.1.0** |
+| [E-002](#e-002) | `SPRITE-DESIGN-DATUM.md:668`                                                       | The half-texel explanation is attributed to a page that does not contain it. The statement itself is correct                                                                                                    | **corrected in 1.1.0** |
+| [E-003](#e-003) | `SPRITE-DESIGN-DATUM.md:464-470`, `:687-694`                                       | Layer B and the unbounded register are sorted on **two different axes**, printed as though they were one. Three quantities appear in both lists, and for two of them that is correct rather than contradictory. | **corrected in 2.0.0** |
+| [E-004](#e-004) | `SPRITE-DESIGN-DATUM.md:712` (in `2.0.2`)                                          | The Godot atlas-padding row reads as an engine-wide default. Godot documents 1 px padding only for the TileSet atlas (`TileSetAtlasSource`). The number is right, the scope was too wide                        | **corrected in 2.0.3** |
+| [E-005](#e-005) | `SPRITE-DESIGN-DATUM.md:304` (in `2.0.3`)                                          | P3 says any WebView port keeps the same renderer and contract. L3, its evidence, lists only Capacitor / Cordova. The claim was wider than the table                                                             | **corrected in 2.0.4** |
+| [E-006](#e-006) | `SPRITE-DESIGN-DATUM.md:702` (in `2.0.4`)                                          | The Pixel-exact rendering row names Google Play Console Help as its source. The fact is Unity 2D Pixel Perfect's; the row took the source cell of the row it replaced in 1.1.0                                  | **corrected in 2.0.5** |
+| [E-007](#e-007) | `SPRITE-DESIGN-DATUM.md:162-168` (in `2.0.6`)                                      | The Provenance paragraph prints seven counts that no reader can recount: the lists behind them were never kept                                                                                                  | **corrected in 2.0.7** |
+| [E-008](#e-008) | `SPRITE-DESIGN-DATUM.md:292-298` (in `2.0.7`)                                      | P2 computes the resolution floor from the box width, not from the width the image is painted at                                                                                                                 | **corrected in 3.0.0** |
+| [E-009](#e-009) | `SPRITE-DESIGN-DATUM.md:205-212` (in `2.0.7`)                                      | A1 calls a shared Pixels Per Unit its own rule at breaking strength; the register's row calls it a recommendation                                                                                               | **corrected in 3.0.0** |
+| [E-010](#e-010) | `SPRITE-DESIGN-DATUM.md:546`, `:617`, `:622` (in `2.0.7`)                          | The foot measurement says that anyone can re-run it, that every figure is rounded up, and that nothing under one pixel can be seen. None of the three holds as written                                          | **corrected in 3.0.0** |
+| [E-011](#e-011) | `CHECKLIST.md:3-66`, `:75-77` (in `2.0.7`)                                         | Eight statements of the checklist disagree with the standard, and it has no line for the resolution floor                                                                                                       | **corrected in 3.0.0** |
+| [E-012](#e-012) | `SPRITE-DESIGN-DATUM.md:718` (in `2.0.7`)                                          | TexturePacker's "at least 2" is filed as a tool default. Its page publishes no default                                                                                                                          | **corrected in 3.0.0** |
+| [E-013](#e-013) | `SPRITE-DESIGN-DATUM.md:688`, `:742` (in `2.0.7`)                                  | The Unreal row and the half-texel row each leave out a step that a reader needs                                                                                                                                 | **corrected in 3.0.0** |
+| [E-014](#e-014) | `SPRITE-DESIGN-DATUM.md:218` and others (in `2.0.7`)                               | Five kinds of claim are wider than the evidence the document holds                                                                                                                                              | **corrected in 3.0.0** |
+| [E-015](#e-015) | `SPRITE-DESIGN-DATUM.md:655-658` (in `2.0.7`)                                      | The action band is called wider than the truth. The fault it describes can only make the ceiling lower                                                                                                          | **corrected in 3.0.0** |
+| [E-016](#e-016) | `SPRITE-DESIGN-DATUM.md:485-486`, `:767` (in `2.0.7`)                              | Frame count, number of directions, set length, cadence and the choice of a shared canvas are filed in Layer B. By the layer's own entry test they are Layer C                                                   | **corrected in 3.0.0** |
+| [E-017](#e-017) | `EXAMPLE-CONFORMANCE.md:172` and others (in `2.0.7`)                               | The worked example miscounts its NPOT families, leaves the shadow sheet out of a total without saying so, and claims two results that it does not prove                                                         | **corrected in 3.0.0** |
+| [E-018](#e-018) | `SPRITE-DESIGN-DATUM.md:683` and `:697`, `EXAMPLE-CONFORMANCE.md:640` (in `2.0.7`) | The Google Play screenshot aspect row states a 2 × limit; the page it cites, read 2026-12-10, gives 2.3 × for standard phone and tablet screenshots                                                             | **corrected in 3.0.0** |
 
 ---
 
@@ -302,6 +313,10 @@ both lists is legitimate and should be said out loud; whether the Layer B entry 
 re-cut on "would a wrong value be a bug" rather than "did you measure it"; and where
 `direction count` lives, since today it lives in exactly one sentence.
 
+**Added 2026-12-30.** Version 3.0.0 takes back what this entry and its ruling said of the frame
+count and of the playback cadence (Layer B): both are Layer C. See `CHANGELOG.md`, entry 3.0.0, item
+1, and [E-016](#e-016).
+
 ---
 
 <a id="e-004"></a>
@@ -465,3 +480,351 @@ command that counts it: 6 correction notes, 19 values in the tolerance register 
 the unbounded register (`node tools/provenance-counts.mjs`). The narrative of the two rounds stays.
 The seven counts remain in the text of `2.0.6` and in the history of `CHANGELOG.md`, which are
 frozen: a reader holding `2.0.6` finds them there.
+
+---
+
+<a id="e-008"></a>
+
+### E-008 · P2 computes the floor from the box, not from the image
+
+| field        | value                                                                |
+| ------------ | -------------------------------------------------------------------- |
+| **state**    | **corrected in 3.0.0**—the owner accepted the correction, 2026-12-30 |
+| **reported** | found in a second reading of the published text, 2026-12-30          |
+| **found in** | 2.0.7 (earlier versions were not checked)                            |
+| **location** | `SPRITE-DESIGN-DATUM.md:292` and `:296-298`—P2, Resolution floor     |
+| **kind**     | **wrong formula**, and it can turn a verdict both ways               |
+
+**What the standard says**
+
+> Compute the required device pixels as `CSS box width × devicePixelRatio`
+
+> **Include any runtime scale factor in the box width.**
+
+**What is actually wrong**
+
+The width of the box is not the width of the image. A 512 × 512 image fitted inside a 1024 × 500 box
+is painted 500 px wide, so at a `devicePixelRatio` of 1 it needs 500 px. The formula asks for 1024.
+An image that is painted wider than its box needs more than the formula asks for.
+
+**What changes in 3.0.0**
+
+P2 reads `painted width × devicePixelRatio`. The painted width is the CSS width the image is really
+drawn at, with any runtime scale included, once.
+
+---
+
+<a id="e-009"></a>
+
+### E-009 · A1 and the register give one convention two strengths
+
+| field        | value                                                                       |
+| ------------ | --------------------------------------------------------------------------- |
+| **state**    | **corrected in 3.0.0**—the owner accepted the correction, 2026-12-30        |
+| **reported** | found in a second reading of the published text, 2026-12-30                 |
+| **found in** | 2.0.7 (earlier versions were not checked)                                   |
+| **location** | `SPRITE-DESIGN-DATUM.md:205-212` (A1) and `:708` (the Recommendation table) |
+| **kind**     | **contradiction**, no value involved                                        |
+
+**What the standard says**
+
+> **External corroboration at BREAKS_IF_VIOLATED strength**, inside a vendor's own pixel-exact
+> pipeline:
+
+> A single px→world scale shared by every sprite in a scene is the same invariant this rule states,
+> from the other direction.
+
+The register files the same convention under Recommendation:
+
+> nothing rejects, clamps, or detects a mismatch; it renders and looks wrong
+
+**What is actually wrong**
+
+They are two conventions. A shared Pixels Per Unit fixes how pixels turn into world units; A1 is
+about aspect ratio. A scene can hold two values and break no aspect ratio, and a scene with one
+value still breaks A1 where a consumer stretches a sprite.
+
+**What changes in 3.0.0**
+
+A1 calls the convention a related vendor recommendation, not the same rule. The register's row is
+unchanged.
+
+---
+
+<a id="e-010"></a>
+
+### E-010 · The foot measurement leaves its rounding open, and says that it does not
+
+| field        | value                                                                         |
+| ------------ | ----------------------------------------------------------------------------- |
+| **state**    | **corrected in 3.0.0**—the owner accepted the correction, 2026-12-30          |
+| **reported** | found in a second reading of the published text, 2026-12-30                   |
+| **found in** | 2.0.7 (earlier versions were not checked)                                     |
+| **location** | `SPRITE-DESIGN-DATUM.md:546`, `:617` and `:622`—the anchor tolerance register |
+| **kind**     | **incomplete method**, and a rounding sentence that can turn a verdict        |
+
+**What the standard says**
+
+> with an instrument stated precisely enough that anyone can re-run it.
+
+> Every figure is the **p90 of the external corpora**, rounded up to a whole pixel.
+
+> 24–82 px tall and cannot resolve drift finer than one pixel.
+
+**What is actually wrong**
+
+The foot band is 3.75% of character height. For a character 24 px tall that is 0.9 of a row, and the
+method does not say what to do with the part of a row. "Every figure" takes in the two ceilings
+given as a share of character height. A reader who rounds 27% of 24 px, which is 6.48 px, up to 7 px
+passes feet that move 7 px. And `xDir` compares mean foot lines: the mean of several frames can
+differ by less than one pixel.
+
+**What changes in 3.0.0**
+
+The method says that it gives no rule for the part of a row and that the adopting project states its
+own. Only the pixel figures are rounded up; a share of height is not. The sentence about one pixel
+speaks of single frames.
+
+---
+
+<a id="e-011"></a>
+
+### E-011 · The checklist disagrees with the standard it points at
+
+| field        | value                                                                 |
+| ------------ | --------------------------------------------------------------------- |
+| **state**    | **corrected in 3.0.0**—the owner accepted the corrections, 2026-12-30 |
+| **reported** | found in a second reading of the published text, 2026-12-30           |
+| **found in** | 2.0.7 (earlier versions were not checked)                             |
+| **location** | `CHECKLIST.md`, at the lines given in the table                       |
+| **kind**     | **contradiction** between two files; the standard's rules are right   |
+
+| line | what the checklist says                                                          | what is wrong                                                           | what 3.0.0 says                                                         |
+| ---- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 3    | "Every line points at a rule in"                                                 | Several lines carry no pointer.                                         | A line that carries a pointer points into the standard.                 |
+| 6    | "**None of these fail loudly.**"                                                 | A missing file is a 404, as the checklist says itself at line 47.       | A missing file is left out, and so is what a project's own check finds. |
+| 18   | "and this one does"                                                              | The checklist cannot know what the reader's project chose.              | The words are gone.                                                     |
+| 22   | "One set of files feeding several consumers with different boxes is the failure" | `L1` allows it, with matching art or with a stated compensation.        | Several boxes are allowed, on the conditions of `L1`.                   |
+| 41   | "when it turns is an anchor error, not a style choice."                          | The standard states no rule and no tolerance for the horizontal centre. | It is advice.                                                           |
+| 56   | "Nothing was re-cropped or re-canvased to make one consumer look right."         | `L2` allows it and asks for a record and a list of consumers.           | A crop or a resize is allowed and owes both, in the same commit.        |
+| 64   | "All of it is acceptable if the code side knows in"                              | Only a Layer C value may be changed by saying so.                       | Stating it is enough for a Layer C value only.                          |
+| 75   | "Sizes come from the art, not from the box."                                     | `E3` speaks of a sprite drawn into a 3D scene.                          | The line says so.                                                       |
+
+The checklist had no line for the resolution floor (`P2`). 3.0.0 adds one: each state, at its
+largest painted width.
+
+---
+
+<a id="e-012"></a>
+
+### E-012 · TexturePacker's "at least 2" is not a default
+
+| field        | value                                                                     |
+| ------------ | ------------------------------------------------------------------------- |
+| **state**    | **corrected in 3.0.0**—the owner accepted the correction, 2026-12-30      |
+| **reported** | found in a second reading of the published text, 2026-12-30               |
+| **found in** | 2.0.7 (earlier versions were not checked)                                 |
+| **location** | `SPRITE-DESIGN-DATUM.md:718`—the tolerance register, under _Tool default_ |
+| **kind**     | **wrong strength class**, correct number                                  |
+
+**What the standard says**
+
+```
+| Atlas padding                        | **"at least 2"**        | TexturePacker                |
+```
+
+**What is actually wrong**
+
+TexturePacker's page gives "at least" guidance and publishes no default value (`SOURCES.md`, S-040).
+
+**What changes in 3.0.0**
+
+The row stands in the Recommendation table. The number is the same.
+
+---
+
+<a id="e-013"></a>
+
+### E-013 · Two rows leave out a step
+
+| field        | value                                                                                  |
+| ------------ | -------------------------------------------------------------------------------------- |
+| **state**    | **corrected in 3.0.0**—the owner accepted the corrections, 2026-12-30                  |
+| **reported** | found in a second reading of the published text, 2026-12-30                            |
+| **found in** | 2.0.7 (earlier versions were not checked)                                              |
+| **location** | `SPRITE-DESIGN-DATUM.md:688` (Unreal's texture ceiling) and `:742` (Half-texel offset) |
+| **kind**     | **incomplete instruction**, and one citation that was not verified                     |
+
+**What the standard says**
+
+> **8192 × 8192 px**, and only **with** an `.INI` change—set `MaxLODSize` in
+> `BaseDeviceProfiles.ini`.
+
+> “Linear sampling: Left Texel # = floor(U − 0.5)” · Vulkan specification, texel coordinate systems)
+
+**What is actually wrong**
+
+The first does not say what to set `MaxLODSize` to, or that the editor must be restarted; E-001
+gives both from the vendor's page. The second does not say that the formula takes a scaled
+coordinate. With a normalized one it gives the wrong texel. The Vulkan section it cites was never
+verified (E-002).
+
+**What changes in 3.0.0**
+
+The Unreal row says to set `MaxLODSize` to 8192 and restart the editor. The half-texel row says that
+the formula is for a scaled coordinate, and that the Vulkan section was not verified.
+
+---
+
+<a id="e-014"></a>
+
+### E-014 · Five kinds of claim are wider than their evidence
+
+| field        | value                                                                            |
+| ------------ | -------------------------------------------------------------------------------- |
+| **state**    | **corrected in 3.0.0**—the owner accepted the corrections, 2026-12-30            |
+| **reported** | found in a second reading of the published text, 2026-12-30                      |
+| **found in** | 2.0.7 (earlier versions were not checked)                                        |
+| **location** | `SPRITE-DESIGN-DATUM.md`, at the lines given in the table, and `README.md:24-26` |
+| **kind**     | **over-general scope**; no tolerance value named here changes                    |
+
+| line              | what the standard says                                                                                                                                       | what is wrong                                                                                                              | what 3.0.0 says                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| 246, 740          | "Block compression—no divisibility requirement"; "bytes—any `w`, `h`"                                                                                        | True of ASTC only. BCn on Direct3D 11 and earlier needs a multiple of four.                                                | Both name ASTC, on vendor-level evidence.                                           |
+| 218, 706          | "Power-of-two dimensions are recommended by every engine and required by none on a modern target."; "Unity, corroborated by Godot and Unreal"                | Only a Unity page is held, and no source was held for "required by none".                                                  | Unity recommends them; nothing here requires them on a WebGL2 or WebGPU target.     |
+| 476-478           | "the only external bounds on canvas dimensions are **upper ceilings** (see the register) and the NPOT recommendation"                                        | One format, API or feature can set a condition too.                                                                        | It names two: the multiple of four for BCn, and 32 × 32 px for a tight sprite mesh. |
+| 542-544, 756, 757 | "The sweep confirmed that no tool publishes a cross-frame anchor tolerance"; "Four tools were checked"; "five tools, zero published tolerances"              | The sweep saw the tools it checked, not every tool. The two counts disagree, and the list was not kept.                    | None was found among the tools that were checked, and no count is given.            |
+| 672, 694-695, 735 | "Every row carries its source and its strength."; "Each row below says which mechanism applies."; "Derived arithmetic—a consequence of a real specification" | Some rows are worked out here, two of them on vendor evidence, and only the three engine rows say which mechanism applies. | A row carries its source or its derivation, and the three engine rows are named.    |
+
+`README.md:24-25` of 2.0.7 said "**no engine, no atlas packer, and no store publishes that
+number.**" It is corrected in the same way.
+
+---
+
+<a id="e-015"></a>
+
+### E-015 · The action ceiling may be lower than the truth, not wider
+
+| field        | value                                                                   |
+| ------------ | ----------------------------------------------------------------------- |
+| **state**    | **corrected in 3.0.0**—the owner accepted the correction, 2026-12-30    |
+| **reported** | found in a second reading of the published text, 2026-12-30             |
+| **found in** | 2.0.7 (earlier versions were not checked)                               |
+| **location** | `SPRITE-DESIGN-DATUM.md:655-658`—Provenance and limits of these numbers |
+| **kind**     | **reversed direction**, the published value stays                       |
+
+**What the standard says**
+
+```
+                filenames in Wesnoth, which is coarser — a drawn-bow "attack" whose feet
+                never move was classified as action, so the action band is, if anything,
+                slightly wider than the truth
+```
+
+**What is actually wrong**
+
+Sets whose feet never move can only lower a p90 or leave it. If they do anything to the ceiling on
+depicted movement, they make it too low.
+
+**What changes in 3.0.0**
+
+The text says that the ceiling is, if anything, lower than the truth, and that by how much was not
+measured. It stays at 23% of character height.
+
+---
+
+<a id="e-016"></a>
+
+### E-016 · Choices are filed as measurements
+
+| field        | value                                                                                    |
+| ------------ | ---------------------------------------------------------------------------------------- |
+| **state**    | **corrected in 3.0.0**—the owner accepted the correction, 2026-12-30                     |
+| **reported** | found in a second reading of the published text, 2026-12-30                              |
+| **found in** | 2.0.7 (earlier versions were not checked)                                                |
+| **location** | `SPRITE-DESIGN-DATUM.md:485-486` (the Layer B slots) and `:767` (the unbounded register) |
+| **kind**     | **wrong layer**, no value involved                                                       |
+
+**What the standard says**
+
+> - frame count per direction, and the number of directions—**measurable; bounded by nobody**
+> - animation-set lengths and playback cadence—**measurable; bounded by nobody**
+
+> A project may still adopt the stricter rule—but as its own Layer B choice, not as a standard.
+
+**What is actually wrong**
+
+The same section says that a value enters Layer B only if a wrong value would be a demonstrable
+error, and gives the case itself: "eight frames rather than twelve is not a wrong count—it is a
+different animation". The slot list does not follow that test. The choice to share one canvas across
+a set is a choice of the same kind.
+
+**What changes in 3.0.0**
+
+All five are Layer C. The anchor's position and the canvas dimensions stay in Layer B. This takes
+back what [E-003](#e-003) said of the frame count and of the playback cadence.
+
+---
+
+<a id="e-017"></a>
+
+### E-017 · Counts and results in the worked example
+
+| field        | value                                                                 |
+| ------------ | --------------------------------------------------------------------- |
+| **state**    | **corrected in 3.0.0**—the owner accepted the corrections, 2026-12-30 |
+| **reported** | found in a second reading of the published text, 2026-12-30           |
+| **found in** | 2.0.7 (earlier versions were not checked)                             |
+| **location** | `EXAMPLE-CONFORMANCE.md`, at the lines given in the table             |
+| **kind**     | **wrong count and overstated results**; no rule involved              |
+
+| line | what the example says                                                          | what is wrong                                                                | what 3.0.0 says                                                                        |
+| ---- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| 172  | "Four of six canvases are NPOT on at least one side"                           | It counts canvas sizes against families.                                     | Five of six families are, on four of the five canvas sizes.                            |
+| 250  | "4,022,272 B = 3,928 KiB = 3.84 MiB."                                          | It does not say that the `wisp`'s shadow sheet is left out.                  | It is the sum of the frames of the six body sheets; the shadow sheet is 16,384 B more. |
+| 507  | "the wisp separates from its own shadow by up to 4 px during the float cycle." | 4 px is the range of the heights. How far the anchor moves was not measured. | The `wisp` can separate from its shadow, by an amount not measured.                    |
+| 797  | "integer-scale display mode with letterboxing, ~1 day"                         | It closes only the whole-number half of `P2`.                                | It says so: the floor half stays open.                                                 |
+
+---
+
+<a id="e-018"></a>
+
+### E-018 · The Google Play screenshot aspect row states a 2 × limit; the cited page, read 2026-12-10, gives 2.3 ×
+
+| field        | value                                                                                                                                                       |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **state**    | **corrected in 3.0.0**—the owner ruled the correction on 2026-12-10                                                                                         |
+| **reported** | 2026-12-10, found in the 90-day revalidation of `SOURCES.md` and ruled by the owner the same day                                                            |
+| **found in** | 2.0.7                                                                                                                                                       |
+| **location** | `SPRITE-DESIGN-DATUM.md:683` and `:697`, and `EXAMPLE-CONFORMANCE.md:640`                                                                                   |
+| **kind**     | **source differs**—the cited page, read 2026-12-10, does not say what the row says; whether the page changed or the row was misread in 2026-08 is not known |
+
+**What the standard says**
+
+> **max dimension ≤ 2 × min dimension**—any aspect from 1:2 to 2:1 (`SPRITE-DESIGN-DATUM.md:683`)
+>
+> **The 2:1 ratio rule is the strongest evidence this register contains**—it is a published
+> tolerance expressed as a range rather than a point, by a gatekeeper that enforces it.
+> (`SPRITE-DESIGN-DATUM.md:697`)
+>
+> Store screenshot, aspect (≤ 2:1) (`EXAMPLE-CONFORMANCE.md:640`)
+
+**What the source says**
+
+> For standard phone and tablet screenshots, the maximum dimension can't be more than 2.3 times as
+> long as the minimum dimension.
+
+Source: Google Play Console Help,
+`https://support.google.com/googleplay/android-developer/answer/9866151?hl=en`, fetched
+2026-12-10T01:53Z. Class: vendor documentation. The page carries no "twice". When the page changed
+is not known, and this entry gives no date for the change.
+
+**What changes in 3.0.0**
+
+- The row: the value becomes max ≤ 2.3 × min for standard phone and tablet screenshots, any aspect
+  from 1:2.3 to 2.3:1.
+- The sentence under the table: the same claim, about the 2.3:1 rule.
+- The worked example: `Store screenshot, aspect (≤ 2.3:1)`.
+
+The text of `2.0.7` and earlier stays as it is. A reader holding one of those finds the 2 × limit
+there.
