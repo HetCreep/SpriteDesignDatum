@@ -45,18 +45,18 @@ authors:
   # question as one a lawyer has to settle—so the entity form is used here rather than inventing a
   # split of a handle into a first and last name.
   - name: HetCreep
-url: 'https://github.com/HetCreep/SpriteDesignDatum/blob/v2.0.7/SPRITE-DESIGN-DATUM.md'
+url: 'https://github.com/HetCreep/SpriteDesignDatum/blob/v3.0.0/SPRITE-DESIGN-DATUM.md'
 repository-code: 'https://github.com/HetCreep/SpriteDesignDatum'
-version: 2.0.7
-date-released: '2026-12-01'
+version: 3.0.0
+date-released: '2026-12-30'
 license: CC-BY-NC-ND-4.0
 abstract: >-
   A geometry standard for 2D sprite art, and a map of which parts of that geometry have a published
-  external source and which parts have none. Every value is filed under who locks it—a graphics API,
-  a device target, the adopting project's owner, an external convention with real precedent, the
-  adopting project's own measurement, or nobody—and a value nobody locks is written as unlocked
-  rather than promoted to specification to make a table look complete. Where no authority exists,
-  tolerances were recovered by measuring public sprite corpora with a stated, re-runnable
+  external source and for which parts none was found. Every value is filed under who locks it—a
+  graphics API, a device target, the adopting project's owner, an external convention with real
+  precedent, the adopting project's own measurement, or nobody—and a value nobody locks is written
+  as unlocked rather than promoted to specification to make a table look complete. Where none was
+  found, tolerances were recovered by measuring public sprite corpora with a stated, re-runnable
   instrument, and the method is published alongside the result so the numbers can be re-derived
   rather than trusted. The document names its own coverage gaps, including the absence of any
   web-platform source in its register of published values.

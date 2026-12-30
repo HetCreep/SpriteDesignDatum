@@ -62,7 +62,8 @@ art pipeline    one Aseprite source per character family
 world           2D scene tree, sprites sorted by ground position
 3D surface      one — the campfire screen, where the party is drawn as billboards in a 3D scene
 tile grid       32 px = 1 world unit
-record against  SPRITE-DESIGN-DATUM.md v2.0.3
+record against  SPRITE-DESIGN-DATUM.md v2.0.3; later changes to the standard are not carried
+                into it, but for the screenshot aspect in its register table (3.0.0)
 record date     2026-08-11 · shipped corpus at commit c41e0b7
 ```
 
@@ -77,6 +78,9 @@ record date     2026-08-11 · shipped corpus at commit c41e0b7
 | `merchant` | 32 × 48  | idle 6 (×4 dirs)                  |      24 |            40 px |
 | `hound`    | 48 × 32  | idle 4, run 8, bite 3 (×4 dirs)   |      60 |            28 px |
 |            |          |                                   | **292** |                  |
+
+The 292 frames are those of the six body sheets. The `wisp`'s paired shadow sheet (32 × 16, 8
+frames, see `E1`) is not among them.
 
 Character height is alpha top to alpha bottom, `MEASURED-LIVE`. Canvas is a project decision; frame
 counts are a project decision. Both are covered below in their own rows.
@@ -101,8 +105,9 @@ layer                 C — nobody locks this; the standard's instrument does no
 effect on our corpus  hero 2.025 -> 2 rows    warden 4.20 -> 4 rows
                       villager 1.50 -> 1 row  merchant 1.50 -> 1 row   hound 1.05 -> 1 row
 sensitivity check     re-ran with round-to-NEAREST (villager and merchant become 2 rows).
-                      MEASURED-LIVE: the villager's xDir foot centre moved 0.5 px on 2 of its
-                      24 walk frames. No verdict in this record changed. Reported upstream.
+                      MEASURED-LIVE: the villager's horizontal foot centre moved 0.5 px on 2
+                      of its 24 walk frames. No verdict in this record changed. Reported
+                      upstream.
 ```
 
 That block is the shape of the honest answer when a project needs a number the standard does not
@@ -169,8 +174,8 @@ half does not bind. What remains is the recommendation, and we take its cost rat
 comply:
 
 ```
-POT compliance          NOT claimed. Four of six canvases are NPOT on at least one side:
-                        48 x 64, 32 x 48, 96 x 128, 48 x 32
+POT compliance          NOT claimed. Five of six families are NPOT on at least one side,
+                        on four of the five canvas sizes: 48 x 64, 32 x 48, 96 x 128, 48 x 32
 packed sheets           also NPOT — the hero sheet is 402 x 596 (COMPUTED, see P1)
 cost accepted           the documented one: slightly more memory, possibly slower sampling
                         CITED, class RECOMMENDATION
@@ -247,7 +252,9 @@ footprint and do not claim to have.
 | `hound`    |     60 | 48 × 32  |       368,640 |
 | **total**  |        |          | **4,022,272** |
 
-4,022,272 B = 3,928 KiB = 3.84 MiB.
+4,022,272 B = 3,928 KiB = 3.84 MiB. That is the sum of the frames of the six body sheets, without
+the gaps a packed sheet adds (note 2 below). It leaves out the `wisp`'s shadow sheet: 8 frames of 32
+× 16 are 8 × 32 × 16 × 4 = 16,384 B more.
 
 **Acceptability of that ceiling has no external source**—the standard says so and we have not found
 one either. Our budget is therefore ours:
@@ -501,10 +508,10 @@ what happened   commit 9d2ea41 added --trim to the wisp family's export line to 
                 sheet. The export JSON still carries spriteSourceSize; our loader does not
                 read it and places trimmed frames by their trimmed bounding box.
 measured        MEASURED-LIVE. The wisp pulses: its alpha bounding-box height varies from
-                18 px to 22 px across the 8 float frames. Trimming removes exactly that
-                variation, so the placement error equals the per-frame delta —
-                22 - 18 = 4 px of vertical drift on the declared anchor, worst case.
-consequence     the wisp separates from its own shadow by up to 4 px during the float cycle.
+                18 px to 22 px across the 8 float frames, a range of 4 px in height.
+not measured    how far the declared anchor moves. That follows where each trimmed box
+                lies in its frame, not how tall it is, so the 4 px do not bound it.
+consequence     the wisp can separate from its own shadow during the float cycle.
                 Nothing errors. Nothing logs. It reads as the shadow being slightly wrong.
 ```
 
@@ -514,8 +521,9 @@ Two ways to close it, and the cheaper one is also the better one:
    `tools/check_metadata.py` confirms it is present on all 8 float frames. No asset changes, no size
    cost. Estimated half a day.
 2. Drop `--trim` for consistency with our own shared-canvas choice (see the stricter rule we
-   adopted, under the unbounded register). This would raise the `wisp` sheet toward its 212,992 B
-   ceiling and is the fallback, not the plan.
+   adopted, under the unbounded register). The untrimmed `wisp` sheet would be 274 × 240, 263,040 B
+   (`COMPUTED` from the packer rule under `P1`), over the 212,992 B of its frames alone. This is the
+   fallback, not the plan.
 
 Until one ships, `E1`'s `wisp` row is provisional and this record says so in both places. A record
 that closed `E1` on five families and stayed quiet about the sixth would be the exact failure the
@@ -637,7 +645,7 @@ Every row answered. Most do not bind us, and saying so is the answer.
 | register row                       | our answer                                                                                |
 | ---------------------------------- | ----------------------------------------------------------------------------------------- |
 | Store screenshot, per side         | **excluded**—not our stores, see `L4`                                                     |
-| Store screenshot, aspect (≤ 2:1)   | **excluded**—same                                                                         |
+| Store screenshot, aspect (≤ 2.3:1) | **excluded**—same                                                                         |
 | Store icon                         | **excluded**—same                                                                         |
 | Store feature graphic              | **excluded**—same                                                                         |
 | Apple screenshot sizes             | **excluded**—same                                                                         |
@@ -692,10 +700,10 @@ B, that row and the Layer B slots below say so. That sentence is the reason the 
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Per-frame anchor consistency           | not Layer C for us—the standard recovered it by measuring external corpora. Our numbers are in the anchor tolerance register above                                                                                                    |
 | Anchor tolerance in general            | same                                                                                                                                                                                                                                  |
-| Frame count per direction              | idle 4 · walk 8 · slash 6 · float 8 · burst 5 · slam 7 · run 8 · bite 3 · merchant idle 6. Four directions everywhere. Chosen by the artist for feel. No external source, none sought                                                 |
+| Frame count per direction              | idle 4 · walk 8 · slash 6 · float 8 · burst 5 · slam 7 · run 8 · bite 3 · merchant idle 6 · villager walk 6. Four directions everywhere. Chosen by the artist for feel. No external source, none sought                               |
 | Direction-to-index mapping             | `0 = south (toward camera) · 1 = west · 2 = north · 3 = east`. This is the order our Aseprite tags happen to sit in. Nothing external bounds it. Getting it wrong produces no error—the character simply faces the wrong way, forever |
 | Filename templates                     | `{family}_{set}_{dir}_{frame:02}.png`. A private contract between our artist and our loader                                                                                                                                           |
-| Playback cadence                       | idle 200 ms/frame (0.8 s cycle) · walk 100 ms (0.8 s) · slash 60 ms (0.36 s). Feel-tuning. Changing these changes how the game feels and violates nothing                                                                             |
+| Playback cadence                       | idle 200 ms/frame (0.8 s cycle; `merchant` 1.2 s) · walk 100 ms (0.8 s; `villager` 0.6 s) · slash 60 ms (0.36 s). Feel-tuning. Changing these changes how the game feels and violates nothing                                         |
 | Component box geometry and margins     | party-panel portrait box 64 × 64 · in-frame margin under the `hero`'s feet 3 px, headroom 7 px (3 + 54 + 7 = 64)                                                                                                                      |
 | Cache lifetime for shipped assets      | content-hashed asset URLs at `max-age=31536000, immutable` (365 days); the HTML entry point at `no-cache`. A function of our deploy cadence, nothing else                                                                             |
 | Art payload budget                     | **6 MB** compressed. Derived from a 3 s first-load target on a 20 Mbit/s link = 2.5 MB/s × 3 s = 7.5 MB, minus headroom. Shipped art at `c41e0b7` is **1.8 MB** on disk                                                               |
@@ -785,18 +793,18 @@ The padding figures reconstruct from the sheet geometry: at 1 px, 8×48 + 9×1 =
 
 Note what the second row admits: we raised padding to fix a symptom of the `P2` fractional-scale
 defect, and the defect is still open. Two pixels of padding make the bleed invisible; they do not
-make the scaling integer. If `P2` closes, this cost was spent on a problem that no longer exists,
-and we would rather write that down now than discover it later.
+make the scaling integer. If the whole-number half of `P2` closes, this cost was spent on a problem
+that no longer exists, and we would rather write that down now than discover it later.
 
 ---
 
 ## Open items
 
-| id                    | what                                                          | opened     | to close                                             | owner      |
-| --------------------- | ------------------------------------------------------------- | ---------- | ---------------------------------------------------- | ---------- |
-| `P2`                  | fractional 5.333× scale at 2560 × 1440                        | 2026-08-10 | integer-scale display mode with letterboxing, ~1 day | unassigned |
-| `E2`                  | `wisp` trimmed; loader ignores `spriteSourceSize`; 4 px drift | 2026-08-10 | read `spriteSourceSize` in the loader, ~0.5 day      | programmer |
-| anchor / `hero` slash | 13 px depicted travel against a 12.42 px ceiling              | 2026-08-10 | re-plant frame 4 of the lunge to ≤ 12 px             | artist     |
+| id                    | what                                              | opened     | to close                                                                                                      | owner      |
+| --------------------- | ------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------- | ---------- |
+| `P2`                  | fractional 5.333× scale at 2560 × 1440            | 2026-08-10 | integer-scale display mode with letterboxing, ~1 day: closes the whole-number half; the floor half stays open | unassigned |
+| `E2`                  | `wisp` trimmed; loader ignores `spriteSourceSize` | 2026-08-10 | read `spriteSourceSize` in the loader, ~0.5 day                                                               | programmer |
+| anchor / `hero` slash | 13 px depicted travel against a 12.42 px ceiling  | 2026-08-10 | re-plant frame 4 of the lunge to ≤ 12 px                                                                      | artist     |
 
 `E1`'s `wisp` row is provisional and is not counted as a fourth open item; it unblocks when `E2`
 closes.
@@ -820,5 +828,6 @@ claiming more than it did.
 - **The `wisp`'s anchor figures are not reported at all**, on purpose, because they would be
   measured through a placement path we know is broken.
 - **We have not re-measured the standard's external corpora.** We use its ceilings as published. If
-  a third corpus moves the base by a pixel, our `hero` slash row is the only one close enough to
-  change verdict.
+  a third corpus moved the base from 1 px to 2, no verdict here would change; `hero` slash is open
+  on depicted movement, which the base does not touch. A base of 0 would open five rows that are met
+  now: `hero` walk, `warden` idle, `warden` slam, `hound` run and `hound` bite.
