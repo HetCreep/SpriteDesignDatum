@@ -111,8 +111,9 @@ therefore recorded as unverified rather than guessed.
 | S-043 | HTTP standards define the `max-age` **mechanism**        | 768  | SPECIFICATION | https://www.rfc-editor.org/rfc/rfc9111.html                                                                              | RFC 9111 (June 2022)    | 2026-08-11 | never      |
 
 **`registry.khronos.org` blocks automated fetches.** Four distinct URLs on that host returned 403,
-including the one the standard's own honest-weakness note at line 252 (re-derived 2026-09-03; was
-line 236 at 08-11) says the sweep could not reach. The standard was right about the reach; the block
+including the one the standard's own honest-weakness note (lines 258 to 261, re-derived 2026-12-30;
+line 252 at 2026-09-03 and line 236 at 08-11; "the external sweep could not reach a Khronos
+_specification_") says the sweep could not reach. The standard was right about the reach; the block
 is at the host, not the document. S-004 is reachable only because Khronos also publishes the Vulkan
 specification on `docs.vulkan.org`, which does not block. No equivalent unblocked mirror was found
 for WebGL 1.0, GLES 2.0, or OpenGL 1.0.
@@ -122,26 +123,26 @@ version string are unread. The locator is confirmed live; the citation is not co
 
 ## Engine and runtime vendor documentation
 
-| id    | cited as                                                     | line | class          | url                                                                                                                     | version                  | accessed   | revalidate |
-| ----- | ------------------------------------------------------------ | ---- | -------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------ | ---------- | ---------- |
-| S-006 | Unity 2D Pixel Perfect package 5.0, _Pixel Perfect Camera_   | 209  | VENDOR_DOC     | https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@5.0/manual/index.html                                      | package 5.0.3            | 2026-08-11 | 180d       |
-| S-007 | Unity Manual, _Import a texture_                             | 221  | RECOMMENDATION | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-008 | Unity Manual, _Import a texture_                             | 231  | VENDOR_DOC     | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-010 | "MDN tutorial prose"                                         | 237  | VENDOR_DOC     | https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/Tutorial/Using_textures_in_WebGL                             | unversioned              | 2026-08-11 | 180d       |
-| S-012 | BCn on **Direct3D 11 and earlier**                           | 255  | VENDOR_DOC     | https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression | page updated 2025-04-15  | 2026-08-11 | never      |
-| S-013 | Godot 4 documentation, _Multiple resolutions_                | 303  | RECOMMENDATION | https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html                                    | `/en/stable/` serves 4.7 | 2026-08-11 | 180d       |
-| S-014 | Aseprite (`sourceSize` / `spriteSourceSize`)                 | 344  | VENDOR_DOC     | https://gist.github.com/dacap/db18e5747a4b6e208d3c                                                                      | unversioned              | 2026-08-11 | 1y         |
-| S-015 | libGDX (`offsetX` / `originalWidth`)                         | 345  | VENDOR_DOC     | https://github.com/libgdx/libgdx/blob/master/gdx/src/com/badlogic/gdx/graphics/g2d/TextureAtlas.java                    | `master`                 | 2026-08-11 | 1y         |
-| S-016 | Unity (`Sprite.pivot` in import metadata)                    | 345  | VENDOR_DOC     | https://docs.unity3d.com/ScriptReference/Sprite-pivot.html                                                              | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-019 | `SpriteAlignment.BottomCenter`—Unity ScriptReference         | 403  | VENDOR_DOC     | https://docs.unity3d.com/ScriptReference/SpriteAlignment.BottomCenter.html                                              | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-022 | `Sprite.pixelsPerUnit`—Unity ScriptReference                 | 445  | VENDOR_DOC     | https://docs.unity3d.com/ScriptReference/Sprite-pixelsPerUnit.html                                                      | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-023 | `SpriteBase3D.pixel_size`—Godot 4 documentation              | 448  | VENDOR_DOC     | https://docs.godotengine.org/en/stable/classes/class_spritebase3d.html                                                  | `/en/stable/` serves 4.7 | 2026-08-11 | 180d       |
-| S-031 | Unity Manual, _Import a texture_ (texture dimension ceiling) | 692  | VENDOR_DOC     | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-032 | Unreal Engine, _Texture Format Support and Settings_         | 693  | VENDOR_DOC     | https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-format-support-and-settings-in-unreal-engine        | UE 5.8 documentation     | 2026-08-11 | 180d       |
-| S-033 | Unity Manual, _Sprite texture type reference_                | 694  | VENDOR_DOC     | https://docs.unity3d.com/Manual/texture-type-sprite.html                                                                | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-034 | Unity 2D Pixel Perfect 5.0                                   | 713  | VENDOR_DOC     | https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@5.0/manual/index.html                                      | package 5.0.3            | 2026-08-11 | 180d       |
-| S-035 | Unity, corroborated by Godot and Unreal                      | 711  | RECOMMENDATION | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-036 | Godot 4, _Multiple resolutions_                              | 712  | RECOMMENDATION | https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html                                    | `/en/stable/` serves 4.7 | 2026-08-11 | 180d       |
+| id    | cited as                                                                    | line | class          | url                                                                                                                     | version                  | accessed   | revalidate |
+| ----- | --------------------------------------------------------------------------- | ---- | -------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------ | ---------- | ---------- |
+| S-006 | Unity 2D Pixel Perfect package 5.0, _Pixel Perfect Camera_                  | 209  | VENDOR_DOC     | https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@5.0/manual/index.html                                      | package 5.0.3            | 2026-08-11 | 180d       |
+| S-007 | Unity Manual, _Import a texture_                                            | 221  | RECOMMENDATION | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-008 | Unity Manual, _Import a texture_                                            | 231  | VENDOR_DOC     | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-010 | "MDN tutorial prose"                                                        | 237  | VENDOR_DOC     | https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/Tutorial/Using_textures_in_WebGL                             | unversioned              | 2026-08-11 | 180d       |
+| S-012 | BCn on **Direct3D 11 and earlier**                                          | 255  | VENDOR_DOC     | https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression | page updated 2025-04-15  | 2026-08-11 | never      |
+| S-013 | Godot 4 documentation, _Multiple resolutions_                               | 303  | RECOMMENDATION | https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html                                    | `/en/stable/` serves 4.7 | 2026-08-11 | 180d       |
+| S-014 | Aseprite (`sourceSize` / `spriteSourceSize`)                                | 344  | VENDOR_DOC     | https://gist.github.com/dacap/db18e5747a4b6e208d3c                                                                      | unversioned              | 2026-08-11 | 1y         |
+| S-015 | libGDX (`offsetX` / `originalWidth`)                                        | 345  | VENDOR_DOC     | https://github.com/libgdx/libgdx/blob/master/gdx/src/com/badlogic/gdx/graphics/g2d/TextureAtlas.java                    | `master`                 | 2026-08-11 | 1y         |
+| S-016 | Unity (`Sprite.pivot` in import metadata)                                   | 345  | VENDOR_DOC     | https://docs.unity3d.com/ScriptReference/Sprite-pivot.html                                                              | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-019 | `SpriteAlignment.BottomCenter`—Unity ScriptReference                        | 403  | VENDOR_DOC     | https://docs.unity3d.com/ScriptReference/SpriteAlignment.BottomCenter.html                                              | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-022 | `Sprite.pixelsPerUnit`—Unity ScriptReference                                | 445  | VENDOR_DOC     | https://docs.unity3d.com/ScriptReference/Sprite-pixelsPerUnit.html                                                      | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-023 | `SpriteBase3D.pixel_size`—Godot 4 documentation                             | 448  | VENDOR_DOC     | https://docs.godotengine.org/en/stable/classes/class_spritebase3d.html                                                  | `/en/stable/` serves 4.7 | 2026-08-11 | 180d       |
+| S-031 | Unity Manual, _Import a texture_ (texture dimension ceiling)                | 692  | VENDOR_DOC     | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-032 | Unreal Engine, _Texture Format Support and Settings_                        | 693  | VENDOR_DOC     | https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-format-support-and-settings-in-unreal-engine        | UE 5.8 documentation     | 2026-08-11 | 180d       |
+| S-033 | Unity Manual, _Sprite (2D and UI) texture Import Settings window reference_ | 694  | VENDOR_DOC     | https://docs.unity3d.com/Manual/texture-type-sprite.html                                                                | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-034 | Unity 2D Pixel Perfect 5.0                                                  | 713  | VENDOR_DOC     | https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@5.0/manual/index.html                                      | package 5.0.3            | 2026-08-11 | 180d       |
+| S-035 | Unity, corroborated by Godot and Unreal                                     | 711  | RECOMMENDATION | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-036 | Godot 4, _Multiple resolutions_                                             | 712  | RECOMMENDATION | https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html                                    | `/en/stable/` serves 4.7 | 2026-08-11 | 180d       |
 
 **Godot's `/en/stable/` is a moving pointer, not a version.** On the access date it serves **Godot
 4.7**. A reader following these URLs a year from now will be reading a different engine release
@@ -160,10 +161,11 @@ then cited this package a second time under the wrong name, and a search for "Un
 5.0" found only S-006. 2.0.5 restores the source (`ERRATA.md`, E-006), and S-034 points at the row
 again.
 
-Two title mismatches, neither of them a defect in substance. S-033's page is titled _"Sprite (2D and
-UI) texture Import Settings window reference"_, not _"Sprite texture type reference"_. S-035's
-attribution names Godot and Unreal as corroborating the Unity recommendation but names no Godot or
-Unreal page; only the Unity locator can be supplied without guessing.
+One title is corrected and one attribution stays open, neither of them a defect in substance. The
+standard now cites S-033 by its page's title, _"Sprite (2D and UI) texture Import Settings window
+reference"_; it used to say _"Sprite texture type reference"_. S-035's attribution names Godot and
+Unreal as corroborating the Unity recommendation but names no Godot or Unreal page; only the Unity
+locator can be supplied without guessing.
 
 ## Store and platform policy
 
@@ -270,9 +272,10 @@ to it is not on it. S-044 and S-045 are where that substance actually lives—no
 one table row (line 747, re-derived 2026-12-22) rather than the separate prose line each held at
 08-11.
 
-S-046 supplies the vendor-level locator for the ASTC padding correction. The standard states at line
-253 (re-derived 2026-09-03; was line 237 at 08-11) that the correction is "corroborated at **vendor
-level only** (block-compression documentation from tooling vendors)" and names no vendor—this is
-Arm's own encoder documentation, and it states the padding behaviour directly. The standard's honest
-weakness at line 252 (was 236) stands unchanged: this is vendor documentation, not the Khronos
-specification, and it must keep being cited as such.
+S-046 supplies the vendor-level locator for the ASTC padding correction. The standard states at
+lines 259 and 260 (re-derived 2026-12-30; line 253 at 2026-09-03 and line 237 at 08-11) that the
+correction is "corroborated at **vendor level only** (block-compression documentation from tooling
+vendors)" and names no vendor—this is Arm's own encoder documentation, and it states the padding
+behaviour directly. The standard's "Honest weakness" note, which begins at line 258 (re-derived
+2026-12-30; line 252 at 2026-09-03 and line 236 at 08-11), stands unchanged: this is vendor
+documentation, not the Khronos specification, and it must keep being cited as such.
