@@ -50,6 +50,8 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
   it and the CodeRabbit configuration reviews `scripts/` and `tools/`.
 - `LICENSE` and `licence.md` now name the figures that are images among the documents, under CC
   BY-NC-ND 4.0. Before, the list named them in neither part. No other term changes.
+- The tight-mesh row cites the Unity page by its own title, and two notes in `SOURCES.md` point at
+  the lines of the standard where the quoted words stand. No rule and no value changes.
 
 ## [2.0.7] - 2026-12-01
 
