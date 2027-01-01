@@ -26,7 +26,7 @@ they cannot. The steps of the measurement can be run again.
   and that the results per set and the way the p90 was taken were not kept. The old link still
   lands.
 - `README.md` and the abstract of `CITATION.cff` say the same of the method: it can be run again.
-- Adding a third corpus now means measuring the first two again with it.
+- The sentence on adding a corpus says that the first two would have to be measured again with it.
 
 ### Fixed
 
