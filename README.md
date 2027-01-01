@@ -6,7 +6,7 @@ geometry have a real external standard and for which parts no published one was 
 📄 **The standard itself: [`SPRITE-DESIGN-DATUM.md`](SPRITE-DESIGN-DATUM.md)**
 
 🔗 **Cite
-[`SPRITE-DESIGN-DATUM.md` at a signed tag](https://github.com/HetCreep/SpriteDesignDatum/blob/v3.0.0/SPRITE-DESIGN-DATUM.md)**—rule
+[`SPRITE-DESIGN-DATUM.md` at a signed tag](https://github.com/HetCreep/SpriteDesignDatum/blob/v3.0.1/SPRITE-DESIGN-DATUM.md)**—rule
 ids resolve as anchors there, so a conformance record in another project can point at `#L1` and keep
 working when a heading is reworded.
 
@@ -42,7 +42,7 @@ This document does two things about it:
 
 2. **Recovers numbers no published source was found for, by measuring, not citing.** Where none was
    found, two large public sprite corpora were measured with a stated, re-runnable instrument, and
-   the method is published alongside the result so you can check it rather than trust it.
+   the method is published alongside the result so you can run it again rather than trust it.
 
 ## Why "datum"
 

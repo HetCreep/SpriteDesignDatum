@@ -45,10 +45,10 @@ authors:
   # question as one a lawyer has to settle—so the entity form is used here rather than inventing a
   # split of a handle into a first and last name.
   - name: HetCreep
-url: 'https://github.com/HetCreep/SpriteDesignDatum/blob/v3.0.0/SPRITE-DESIGN-DATUM.md'
+url: 'https://github.com/HetCreep/SpriteDesignDatum/blob/v3.0.1/SPRITE-DESIGN-DATUM.md'
 repository-code: 'https://github.com/HetCreep/SpriteDesignDatum'
-version: 3.0.0
-date-released: '2026-12-30'
+version: 3.0.1
+date-released: '2027-01-01'
 license: CC-BY-NC-ND-4.0
 abstract: >-
   A geometry standard for 2D sprite art, and a map of which parts of that geometry have a published
@@ -57,9 +57,9 @@ abstract: >-
   precedent, the adopting project's own measurement, or nobody—and a value nobody locks is written
   as unlocked rather than promoted to specification to make a table look complete. Where none was
   found, tolerances were recovered by measuring public sprite corpora with a stated, re-runnable
-  instrument, and the method is published alongside the result so the numbers can be re-derived
-  rather than trusted. The document names its own coverage gaps, including the absence of any
-  web-platform source in its register of published values.
+  instrument, and the method is published alongside the result so the steps can be run again rather
+  than trusted. The document names its own coverage gaps, including the absence of any web-platform
+  source in its register of published values.
 keywords:
   - sprite
   - 2D art

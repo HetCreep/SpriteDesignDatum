@@ -56,6 +56,11 @@ add one line in section A1, one in section A2, and more below line 480. The 38 r
 stands after line 218 were taken again, and S-040 moved to the Recommendation table. The rows above
 did not move.
 
+**Shifted by five lines, 2027-01-01.** The heading of the foot measurement's method and the sentence
+under it added five lines to `SPRITE-DESIGN-DATUM.md` after line 565, so the file now has 826 lines.
+The 20 rows whose citation stands below the heading moved by five, and each citation was found again
+by the whole text of its line. The rows above the heading did not move.
+
 ## Class
 
 The standard's third standing rule: every citation states whether it is a **specification**, a
@@ -111,17 +116,17 @@ therefore recorded as unverified rather than guessed.
 | S-004 | `VkSamplerCreateInfo::unnormalizedCoordinates = VK_TRUE` | 192  | SPECIFICATION | https://docs.vulkan.org/spec/latest/chapters/samplers.html                                                               | spec `latest` (rolling) | 2026-08-11 | 1y         |
 | S-005 | `constexpr sampler s(coord::pixel, …)`                   | 193  | SPECIFICATION | https://developer.apple.com/metal/Metal-Shading-Language-Specification.pdf                                               | unversioned at the URL  | 2026-08-11 | 1y         |
 | S-009 | "On WebGL1 specifically"—NPOT sampling restrictions      | 235  | SPECIFICATION | UNREACHABLE—403 on `registry.khronos.org/webgl/specs/latest/1.0/`                                                        | WebGL 1.0 / GLES 2.0    | 2026-08-11 | never      |
-| S-011 | "could not reach a Khronos _specification_" (ASTC)       | 260  | SPECIFICATION | UNREACHABLE—403 across `registry.khronos.org`                                                                            | —                       | 2026-08-11 | 2y         |
+| S-011 | "could not reach a Khronos _specification_" (ASTC)       | 260  | SPECIFICATION | UNREACHABLE—403 across `registry.khronos.org`                                                                            | —                       | 2026-08-11 | 1y         |
 | S-018 | OpenGL 1.0 (1992)                                        | 389  | SPECIFICATION | UNREACHABLE—403 on `registry.khronos.org/OpenGL/specs/gl/glspec10.pdf` and on `registry.khronos.org/OpenGL/index_gl.php` | 1.0 (1992)              | 2026-08-11 | never      |
-| S-043 | HTTP standards define the `max-age` **mechanism**        | 783  | SPECIFICATION | https://www.rfc-editor.org/rfc/rfc9111.html                                                                              | RFC 9111 (June 2022)    | 2026-08-11 | never      |
+| S-043 | HTTP standards define the `max-age` **mechanism**        | 788  | SPECIFICATION | https://www.rfc-editor.org/rfc/rfc9111.html                                                                              | RFC 9111 (June 2022)    | 2026-08-11 | never      |
 
-**`registry.khronos.org` blocks automated fetches.** Four distinct URLs on that host returned 403,
-including the one the standard's own honest-weakness note (lines 260 to 263, re-derived 2026-12-30;
-line 252 at 2026-09-03 and line 236 at 08-11; "the external sweep could not reach a Khronos
-_specification_") says the sweep could not reach. The standard was right about the reach; the block
-is at the host, not the document. S-004 is reachable only because Khronos also publishes the Vulkan
-specification on `docs.vulkan.org`, which does not block. No equivalent unblocked mirror was found
-for WebGL 1.0, GLES 2.0, or OpenGL 1.0.
+**`registry.khronos.org` blocks automated fetches.** Every address tried on that host returned 403;
+three are named above, and what was tried includes the one the standard's own honest-weakness note
+(lines 260 to 263, re-derived 2026-12-30; line 252 at 2026-09-03 and line 236 at 08-11; "the
+external sweep could not reach a Khronos _specification_") says the sweep could not reach. The
+standard was right about the reach; the block is at the host, not the document. S-004 is reachable
+only because Khronos also publishes the Vulkan specification on `docs.vulkan.org`, which does not
+block. No equivalent unblocked mirror was found for WebGL 1.0, GLES 2.0, or OpenGL 1.0.
 
 S-005 resolves and serves a PDF, but the file exceeds the fetch size limit, so its content and
 version string are unread. The locator is confirmed live; the citation is not confirmed present.
@@ -142,12 +147,12 @@ version string are unread. The locator is confirmed live; the citation is not co
 | S-019 | `SpriteAlignment.BottomCenter`—Unity ScriptReference                        | 405  | VENDOR_DOC     | https://docs.unity3d.com/ScriptReference/SpriteAlignment.BottomCenter.html                                              | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
 | S-022 | `Sprite.pixelsPerUnit`—Unity ScriptReference                                | 447  | VENDOR_DOC     | https://docs.unity3d.com/ScriptReference/Sprite-pixelsPerUnit.html                                                      | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
 | S-023 | `SpriteBase3D.pixel_size`—Godot 4 documentation                             | 450  | VENDOR_DOC     | https://docs.godotengine.org/en/stable/classes/class_spritebase3d.html                                                  | `/en/stable/` serves 4.7 | 2026-08-11 | 180d       |
-| S-031 | Unity Manual, _Import a texture_ (texture dimension ceiling)                | 705  | VENDOR_DOC     | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-032 | Unreal Engine, _Texture Format Support and Settings_                        | 706  | VENDOR_DOC     | https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-format-support-and-settings-in-unreal-engine        | UE 5.8 documentation     | 2026-08-11 | 180d       |
-| S-033 | Unity Manual, _Sprite (2D and UI) texture Import Settings window reference_ | 707  | VENDOR_DOC     | https://docs.unity3d.com/Manual/texture-type-sprite.html                                                                | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-034 | Unity 2D Pixel Perfect 5.0                                                  | 727  | VENDOR_DOC     | https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@5.0/manual/index.html                                      | package 5.0.3            | 2026-08-11 | 180d       |
-| S-035 | Unity (no Godot or Unreal page is held)                                     | 725  | RECOMMENDATION | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
-| S-036 | Godot 4, _Multiple resolutions_                                             | 726  | RECOMMENDATION | https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html                                    | `/en/stable/` serves 4.7 | 2026-08-11 | 180d       |
+| S-031 | Unity Manual, _Import a texture_ (texture dimension ceiling)                | 710  | VENDOR_DOC     | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-032 | Unreal Engine, _Texture Format Support and Settings_                        | 711  | VENDOR_DOC     | https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-format-support-and-settings-in-unreal-engine        | UE 5.8 documentation     | 2026-08-11 | 180d       |
+| S-033 | Unity Manual, _Sprite (2D and UI) texture Import Settings window reference_ | 712  | VENDOR_DOC     | https://docs.unity3d.com/Manual/texture-type-sprite.html                                                                | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-034 | Unity 2D Pixel Perfect 5.0                                                  | 732  | VENDOR_DOC     | https://docs.unity3d.com/Packages/com.unity.2d.pixel-perfect@5.0/manual/index.html                                      | package 5.0.3            | 2026-08-11 | 180d       |
+| S-035 | Unity (no Godot or Unreal page is held)                                     | 730  | RECOMMENDATION | https://docs.unity3d.com/Manual/ImportingTextures.html                                                                  | Unity 6.5 (6000.5)       | 2026-08-11 | 180d       |
+| S-036 | Godot 4, _Multiple resolutions_                                             | 731  | RECOMMENDATION | https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html                                    | `/en/stable/` serves 4.7 | 2026-08-11 | 180d       |
 
 **Godot's `/en/stable/` is a moving pointer, not a version.** On the access date it serves **Godot
 4.7**. A reader following these URLs a year from now will be reading a different engine release
@@ -177,11 +182,11 @@ says that it holds none.
 | id    | cited as                                                              | line                 | class          | url                                                                                                    | version     | accessed   | revalidate |
 | ----- | --------------------------------------------------------------------- | -------------------- | -------------- | ------------------------------------------------------------------------------------------------------ | ----------- | ---------- | ---------- |
 | S-017 | "An Android App Bundle that targets texture compression formats…"     | 377                  | VENDOR_DOC     | https://developer.android.com/guide/playcore/asset-delivery/texture-compression                        | unversioned | 2026-12-10 | 90d        |
-| S-026 | Google Play Console Help, _Add preview assets_ (screenshot, per side) | 700                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-12-10 | 90d        |
-| S-027 | Google Play Console Help (screenshot, aspect)                         | 701                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-12-10 | 90d        |
-| S-028 | Google Play Console Help (listing icon)                               | 702                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-12-10 | 90d        |
-| S-029 | Google Play Console Help (feature graphic)                            | 703                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-12-10 | 90d        |
-| S-030 | Apple, App Store Connect Help (screenshot sizes)                      | 704                  | VENDOR_DOC     | https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications | unversioned | 2026-12-10 | 90d        |
+| S-026 | Google Play Console Help, _Add preview assets_ (screenshot, per side) | 705                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-12-10 | 90d        |
+| S-027 | Google Play Console Help (screenshot, aspect)                         | 706                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-12-10 | 90d        |
+| S-028 | Google Play Console Help (listing icon)                               | 707                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-12-10 | 90d        |
+| S-029 | Google Play Console Help (feature graphic)                            | 708                  | VENDOR_DOC     | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-12-10 | 90d        |
+| S-030 | Apple, App Store Connect Help (screenshot sizes)                      | 709                  | VENDOR_DOC     | https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications | unversioned | 2026-12-10 | 90d        |
 | S-037 | Google Play Console Help (listing aspect targets)                     | **REMOVED in 1.1.0** | RECOMMENDATION | https://support.google.com/googleplay/android-developer/answer/9866151                                 | unversioned | 2026-08-11 | never      |
 
 **S-037 is no longer cited.** Its row, "Store listing aspect targets", left the standard in 1.1.0
@@ -198,10 +203,10 @@ carries the shortest interval in the register.
 | ----- | ---------------------------- | ---- | -------------- | --------------------------------------------------------------------------------------------- | ---------------------- | ---------- | ---------- |
 | S-020 | cocos2d-x                    | 421  | TOOL_DEFAULT   | https://docs.cocos2d-x.org/api-ref/cplusplus/v4x/d3/d5c/classcocos2d_1_1_sprite.html          | v4.x                   | 2026-08-11 | 1y         |
 | S-021 | Tiled                        | 425  | TOOL_DEFAULT   | https://doc.mapeditor.org/en/stable/manual/objects/                                           | `/en/stable/` → 1.12   | 2026-08-11 | 1y         |
-| S-038 | Unity Sprite Atlas           | 736  | TOOL_DEFAULT   | https://docs.unity3d.com/6000.3/Documentation/Manual/sprite/atlas/sprite-atlas-reference.html | Unity 6.3 LTS (6000.3) | 2026-08-11 | 180d       |
-| S-039 | libGDX TexturePacker         | 737  | TOOL_DEFAULT   | https://libgdx.com/wiki/tools/texture-packer                                                  | unversioned (wiki)     | 2026-08-11 | 1y         |
-| S-040 | TexturePacker                | 728  | RECOMMENDATION | https://www.codeandweb.com/texturepacker/documentation/texture-settings                       | unversioned            | 2026-08-11 | 1y         |
-| S-041 | Godot 4.x TileSetAtlasSource | 738  | TOOL_DEFAULT   | https://docs.godotengine.org/en/stable/classes/class_tilesetatlassource.html                  | Godot 4.7 (`stable`)   | 2026-09-25 | 180d       |
+| S-038 | Unity Sprite Atlas           | 741  | TOOL_DEFAULT   | https://docs.unity3d.com/6000.3/Documentation/Manual/sprite/atlas/sprite-atlas-reference.html | Unity 6.3 LTS (6000.3) | 2026-08-11 | 180d       |
+| S-039 | libGDX TexturePacker         | 742  | TOOL_DEFAULT   | https://libgdx.com/wiki/tools/texture-packer                                                  | unversioned (wiki)     | 2026-08-11 | 1y         |
+| S-040 | TexturePacker                | 733  | RECOMMENDATION | https://www.codeandweb.com/texturepacker/documentation/texture-settings                       | unversioned            | 2026-08-11 | 1y         |
+| S-041 | Godot 4.x TileSetAtlasSource | 743  | TOOL_DEFAULT   | https://docs.godotengine.org/en/stable/classes/class_tilesetatlassource.html                  | Godot 4.7 (`stable`)   | 2026-09-25 | 180d       |
 
 S-038 is the one row that had to be version-pinned: the versionless
 `docs.unity3d.com/Manual/sprite-atlas-reference.html` returns 404, and the page lives under a
@@ -243,8 +248,8 @@ it, so the standard files the row under Recommendation and its class here is `RE
 
 | id    | cited as                                        | line | class             | url                                                                                | version               | accessed   | revalidate |
 | ----- | ----------------------------------------------- | ---- | ----------------- | ---------------------------------------------------------------------------------- | --------------------- | ---------- | ---------- |
-| S-024 | Universal LPC Spritesheet (Liberated Pixel Cup) | 652  | EXTERNAL-MEASURED | https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator | unversioned (rolling) | 2026-08-11 | 1y         |
-| S-025 | Battle for Wesnoth                              | 659  | EXTERNAL-MEASURED | https://github.com/wesnoth/wesnoth                                                 | unversioned (rolling) | 2026-08-11 | 1y         |
+| S-024 | Universal LPC Spritesheet (Liberated Pixel Cup) | 657  | EXTERNAL-MEASURED | https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator | unversioned (rolling) | 2026-08-11 | 1y         |
+| S-025 | Battle for Wesnoth                              | 664  | EXTERNAL-MEASURED | https://github.com/wesnoth/wesnoth                                                 | unversioned (rolling) | 2026-08-11 | 1y         |
 
 Both repositories exist, both ship the per-file credit files the standard names (`CREDITS.csv`,
 `copyrights.csv`), and both describe the per-file licence structure the standard describes. The
@@ -261,14 +266,14 @@ deciding what, if anything, to do about the frozen text.
 | id    | cited as                                                                  | line           | class         | url                                                                                                               | version                 | accessed   | revalidate |
 | ----- | ------------------------------------------------------------------------- | -------------- | ------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------- | ---------- | ---------- |
 | S-042 | Microsoft Learn, _Bilinear Texture Filtering_                             | **UNRESOLVED** | VENDOR_DOC    | https://learn.microsoft.com/en-us/windows/win32/direct3d9/bilinear-texture-filtering                              | page updated 2025-03-11 | 2026-08-11 | never      |
-| S-044 | Microsoft Learn, _Coordinate Systems_ (Direct3D 10)                       | 762            | VENDOR_DOC    | https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-coordinates | page updated 2025-03-11 | 2026-08-11 | never      |
-| S-045 | _(named as not verified, not cited)_—Vulkan sampling coordinate systems   | 762            | SPECIFICATION | https://docs.vulkan.org/spec/latest/chapters/textures.html                                                        | spec `latest` (rolling) | 2026-08-11 | 1y         |
+| S-044 | Microsoft Learn, _Coordinate Systems_ (Direct3D 10)                       | 767            | VENDOR_DOC    | https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-coordinates | page updated 2025-03-11 | 2026-08-11 | never      |
+| S-045 | _(named as not verified, not cited)_—Vulkan sampling coordinate systems   | 767            | SPECIFICATION | https://docs.vulkan.org/spec/latest/chapters/textures.html                                                        | spec `latest` (rolling) | 2026-08-11 | 1y         |
 | S-046 | _(not attributed)_—"block-compression documentation from tooling vendors" | 262            | VENDOR_DOC    | https://github.com/ARM-software/astc-encoder/blob/main/Docs/FileFormat.md                                         | `main`                  | 2026-08-11 | 1y         |
 
 **S-042's `line` is UNRESOLVED as of 2026-09-03**—no distinct citation of "Bilinear Texture
 Filtering" was found anywhere in the current standard; the half-texel-offset discussion this row
 used to sit beside (old line 668) has been consolidated into the single derived-arithmetic table row
-now carrying S-044/S-045 (line 762, re-derived 2026-12-30; line 747 at 2026-12-22), and that row
+now carrying S-044/S-045 (line 767, re-derived 2027-01-01; line 762 at 2026-12-30), and that row
 cites Coordinate Systems by name, and names Vulkan only to say that it was not verified; it does not
 carry this URL. The url itself is not in question—only whether the standard still cites it at all.
 Left unresolved rather than pointed at the merged row it may no longer belong to.
@@ -276,7 +281,7 @@ Left unresolved rather than pointed at the merged row it may no longer belong to
 S-042 is live and the page is exactly what its title says, but the substance the standard attributes
 to it is not on it. S-044 is where that substance actually lives. S-045 is the locator of the Vulkan
 page; its texel coordinate section was not verified (`ERRATA.md`, E-002). Both are now consolidated
-into one table row (line 762, re-derived 2026-12-30; line 747 at 2026-12-22) rather than the
+into one table row (line 767, re-derived 2027-01-01; line 762 at 2026-12-30) rather than the
 separate prose line each held at 08-11.
 
 S-046 supplies the vendor-level locator for the ASTC padding correction. The standard states at

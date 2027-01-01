@@ -205,8 +205,8 @@ and on that day  the specification is re-read, not trusted from the standard's p
 owner          the programmer who takes the port task; recorded in art/GEOMETRY.md
 ```
 
-An exclusion without a trigger is a dodge. The difference between this row and a dodge is the four
-lines above.
+An exclusion without a trigger is a dodge. The difference between this row and a dodge is the block
+above.
 
 ---
 
@@ -334,8 +334,8 @@ We ship a native-engine target—the port P3 says changes the whole pipeline—b
 and the contract did not change between them. We ship no WebView port, so P3's first sentence does
 not apply to us. Per-frame metadata (`sourceSize` / `spriteSourceSize`) is exported for every family
 and is present in every sheet's JSON at `c41e0b7`, `MEASURED-LIVE` by `tools/check_metadata.py` (292
-frames checked, 292 carry both fields). Our loader reads it for five of six families; the sixth is
-`E2`, open.
+frames checked, 292 carry both fields). Our loader never reads it: five of six families are exported
+untrimmed, so their canvas places them, and the sixth is `E2`, open.
 
 > P3 asks for a judgement about ports rather than a value, so this row states a position rather than
 > a number. We have flagged upstream that P3 is the one rule in the standard for which we could not
@@ -508,7 +508,7 @@ what happened   commit 9d2ea41 added --trim to the wisp family's export line to 
                 sheet. The export JSON still carries spriteSourceSize; our loader does not
                 read it and places trimmed frames by their trimmed bounding box.
 measured        MEASURED-LIVE. The wisp pulses: its alpha bounding-box height varies from
-                18 px to 22 px across the 8 float frames, a range of 4 px in height.
+                18 px to 22 px across the 8 frames of the float cycle, a range of 4 px in height.
 not measured    how far the declared anchor moves. That follows where each trimmed box
                 lies in its frame, not how tall it is, so the 4 px do not bound it.
 consequence     the wisp can separate from its own shadow during the float cycle.
@@ -518,7 +518,7 @@ consequence     the wisp can separate from its own shadow during the float cycle
 Two ways to close it, and the cheaper one is also the better one:
 
 1. **Read `spriteSourceSize` in the loader.** The field is already in the JSON—`MEASURED-LIVE`,
-   `tools/check_metadata.py` confirms it is present on all 8 float frames. No asset changes, no size
+   `tools/check_metadata.py` confirms it is present on every float frame. No asset changes, no size
    cost. Estimated half a day.
 2. Drop `--trim` for consistency with our own shared-canvas choice (see the stricter rule we
    adopted, under the unbounded register). The untrimmed `wisp` sheet would be 274 × 240, 263,040 B
@@ -734,7 +734,6 @@ what it costs, published
                   MEASURED-LIVE: the hero's idle frames have a mean alpha bounding box of
                   31 x 54 px inside a 48 x 64 canvas. That is 1,674 of 3,072 px = 54.5%
                   occupancy, so 45.5% of every idle frame is transparent and still decodes.
-                  Across the corpus that is the largest single line item in our P1 ceiling.
 where it is NOT met
                   the wisp family, because commit 9d2ea41 added --trim without anyone noticing
                   it contradicted this choice. That is E2, and it is open.
