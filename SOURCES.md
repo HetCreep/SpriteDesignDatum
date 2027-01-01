@@ -120,13 +120,13 @@ therefore recorded as unverified rather than guessed.
 | S-018 | OpenGL 1.0 (1992)                                        | 389  | SPECIFICATION | UNREACHABLE—403 on `registry.khronos.org/OpenGL/specs/gl/glspec10.pdf` and on `registry.khronos.org/OpenGL/index_gl.php` | 1.0 (1992)              | 2026-08-11 | never      |
 | S-043 | HTTP standards define the `max-age` **mechanism**        | 788  | SPECIFICATION | https://www.rfc-editor.org/rfc/rfc9111.html                                                                              | RFC 9111 (June 2022)    | 2026-08-11 | never      |
 
-**`registry.khronos.org` blocks automated fetches.** Every address tried on that host returned 403;
-three are named above, and what was tried includes the one the standard's own honest-weakness note
-(lines 260 to 263, re-derived 2026-12-30; line 252 at 2026-09-03 and line 236 at 08-11; "the
-external sweep could not reach a Khronos _specification_") says the sweep could not reach. The
-standard was right about the reach; the block is at the host, not the document. S-004 is reachable
-only because Khronos also publishes the Vulkan specification on `docs.vulkan.org`, which does not
-block. No equivalent unblocked mirror was found for WebGL 1.0, GLES 2.0, or OpenGL 1.0.
+**`registry.khronos.org` blocks automated fetches.** Plain fetches of that host returned 403; three
+are named above, and what was tried includes the one the standard's own honest-weakness note (lines
+260 to 263, re-derived 2026-12-30; line 252 at 2026-09-03 and line 236 at 08-11; "the external sweep
+could not reach a Khronos _specification_") says the sweep could not reach. The standard was right
+about the reach; the block is at the host, not the document. S-004 is reachable only because Khronos
+also publishes the Vulkan specification on `docs.vulkan.org`, which does not block. No equivalent
+unblocked mirror was found for WebGL 1.0, GLES 2.0, or OpenGL 1.0.
 
 S-005 resolves and serves a PDF, but the file exceeds the fetch size limit, so its content and
 version string are unread. The locator is confirmed live; the citation is not confirmed present.

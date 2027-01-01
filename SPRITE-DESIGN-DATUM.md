@@ -683,8 +683,8 @@ not covered     no web-platform corpus, no commercial corpus, no 3D-rendered-to-
 ```
 
 **Two corpora is evidence, not consensus.** A third and fourth would strengthen the base and could
-move it by a pixel. The method above is written out so that adding one is a re-run, not a
-re-derivation.
+move it by a pixel. The steps above are written out so that they can be run on another corpus; the
+first two would have to be measured again with it, because their results per set were not kept.
 
 ---
 

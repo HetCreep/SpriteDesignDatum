@@ -18,10 +18,11 @@ released text still says whatever it says; corrections ship in the next version.
 
 **Every entry pins the version it was found in and quotes the text**, because line numbers move. A
 line number on its own is a reference that rots at the next edit, and an erratum nobody can locate
-is an erratum that gets re-filed. The line numbers of the first two entries were read against the
-working tree on 2026-08-11—and had already shifted by roughly a hundred lines between those two
-being written and being filed, which is the argument for this rule rather than a hypothetical
-version of it. **The quoted text is the locator. The line number is a convenience.**
+is an erratum that gets re-filed. The line numbers of the first two entries were first read against
+the working tree on 2026-08-11, and are given at the tag since 3.0.1. They had already shifted by
+roughly a hundred lines between those two being written and being filed, which is the argument for
+this rule rather than a hypothetical version of it. **The quoted text is the locator. The line
+number is a convenience.**
 
 ## States
 
@@ -182,7 +183,7 @@ nothing, and is left trusting the document instead of checking it. Trust is the 
 document declines to run on.
 
 **This is the second occurrence of the same failure.** The standard's own third standing rule, at
-`SPRITE-DESIGN-DATUM.md:142-144`, records that it "has already mis-attributed a tutorial sentence to
+`SPRITE-DESIGN-DATUM.md:147-149`, records that it "has already mis-attributed a tutorial sentence to
 'the spec' once". This is that again—a Direct3D 9 tutorial cited for a coordinate-system rule—in the
 register the rule was written to protect. Filed as a repeat rather than an isolated slip, because
 one is an error and two is a class, and a class is something the release check should be catching
@@ -908,5 +909,5 @@ was made and what was not kept. The old anchor stays.
 | line     | what the example says                                    | what is wrong                                                                          | what 3.0.1 says                                                                       |
 | -------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | 337      | "Our loader reads it for five of six families"           | Two other places of the record say that the loader never reads the per-frame metadata. | It never reads it: five families are exported untrimmed, and the sixth is `E2`, open. |
-| 737      | "that is the largest single line item in our P1 ceiling" | No figure in the record carries it; the `warden`'s sheet alone is far larger.          | The sentence is gone.                                                                 |
+| 737      | "that is the largest single line item in our P1 ceiling" | No figure in the record carries it.                                                    | The sentence is gone.                                                                 |
 | 511, 521 | "the 8 float frames", "all 8 float frames"               | The table of the example gives the float cycle 8 frames in each of four directions.    | The 8 frames of the float cycle were measured; every float frame carries the field.   |
