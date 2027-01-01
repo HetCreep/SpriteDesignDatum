@@ -18,10 +18,11 @@ released text still says whatever it says; corrections ship in the next version.
 
 **Every entry pins the version it was found in and quotes the text**, because line numbers move. A
 line number on its own is a reference that rots at the next edit, and an erratum nobody can locate
-is an erratum that gets re-filed. The line numbers below were read against the working tree on
-2026-08-11—and had already shifted by roughly a hundred lines between these two entries being
-written and being filed, which is the argument for this rule rather than a hypothetical version of
-it. **The quoted text is the locator. The line number is a convenience.**
+is an erratum that gets re-filed. The line numbers of the first two entries were first read against
+the working tree on 2026-08-11, and are given at the tag since 3.0.1. They had already shifted by
+roughly a hundred lines between those two being written and being filed, which is the argument for
+this rule rather than a hypothetical version of it. **The quoted text is the locator. The line
+number is a convenience.**
 
 ## States
 
@@ -39,10 +40,10 @@ it. **The quoted text is the locator. The line number is a convenience.**
 
 | id              | location in `1.0.0`                                                                | what it is                                                                                                                                                                                                      | state                  |
 | --------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| [E-001](#e-001) | `SPRITE-DESIGN-DATUM.md:625`                                                       | Unreal's 8192 ceiling **requires** a `BaseDeviceProfiles.ini` change, and an oversized import is silently clamped rather than rejected                                                                          | **corrected in 1.1.0** |
-| [E-002](#e-002) | `SPRITE-DESIGN-DATUM.md:668`                                                       | The half-texel explanation is attributed to a page that does not contain it. The statement itself is correct                                                                                                    | **corrected in 1.1.0** |
+| [E-001](#e-001) | `SPRITE-DESIGN-DATUM.md:630`                                                       | Unreal's 8192 ceiling **requires** a `BaseDeviceProfiles.ini` change, and an oversized import is silently clamped rather than rejected                                                                          | **corrected in 1.1.0** |
+| [E-002](#e-002) | `SPRITE-DESIGN-DATUM.md:673`                                                       | The half-texel explanation is attributed to a page that does not contain it. The statement itself is correct                                                                                                    | **corrected in 1.1.0** |
 | [E-003](#e-003) | `SPRITE-DESIGN-DATUM.md:464-470`, `:687-694`                                       | Layer B and the unbounded register are sorted on **two different axes**, printed as though they were one. Three quantities appear in both lists, and for two of them that is correct rather than contradictory. | **corrected in 2.0.0** |
-| [E-004](#e-004) | `SPRITE-DESIGN-DATUM.md:712` (in `2.0.2`)                                          | The Godot atlas-padding row reads as an engine-wide default. Godot documents 1 px padding only for the TileSet atlas (`TileSetAtlasSource`). The number is right, the scope was too wide                        | **corrected in 2.0.3** |
+| [E-004](#e-004) | `SPRITE-DESIGN-DATUM.md:705` (in `2.0.2`)                                          | The Godot atlas-padding row reads as an engine-wide default. Godot documents 1 px padding only for the TileSet atlas (`TileSetAtlasSource`). The number is right, the scope was too wide                        | **corrected in 2.0.3** |
 | [E-005](#e-005) | `SPRITE-DESIGN-DATUM.md:304` (in `2.0.3`)                                          | P3 says any WebView port keeps the same renderer and contract. L3, its evidence, lists only Capacitor / Cordova. The claim was wider than the table                                                             | **corrected in 2.0.4** |
 | [E-006](#e-006) | `SPRITE-DESIGN-DATUM.md:702` (in `2.0.4`)                                          | The Pixel-exact rendering row names Google Play Console Help as its source. The fact is Unity 2D Pixel Perfect's; the row took the source cell of the row it replaced in 1.1.0                                  | **corrected in 2.0.5** |
 | [E-007](#e-007) | `SPRITE-DESIGN-DATUM.md:162-168` (in `2.0.6`)                                      | The Provenance paragraph prints seven counts that no reader can recount: the lists behind them were never kept                                                                                                  | **corrected in 2.0.7** |
@@ -57,6 +58,9 @@ it. **The quoted text is the locator. The line number is a convenience.**
 | [E-016](#e-016) | `SPRITE-DESIGN-DATUM.md:485-486`, `:767` (in `2.0.7`)                              | Frame count, number of directions, set length, cadence and the choice of a shared canvas are filed in Layer B. By the layer's own entry test they are Layer C                                                   | **corrected in 3.0.0** |
 | [E-017](#e-017) | `EXAMPLE-CONFORMANCE.md:172` and others (in `2.0.7`)                               | The worked example miscounts its NPOT families, leaves the shadow sheet out of a total without saying so, and claims two results that it does not prove                                                         | **corrected in 3.0.0** |
 | [E-018](#e-018) | `SPRITE-DESIGN-DATUM.md:683` and `:697`, `EXAMPLE-CONFORMANCE.md:640` (in `2.0.7`) | The Google Play screenshot aspect row states a 2 × limit; the page it cites, read 2026-12-10, gives 2.3 × for standard phone and tablet screenshots                                                             | **corrected in 3.0.0** |
+| [E-019](#e-019) | `SPRITE-DESIGN-DATUM.md` (in `3.0.0`)                                              | The figure's note says that `tools/check.mjs` cross-checks the tolerance table. It never did                                                                                                                    | **corrected in 3.0.1** |
+| [E-020](#e-020) | `SPRITE-DESIGN-DATUM.md` (in `3.0.0`)                                              | The foot measurement's heading says that the numbers can be checked. They cannot be worked again                                                                                                                | **corrected in 3.0.1** |
+| [E-021](#e-021) | `EXAMPLE-CONFORMANCE.md:337` and others (in `3.0.0`)                               | The worked example says three things that the rest of its record does not bear                                                                                                                                  | **corrected in 3.0.1** |
 
 ---
 
@@ -69,7 +73,7 @@ it. **The quoted text is the locator. The line number is a convenience.**
 | **state**    | **corrected in 1.1.0**—verified against the primary source, then fixed                                      |
 | **reported** | 2026-08-11, by the datum-caretaker, against primary sources                                                 |
 | **found in** | 1.0.0                                                                                                       |
-| **location** | `SPRITE-DESIGN-DATUM.md:625`—the tolerance register, under _Hard—a gatekeeper or an API rejects violations_ |
+| **location** | `SPRITE-DESIGN-DATUM.md:630`—the tolerance register, under _Hard—a gatekeeper or an API rejects violations_ |
 | **kind**     | **wrong fact**, and **wrong strength class**—two defects on one row                                         |
 
 **What the standard says**
@@ -106,7 +110,7 @@ under `[/Script/Engine.TextureLODSettings]`, and says the editor must be restart
    violations_, and **nothing here rejects anything.** An oversized import is accepted and then
    silently clamped: in Epic's words it "will only render up to mip1 of 4096", half the dimension
    the artist delivered, with no error at the point of failure. The Unity row immediately above it
-   (`:624`) is a genuine rejection—"importer will not accept larger"—and filing the two together
+   (`:629`) is a genuine rejection—"importer will not accept larger"—and filing the two together
    tells a reader they will be stopped when in fact they will be quietly downscaled.
 
    This is the more expensive half of the defect. A rejection is found in minutes by the person who
@@ -130,7 +134,7 @@ reconciling Epic's mip arithmetic with itself is not this register's job.
 | **state**    | **corrected in 1.1.0**—verified against the primary source, then fixed                          |
 | **reported** | 2026-08-11, by the datum-caretaker, against primary sources                                     |
 | **found in** | 1.0.0                                                                                           |
-| **location** | `SPRITE-DESIGN-DATUM.md:668`—the tolerance register, under _Derived arithmetic_                 |
+| **location** | `SPRITE-DESIGN-DATUM.md:673`—the tolerance register, under _Derived arithmetic_                 |
 | **kind**     | **wrong citation, correct substance**—a lesser defect than E-001, and deliberately filed as one |
 
 **What the standard says**
@@ -179,7 +183,7 @@ nothing, and is left trusting the document instead of checking it. Trust is the 
 document declines to run on.
 
 **This is the second occurrence of the same failure.** The standard's own third standing rule, at
-`SPRITE-DESIGN-DATUM.md:142-144`, records that it "has already mis-attributed a tutorial sentence to
+`SPRITE-DESIGN-DATUM.md:147-149`, records that it "has already mis-attributed a tutorial sentence to
 'the spec' once". This is that again—a Direct3D 9 tutorial cited for a coordinate-system rule—in the
 register the rule was written to protect. Filed as a repeat rather than an isolated slip, because
 one is an error and two is a class, and a class is something the release check should be catching
@@ -328,7 +332,7 @@ count and of the playback cadence (Layer B): both are Layer C. See `CHANGELOG.md
 | **state**    | **corrected in 2.0.3**—the owner ruled the row's story be rewritten, 2026-09-05; the number stays |
 | **reported** | 2026-09-25, while applying the owner's ruling, against primary sources                            |
 | **found in** | 2.0.2 (earlier versions were not checked)                                                         |
-| **location** | `SPRITE-DESIGN-DATUM.md:712`—the tolerance register, under _Tool default_                         |
+| **location** | `SPRITE-DESIGN-DATUM.md:705`—the tolerance register, under _Tool default_                         |
 | **kind**     | **over-general scope**, correct number                                                            |
 
 **What the standard says**
@@ -828,3 +832,82 @@ is not known, and this entry gives no date for the change.
 
 The text of `2.0.7` and earlier stays as it is. A reader holding one of those finds the 2 × limit
 there.
+
+---
+
+<a id="e-019"></a>
+
+### E-019 · The figure's note names a check that does not exist
+
+| field        | value                                                                                    |
+| ------------ | ---------------------------------------------------------------------------------------- |
+| **state**    | **corrected in 3.0.1**—the owner accepted the correction, 2027-01-01                     |
+| **reported** | found in a second reading of the published text, 2026-12-31                              |
+| **found in** | 3.0.0; the sentence stands in 2.0.3 to 3.0.0                                             |
+| **location** | `SPRITE-DESIGN-DATUM.md:628-631`—the note under the figure of the anchor tolerance table |
+| **kind**     | **false assurance**, no value involved                                                   |
+
+**What the standard says**
+
+> The table is the citable source: it is what `tools/check.mjs` cross-checks, what a reader cites by
+> line at a tag, and what a screen reader reads as cells.
+
+**What is actually wrong**
+
+`tools/check.mjs` never compared that table with anything. A changed figure in it passes every
+check.
+
+**What changes in 3.0.1**
+
+The note drops the script and says that no script compares the figure with the table, or the table
+with its measurements.
+
+---
+
+<a id="e-020"></a>
+
+### E-020 · The foot measurement cannot be worked again
+
+| field        | value                                                                                            |
+| ------------ | ------------------------------------------------------------------------------------------------ |
+| **state**    | **corrected in 3.0.1**—the owner accepted the correction, 2027-01-01                             |
+| **reported** | found in a second reading of the published text, 2026-12-31                                      |
+| **found in** | 3.0.0; the promise and the numbers stand since 1.0.0                                             |
+| **location** | `SPRITE-DESIGN-DATUM.md:566`—the heading of the foot measurement's method, and its contents line |
+| **kind**     | **overstated claim**; no number moves                                                            |
+
+**What the standard says**
+
+```
+### Method—stated so the numbers can be checked, not trusted
+```
+
+**What is actually wrong**
+
+The results per set and the way the p90 was taken were not kept. A reader can run the steps again
+and cannot work out the five ceilings or the six correlations that the document prints.
+
+**What changes in 3.0.1**
+
+The heading says that the steps can be run again, and a sentence under it says when the measurement
+was made and what was not kept. The old anchor stays.
+
+---
+
+<a id="e-021"></a>
+
+### E-021 · Three sentences of the worked example
+
+| field        | value                                                                |
+| ------------ | -------------------------------------------------------------------- |
+| **state**    | **corrected in 3.0.1**—the owner accepted the correction, 2027-01-01 |
+| **reported** | found in a second reading of the published text, 2026-12-31          |
+| **found in** | 3.0.0; all three stand since 1.0.0                                   |
+| **location** | `EXAMPLE-CONFORMANCE.md`, at the lines given in the table            |
+| **kind**     | **contradiction and unsupported claim**; no status changes           |
+
+| line     | what the example says                                    | what is wrong                                                                          | what 3.0.1 says                                                                       |
+| -------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 337      | "Our loader reads it for five of six families"           | Two other places of the record say that the loader never reads the per-frame metadata. | It never reads it: five families are exported untrimmed, and the sixth is `E2`, open. |
+| 737      | "that is the largest single line item in our P1 ceiling" | No figure in the record carries it.                                                    | The sentence is gone.                                                                 |
+| 511, 521 | "the 8 float frames", "all 8 float frames"               | The table of the example gives the float cycle 8 frames in each of four directions.    | The 8 frames of the float cycle were measured; every float frame carries the field.   |

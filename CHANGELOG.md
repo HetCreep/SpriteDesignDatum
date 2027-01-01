@@ -7,6 +7,42 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
 - **MINOR**—a rule or register entry is added; existing conforming work still conforms.
 - **PATCH**—wording, citations, corrections that do not move a value.
 
+## [3.0.1] - 2027-01-01
+
+Withdraw a check that did not exist and narrow what can be run again
+
+This version is PATCH (the list above, and `GOVERNANCE.md`, What a version bump does to a live
+conformance claim): no value moves and no rule changes meaning, so a claim against 3.0.0 survives
+untouched.
+
+What a reader of 3.0.0 could have relied on and cannot: that `tools/check.mjs` checks the anchor
+tolerance table, and that the numbers of the foot measurement can be worked again. It does not, and
+they cannot. The steps of the measurement can be run again.
+
+### Changed
+
+- The method heading of the anchor tolerance register says that the steps can be run again, not that
+  the numbers can be checked. Under it a sentence says that the measurement was made on 2026-08-11
+  and that the results per set and the way the p90 was taken were not kept. The old link still
+  lands.
+- `README.md` and the abstract of `CITATION.cff` say the same of the method: it can be run again.
+- The sentence on adding a corpus says that the first two would have to be measured again with it.
+
+### Fixed
+
+- The note under the figure of the anchor tolerance table said that `tools/check.mjs` cross-checks
+  the table. It never did. The note now says that no script compares them (`ERRATA.md`, E-019).
+- The foot measurement's heading promised numbers that can be checked (E-020). No number moves.
+- The worked example (E-021): its loader never reads the per-frame metadata; the sentence that
+  called the transparent area the largest line item of the `P1` ceiling is gone; the count of float
+  frames no longer reads as the whole animation. No status changes.
+- The worked example says "the block above" where it said "the four lines above".
+- `SOURCES.md`: S-011 is revalidated each year, not every two, and the note on the blocked host no
+  longer counts the addresses it tried.
+- `ERRATA.md`: line numbers of E-001, E-002 and E-004, and the one E-002 gives for the third
+  standing rule, are read at the tags, and the note on the reading date speaks of the first two
+  entries.
+
 ## [3.0.0] - 2026-12-30
 
 Move five choices to Layer C, change the P2 floor, align the checklist

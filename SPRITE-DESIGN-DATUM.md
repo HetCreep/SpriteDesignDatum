@@ -43,10 +43,10 @@
 
 # SPRITE DESIGN DATUM
 
-> **Version 3.0.0** · first published 2026-08-11 · © 2026 HetCreep
+> **Version 3.0.1** · first published 2026-08-11 · © 2026 HetCreep
 >
 > **Cite this at**
-> `https://github.com/HetCreep/SpriteDesignDatum/blob/v3.0.0/SPRITE-DESIGN-DATUM.md`—the file at a
+> `https://github.com/HetCreep/SpriteDesignDatum/blob/v3.0.1/SPRITE-DESIGN-DATUM.md`—the file at a
 > signed tag. Rule ids resolve as anchors there: append `#L1`, `#E3`, `#A2`. Cite the id, never the
 > heading text, and always name the version.
 >
@@ -119,7 +119,7 @@ not the heading text.
 - [Layer B—locked by the adopting project's own measurement](#layer-b-locked-by-the-adopting-project-s-own-measurement)
 - [Layer C—locked by nobody](#layer-c-locked-by-nobody)
 - [The anchor tolerance register—measured from external corpora](#the-anchor-tolerance-register-measured-from-external-corpora)
-  - [Method—stated so the numbers can be checked, not trusted](#method-stated-so-the-numbers-can-be-checked-not-trusted)
+  - [Method—stated so the steps can be run again](#method-stated-so-the-steps-can-be-run-again)
   - [Does the tolerance scale with character size?—measured, and no](#does-the-tolerance-scale-with-character-size-measured-and-no)
   - [The base](#the-base)
   - [Provenance and limits of these numbers](#provenance-and-limits-of-these-numbers)
@@ -563,7 +563,12 @@ derived by measuring an external corpus.**
 
 <a id="method-stated-so-the-numbers-can-be-checked-not-trusted"></a>
 
-### Method—stated so the numbers can be checked, not trusted
+<a id="method-stated-so-the-steps-can-be-run-again"></a>
+
+### Method—stated so the steps can be run again
+
+Measured 2026-08-11: the results per set and the way the p90 was taken were not kept, so what can be
+repeated, for the five ceilings and the six correlations below, is the steps and not the numbers.
 
 ```
 instrument      alpha threshold 8; foot band = the bottom 3.75% of character height
@@ -626,9 +631,9 @@ depicted movement     NOT absolute — a larger character's stride really does c
 <figure><picture><source srcset="assets/s2-anchor-tolerance-table-dark.svg" media="(prefers-color-scheme: dark)" /><img src="assets/s2-anchor-tolerance-table.svg" alt="Table of anchor tolerance by animation kind: pose-hold ±1px with no depicted movement (body planted), locomotion ±2px alignment with depicted movement capped at 27% of character height, action ±3px alignment with depicted movement capped at 23% of character height—the movement ceiling narrows for action rather than escalating with the alignment tolerance." /></picture></figure>
 
 _Figure—**derived from the table above**, restated visually. The table is the citable source: it is
-what `tools/check.mjs` cross-checks, what a reader cites by line at a tag, and what a screen reader
-reads as cells. **A change to the table means this figure is regenerated**; if the two ever
-disagree, the table wins._
+what a reader cites by line at a tag, and what a screen reader reads as cells. No script compares
+the figure with the table, or the table with its measurements. **A change to the table means this
+figure is regenerated**; if the two ever disagree, the table wins._
 
 Every figure is the **p90 of the external corpora**; the pixel figures are rounded up to a whole
 pixel—a share of height is not. p90 rather than max because a corpus of that size contains its own
@@ -678,8 +683,8 @@ not covered     no web-platform corpus, no commercial corpus, no 3D-rendered-to-
 ```
 
 **Two corpora is evidence, not consensus.** A third and fourth would strengthen the base and could
-move it by a pixel. The method above is written out so that adding one is a re-run, not a
-re-derivation.
+move it by a pixel. The steps above are written out so that they can be run on another corpus; the
+first two would have to be measured again with it, because their results per set were not kept.
 
 ---
 
