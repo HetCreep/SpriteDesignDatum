@@ -52,3 +52,20 @@ test('a counter that ends well and prints no count, or one short, is a FAIL and 
   const three = "for (const k of ['a', 'b', 'c']) console.log(k + ': 1')\n"
   assert.match(check({ 'tools/provenance-counts.mjs': three }).stdout, /PASS {2}provenance counts/)
 })
+
+test('a rule heading quoted in a fence, or standing in another file, defines no rule', () => {
+  const datum = '# Datum\n\n### A1 · One\n\n```\n### P1 · Quoted\n```\n\nSee P1 and L1.\n'
+  const r = check({
+    'SPRITE-DESIGN-DATUM.md': datum,
+    'EXAMPLE-CONFORMANCE.md': '### L1—our answer\n',
+  })
+  assert.match(r.stdout, /SPRITE-DESIGN-DATUM\.md:9\n\s+references P1, which no heading defines/)
+  assert.match(r.stdout, /SPRITE-DESIGN-DATUM\.md:9\n\s+references L1, which no heading defines/)
+  assert.doesNotMatch(r.stdout, /references A1/)
+})
+
+test('an empty CITATION.cff fails by name, and a repository without one does not', () => {
+  const says = /CITATION\.cff\n\s+exists but declares no "version:" field/
+  assert.match(check({ 'CITATION.cff': '' }).stdout, says)
+  assert.doesNotMatch(check().stdout, says)
+})

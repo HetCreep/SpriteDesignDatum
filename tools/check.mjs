@@ -276,7 +276,7 @@ check('version-string coupling', (fail, note) => {
   const cff = read('CITATION.cff')
   const cm = cff && /^version:\s*['"]?(\d+\.\d+\.\d+[\w.-]*)['"]?/m.exec(cff)
   if (cm) found.push({ v: cm[1], where: `CITATION.cff:${lineOfIndex(cff, cm.index)}` })
-  else if (cff) fail('CITATION.cff', 'exists but declares no "version:" field')
+  else if (cff !== null) fail('CITATION.cff', 'exists but declares no "version:" field')
 
   if (TAG) found.push({ v: TAG, where: 'argv (tag about to be cut)' })
 
@@ -304,8 +304,13 @@ check('version-string coupling', (fail, note) => {
 check('rule-id resolution', (fail, note) => {
   const docs = documents()
   const defined = new Set()
-  for (const doc of docs) {
-    for (const m of (read(doc) || '').matchAll(/^#{1,6}\s+([APLE]\d)\b/gm)) defined.add(m[1])
+  // The standard defines its rules, and only outside a fence: the worked example carries the same ids
+  // in its headings, and quotes one of the standard's, so either would stand in for a lost rule.
+  let inFence = false
+  for (const line of (read('SPRITE-DESIGN-DATUM.md') || '').split('\n')) {
+    if (/^\s*(```|~~~)/.test(line)) inFence = !inFence
+    const m = !inFence && /^#{1,6}\s+([APLE]\d)\b/.exec(line)
+    if (m) defined.add(m[1])
   }
   if (!defined.size) return fail('SPRITE-DESIGN-DATUM.md', 'no rule-defining headings found at all')
 
@@ -426,4 +431,5 @@ console.log(
     '\n\nGreen means these documents agree with each other and with the files around them.' +
     '\nIt does not mean any external claim in them is still true - see REVALIDATION.md.',
 )
-process.exit(bad ? 1 : 0)
+// Not process.exit(): that can cut a report still on its way into a pipe.
+process.exitCode = bad ? 1 : 0
