@@ -314,6 +314,9 @@ if (classNotes.length)
     `changing anything here:\n\n` +
     classNotes.map((n) => `- ${n}\n`).join('')
 
+if (lost.length)
+  out += `\n${lost.length} line(s) of \`SOURCES.md\` were not read as rows: line ${lost.join(', line ')}.\n`
+
 console.log(out)
 
 // Called on both paths, after the sweep's output, so the rows that could be watched are still
@@ -331,34 +334,34 @@ function failOnUnwatched() {
         'Those rows were not checked, so this is not a pass. Give each a URL, or mark it ' +
         'UNREACHABLE with the reason, or set its revalidate to never.',
     )
-  if (lost.length || blankUrls.length) process.exit(CANNOT_WATCH)
+  // Not process.exit(): that can cut a report still on its way into a pipe.
+  if (lost.length || blankUrls.length) process.exitCode = CANNOT_WATCH
 }
 
-if (DRY) {
-  console.log('--dry-run: REVALIDATION.md was not written.')
-  failOnUnwatched()
-  process.exit(0)
-}
-
-// Append only. A previous verdict is evidence that somebody looked on that day, and
-// deleting it destroys the only thing this register is for. So the file is added to, never written
-// again: a run that is cut, or a second run beside this one, cannot take an older sweep with it.
-if (!existsSync(REGISTER)) writeFileSync(REGISTER, '# Revalidation register\n', 'utf8')
-appendFileSync(REGISTER, '\n' + out, 'utf8')
-
-// Best effort: keep the register formatted so tools/check.mjs stays green after a sweep.
-// One command string, so the shell gets no argument array: an array with `shell: true` raises
-// DEP0190, and Windows refuses `npx.cmd` with no shell (EINVAL), so the register stayed unformatted.
-const formatted = spawnSync('npx --yes prettier@3.10.3 --write REVALIDATION.md', {
-  cwd: ROOT,
-  shell: true,
-  stdio: 'ignore',
-  timeout: 120000,
-})
-if (formatted.status !== 0)
-  console.error(
-    'REVALIDATION.md was not formatted (npx prettier did not finish). The sweep is in it.',
-  )
-
-console.log(`Appended sweep ${TODAY} to REVALIDATION.md.`)
+if (DRY) console.log('--dry-run: REVALIDATION.md was not written.')
+else record()
 failOnUnwatched()
+
+function record() {
+  // Append only. A previous verdict is evidence that somebody looked on that day, and
+  // deleting it destroys the only thing this register is for. So this script only adds to the file.
+  // The formatter below still writes it whole; git keeps every sweep that was committed.
+  if (!existsSync(REGISTER)) writeFileSync(REGISTER, '# Revalidation register\n', 'utf8')
+  appendFileSync(REGISTER, '\n' + out, 'utf8')
+
+  // Best effort: keep the register formatted so tools/check.mjs stays green after a sweep.
+  // One command string, so the shell gets no argument array: an array with `shell: true` raises
+  // DEP0190, and Windows refuses `npx.cmd` with no shell (EINVAL), so the register stayed unformatted.
+  const formatted = spawnSync('npx --yes prettier@3.10.3 --write REVALIDATION.md', {
+    cwd: ROOT,
+    shell: true,
+    stdio: 'ignore',
+    timeout: 120000,
+  })
+  if (formatted.status !== 0)
+    console.error(
+      'REVALIDATION.md was not formatted (npx prettier did not finish). The sweep is in it.',
+    )
+
+  console.log(`Appended sweep ${TODAY} to REVALIDATION.md.`)
+}

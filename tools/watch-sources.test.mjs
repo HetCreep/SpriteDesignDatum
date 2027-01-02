@@ -99,6 +99,8 @@ test('a row that lost its id is named and fails the run, never dropped from the 
   const r = run([NEVER, '|  | Example spec | 10 | SPECIFICATION | x | 1.0 | 2026-09-01 | 90d |'])
   assert.equal(r.status, CANNOT_WATCH, r.out)
   assert.match(r.stderr, /not read as rows: line 6\b/)
+  const sweep = r.out.slice(0, r.out.indexOf('--dry-run:'))
+  assert.match(sweep, /1 line\(s\) of `SOURCES\.md` were not read as rows: line 6\./)
 })
 
 test('rows cut off from their header by a stray line are named and fail the run', () => {

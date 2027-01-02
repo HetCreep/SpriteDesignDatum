@@ -304,8 +304,8 @@ check('version-string coupling', (fail, note) => {
 check('rule-id resolution', (fail, note) => {
   const docs = documents()
   const defined = new Set()
-  // The standard defines its rules, and only outside a fence: the worked example carries the same ids
-  // in its headings, and quotes one of the standard's, so either would stand in for a lost rule.
+  // The standard defines its rules, and only outside a fence: the worked example quotes P1's heading
+  // in a fence, and a plain heading with an id in any other file would stand in for a lost rule too.
   let inFence = false
   for (const line of (read('SPRITE-DESIGN-DATUM.md') || '').split('\n')) {
     if (/^\s*(```|~~~)/.test(line)) inFence = !inFence
