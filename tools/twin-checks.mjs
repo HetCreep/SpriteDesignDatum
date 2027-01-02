@@ -1,5 +1,6 @@
 // Two checks tools/check.mjs runs, kept here as pure functions so a test can feed them text.
 // Node 18+, zero dependencies. Each function returns findings as { line, msg }; an empty list is a pass.
+// `fenced`, which check 5 uses too, returns a flag for each line.
 
 // Lines of a text, CRLF or LF, without a leading byte-order mark or the trailing empty line a final
 // newline leaves.

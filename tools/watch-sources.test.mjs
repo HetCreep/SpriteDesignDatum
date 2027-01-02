@@ -1,4 +1,4 @@
-// Tests for watch-sources.mjs. Node 18+, zero dependencies: node --test tools/watch-sources.test.mjs
+// Tests for watch-sources.mjs. Node 18.18+ (--import), zero dependencies: node --test tools/watch-sources.test.mjs
 //
 // The watch is a script, not a module, and it finds SOURCES.md relative to its own file. So
 // each case copies the script into a fresh temporary repository with a fixture SOURCES.md and runs
