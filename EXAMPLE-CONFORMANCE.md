@@ -14,7 +14,8 @@ standard knows they owe a record and has never seen the thing they owe.
 rule. Every rule is referred to by its id; the rule text lives in the standard, once. Each answer
 heading below links to that rule's own anchor, which is what the anchors are for—a record cites the
 id, never the heading text, so the link survives a rewording. If this file and the standard ever
-disagree, the standard is right and this file is a defect.
+disagree, the standard is right and this file is a defect. It answers v2.0.3 (`record against`,
+below). Where a later edition files a value elsewhere, follow that edition.
 
 ---
 
@@ -265,7 +266,8 @@ where it came from       MEASURED-LIVE: the web build was run on a 4 GB-RAM Chro
                          lowest declared target, with eight browser tabs open. Above roughly
                          9 MiB of decoded texture we saw first-load stutter on that machine.
                          8 MiB is that observation with a margin, not a derived figure.
-headroom                 3.84 MiB of 8 MiB — 48% used
+headroom                 3.84 MiB of 8 MiB — 48% used by the formula; packed sheets take more
+                         (note 2)
 ```
 
 **Two honest notes on this number, because both would otherwise mislead.**
@@ -298,6 +300,7 @@ desktop   1920 x 1080 window -> 1920/480 = 4x                      integer
           2560 x 1440 window -> 2560/480 = 5.333x                  NOT integer
 campfire  fixed camera, no depth ramp. The scale factor has one value, not a range, so
           "compute at the end of the range that demands most pixels" collapses to that value.
+          That value is not in this record, so the campfire's floor cannot be worked from it.
 ```
 
 Read literally, the comparison "required device pixels vs source width" fails for us at every scale:
@@ -696,21 +699,21 @@ Every row answered. Most do not bind us, and saying so is the answer.
 quoted as specification by anyone, including us.** Most are Layer C; where a row also sits at Layer
 B, that row and the Layer B slots below say so. That sentence is the reason the section exists.
 
-| quantity nobody locks                  | Lanternfall's value                                                                                                                                                                                                                   |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Per-frame anchor consistency           | not Layer C for us—the standard recovered it by measuring external corpora. Our numbers are in the anchor tolerance register above                                                                                                    |
-| Anchor tolerance in general            | same                                                                                                                                                                                                                                  |
-| Frame count per direction              | idle 4 · walk 8 · slash 6 · float 8 · burst 5 · slam 7 · run 8 · bite 3 · merchant idle 6 · villager walk 6. Four directions everywhere. Chosen by the artist for feel. No external source, none sought                               |
-| Direction-to-index mapping             | `0 = south (toward camera) · 1 = west · 2 = north · 3 = east`. This is the order our Aseprite tags happen to sit in. Nothing external bounds it. Getting it wrong produces no error—the character simply faces the wrong way, forever |
-| Filename templates                     | `{family}_{set}_{dir}_{frame:02}.png`. A private contract between our artist and our loader                                                                                                                                           |
-| Playback cadence                       | idle 200 ms/frame (0.8 s cycle; `merchant` 1.2 s) · walk 100 ms (0.8 s; `villager` 0.6 s) · slash 60 ms (0.36 s). Feel-tuning. Changing these changes how the game feels and violates nothing                                         |
-| Component box geometry and margins     | party-panel portrait box 64 × 64 · in-frame margin under the `hero`'s feet 3 px, headroom 7 px (3 + 54 + 7 = 64)                                                                                                                      |
-| Cache lifetime for shipped assets      | content-hashed asset URLs at `max-age=31536000, immutable` (365 days); the HTML entry point at `no-cache`. A function of our deploy cadence, nothing else                                                                             |
-| Art payload budget                     | **6 MB** compressed. Derived from a 3 s first-load target on a 20 Mbit/s link = 2.5 MB/s × 3 s = 7.5 MB, minus headroom. Shipped art at `c41e0b7` is **1.8 MB** on disk                                                               |
-| Image format choice                    | PNG on both targets                                                                                                                                                                                                                   |
-| Acceptability of a RAM ceiling         | **8 MiB** decoded. See `P1`—an observation on one Chromebook plus a margin, not a derivation                                                                                                                                          |
-| Every frame of one set shares a canvas | **we require it—as our own stricter choice.** See below                                                                                                                                                                               |
-| Device-fleet format support            | **excluded** with `A3` and `L4`. Telemetry that moves monthly; we will re-check at port-decision time and will not carry a number forward                                                                                             |
+| quantity nobody locks                  | Lanternfall's value                                                                                                                                                                                                                                                                                                 |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Per-frame anchor consistency           | not Layer C for us—the standard recovered it by measuring external corpora. Our numbers are in the anchor tolerance register above                                                                                                                                                                                  |
+| Anchor tolerance in general            | same                                                                                                                                                                                                                                                                                                                |
+| Frame count per direction              | idle 4 · walk 8 · slash 6 · float 8 · burst 5 · slam 7 · run 8 · bite 3 · merchant idle 6 · villager walk 6. Four directions everywhere. Chosen by the artist for feel. No external source, none sought                                                                                                             |
+| Direction-to-index mapping             | `0 = south (toward camera) · 1 = west · 2 = north · 3 = east`. This is the order our Aseprite tags happen to sit in. Nothing external bounds it. Getting it wrong produces no error—the character simply faces the wrong way, forever                                                                               |
+| Filename templates                     | `{family}_{set}_{dir}_{frame:02}.png`. A private contract between our artist and our loader                                                                                                                                                                                                                         |
+| Playback cadence                       | idle 200 ms/frame (0.8 s cycle; `merchant` 1.2 s) · walk 100 ms (0.8 s; `villager` 0.6 s) · slash 60 ms (0.36 s). Feel-tuning. Changing these changes how the game feels and violates nothing. Not filled in here: the cadence of float, burst, slam, run and bite, the sampling stride and the movement constants. |
+| Component box geometry and margins     | party-panel portrait box 64 × 64 · in-frame margin under the `hero`'s feet 3 px, headroom 7 px (3 + 54 + 7 = 64)                                                                                                                                                                                                    |
+| Cache lifetime for shipped assets      | content-hashed asset URLs at `max-age=31536000, immutable` (365 days); the HTML entry point at `no-cache`. A function of our deploy cadence, nothing else                                                                                                                                                           |
+| Art payload budget                     | **6 MB** compressed. Derived from a 3 s first-load target on a 20 Mbit/s link = 2.5 MB/s × 3 s = 7.5 MB, minus headroom. Shipped art at `c41e0b7` is **1.8 MB** on disk                                                                                                                                             |
+| Image format choice                    | PNG on both targets                                                                                                                                                                                                                                                                                                 |
+| Acceptability of a RAM ceiling         | **8 MiB** decoded. See `P1`—an observation on one Chromebook plus a margin, not a derivation                                                                                                                                                                                                                        |
+| Every frame of one set shares a canvas | **we require it—as our own stricter choice.** See below                                                                                                                                                                                                                                                             |
+| Device-fleet format support            | **excluded** with `A3` and `L4`. Telemetry that moves monthly; we will re-check at port-decision time and will not carry a number forward                                                                                                                                                                           |
 
 > The 1.8 MB on disk and the 4,022,272 B decode ceiling measure different things and are not
 > comparable. PNG compresses sprite art heavily; the GPU receives none of that compression. A record

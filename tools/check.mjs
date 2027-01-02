@@ -18,8 +18,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const TAG = (process.argv[2] || '').replace(/^v/, '')
 
-// Checks 7 and 8 live in tools/twin-checks.mjs. It is loaded here, not by a static import, so a
-// missing or broken file is reported as a FAIL by those two checks instead of stopping the run.
+// Checks 7 and 8, and the fence reader of check 5, live in tools/twin-checks.mjs. It is loaded here,
+// not by a static import, so a missing or broken file is reported as a FAIL by those three checks
+// instead of stopping the run.
 const twin = await import(pathToFileURL(join(ROOT, 'tools/twin-checks.mjs')).href).catch((err) => ({
   loadError: err?.message || String(err),
 }))
@@ -242,7 +243,12 @@ check('provenance counts', (fail, note) => {
     .map((s) => s.trim())
     .filter(Boolean)
   const fails = lines.filter((l) => l.startsWith('FAIL '))
-  if (r.status === 0 && !fails.length) return note(lines.join(', '))
+  if (r.status === 0 && !fails.length) {
+    // An exit of 0 with no count behind it is a tool that did not count.
+    const counts = lines.filter((l) => /: \d+$/.test(l))
+    if (counts.length !== 3) return fail(tool, `printed ${counts.length} of its 3 counts`)
+    return note(lines.join(', '))
+  }
   for (const l of fails) fail(tool, l.slice(5))
   if (!fails.length)
     fail(tool, `exited ${r.status}: ${`${r.stderr || ''}`.trim().split('\n').slice(-1)[0]}`)
@@ -271,7 +277,7 @@ check('version-string coupling', (fail, note) => {
   const cff = read('CITATION.cff')
   const cm = cff && /^version:\s*['"]?(\d+\.\d+\.\d+[\w.-]*)['"]?/m.exec(cff)
   if (cm) found.push({ v: cm[1], where: `CITATION.cff:${lineOfIndex(cff, cm.index)}` })
-  else if (cff) fail('CITATION.cff', 'exists but declares no "version:" field')
+  else if (cff !== null) fail('CITATION.cff', 'exists but declares no "version:" field')
 
   if (TAG) found.push({ v: TAG, where: 'argv (tag about to be cut)' })
 
@@ -299,9 +305,16 @@ check('version-string coupling', (fail, note) => {
 check('rule-id resolution', (fail, note) => {
   const docs = documents()
   const defined = new Set()
-  for (const doc of docs) {
-    for (const m of (read(doc) || '').matchAll(/^#{1,6}\s+([APLE]\d)\b/gm)) defined.add(m[1])
-  }
+  // The standard defines its rules, and only outside a fence: the worked example quotes P1's heading
+  // in a fence, and a plain heading with an id in any other file would stand in for a lost rule too.
+  if (twin.loadError)
+    return fail('tools/twin-checks.mjs', `could not load, NOT checked (${twin.loadError})`)
+  const standard = (read('SPRITE-DESIGN-DATUM.md') || '').split(/\r?\n/)
+  const inFence = twin.fenced(standard)
+  standard.forEach((line, i) => {
+    const m = !inFence[i] && /^#{1,6}\s+([APLE]\d)\b/.exec(line)
+    if (m) defined.add(m[1])
+  })
   if (!defined.size) return fail('SPRITE-DESIGN-DATUM.md', 'no rule-defining headings found at all')
 
   let refs = 0
@@ -421,4 +434,5 @@ console.log(
     '\n\nGreen means these documents agree with each other and with the files around them.' +
     '\nIt does not mean any external claim in them is still true - see REVALIDATION.md.',
 )
-process.exit(bad ? 1 : 0)
+// Not process.exit(): that can cut a report still on its way into a pipe.
+process.exitCode = bad ? 1 : 0
