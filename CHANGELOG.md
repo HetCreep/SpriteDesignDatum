@@ -7,6 +7,31 @@ Versions follow [Semantic Versioning](https://semver.org/) applied to a standard
 - **MINOR**—a rule or register entry is added; existing conforming work still conforms.
 - **PATCH**—wording, citations, corrections that do not move a value.
 
+## [Unreleased]
+
+Sharpen the worked example and stop the scripts passing what they did not check
+
+No rule, no value and no status of the example changes.
+
+### Changed
+
+- The worked example says near its top that it answers v2.0.3, and that a later edition is followed
+  where it files a value elsewhere. The headroom line under `P1` says that 48% is by the formula and
+  that packed sheets take more. The alignment sentence speaks of the eleven sets that were measured.
+  The transparent share of the `hero`'s idle frames is called computed, and is the part outside the
+  bounding box. The shared-canvas row says that reading the JSON closes `E2` and not that row. The
+  cadence row and the campfire's line name what the record leaves out.
+- `tools/watch-sources.mjs`: a row with no id, or cut off from its header, is named and fails the
+  run, where before it left the sweep and its count together. A pipe written `\|` stays in its cell.
+  A change of scheme counts as a move. The register is only added to, and a formatter that did not
+  finish is said.
+- `tools/check.mjs`: a rule is defined by its heading in the standard, outside a fence, where before
+  a heading of the worked example, or one quoted in a fence there, would have stood in for a lost
+  rule. An empty `CITATION.cff` fails. The provenance counter passes only when it prints its three
+  counts. A piped report is written out before the process ends.
+- `.coderabbit.yaml`: two sentences say what the repository does, that a correction ships in the
+  next version of the corrected file and that a contents link reads as its heading.
+
 ## [3.0.1] - 2027-01-01
 
 Withdraw a check that did not exist and narrow what can be run again
