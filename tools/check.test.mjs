@@ -20,7 +20,8 @@ function check(files = {}) {
   const root = mkdtempSync(join(tmpdir(), 'check-test-'))
   try {
     mkdirSync(join(root, 'tools'))
-    copyFileSync(join(HERE, 'check.mjs'), join(root, 'tools', 'check.mjs'))
+    for (const name of ['check.mjs', 'twin-checks.mjs'])
+      copyFileSync(join(HERE, name), join(root, 'tools', name))
     writeFileSync(join(root, 'a;echo hit;.md'), '# a\n')
     for (const [name, text] of Object.entries(files)) writeFileSync(join(root, name), text)
     execFileSync('git', ['init', '-q'], { cwd: root, timeout: 30000, env })
@@ -61,6 +62,13 @@ test('a rule heading quoted in a fence, or standing in another file, defines no 
   })
   assert.match(r.stdout, /SPRITE-DESIGN-DATUM\.md:9\n\s+references P1, which no heading defines/)
   assert.match(r.stdout, /SPRITE-DESIGN-DATUM\.md:9\n\s+references L1, which no heading defines/)
+  assert.doesNotMatch(r.stdout, /references A1/)
+})
+
+test('a shorter fence inside a longer one does not end it, so a rule after it is still defined', () => {
+  const datum = '# Datum\n\n````\n```\n### P1 · Quoted\n````\n\n### A1 · One\n\nSee A1 and P1.\n'
+  const r = check({ 'SPRITE-DESIGN-DATUM.md': datum })
+  assert.match(r.stdout, /SPRITE-DESIGN-DATUM\.md:10\n\s+references P1, which no heading defines/)
   assert.doesNotMatch(r.stdout, /references A1/)
 })
 

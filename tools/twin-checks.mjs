@@ -21,7 +21,7 @@ function opener(line) {
 // Fenced code blocks, as CommonMark reads them: a fence opens on three or more backticks or tildes
 // (indented at most three spaces) and closes only on a line of the same character, at least as long,
 // with nothing after it but spaces. Returns, per line, whether it is part of a fence.
-function fenced(lines) {
+export function fenced(lines) {
   const out = []
   let open = null
   for (const l of lines) {

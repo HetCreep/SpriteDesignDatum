@@ -149,6 +149,7 @@ function dueDate(accessed, revalidate) {
 const rows = parseRows(readFileSync(SOURCES, 'utf8'))
 if (!rows.length) {
   console.error('SOURCES.md exists but holds no parseable locator rows. Nothing was checked.')
+  if (lost.length) console.error(`Lines not read as rows: line ${lost.join(', line ')}.`)
   console.error('')
   console.error('This script reads the first markdown table whose header row contains a cell')
   console.error('named "id". If the locator table was reshaped, reconcile the header with the')
@@ -349,7 +350,8 @@ function record() {
   if (!existsSync(REGISTER)) writeFileSync(REGISTER, '# Revalidation register\n', 'utf8')
   appendFileSync(REGISTER, '\n' + out, 'utf8')
 
-  // Best effort: keep the register formatted so tools/check.mjs stays green after a sweep.
+  // Best effort: keep the register formatted so tools/check.mjs stays green after a sweep. A formatter
+  // that did not finish is said and does not fail the run: a failing exit means a source nobody looked at.
   // One command string, so the shell gets no argument array: an array with `shell: true` raises
   // DEP0190, and Windows refuses `npx.cmd` with no shell (EINVAL), so the register stayed unformatted.
   const formatted = spawnSync('npx --yes prettier@3.10.3 --write REVALIDATION.md', {

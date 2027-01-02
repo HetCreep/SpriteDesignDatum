@@ -18,8 +18,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const TAG = (process.argv[2] || '').replace(/^v/, '')
 
-// Checks 7 and 8 live in tools/twin-checks.mjs. It is loaded here, not by a static import, so a
-// missing or broken file is reported as a FAIL by those two checks instead of stopping the run.
+// Checks 7 and 8, and the fence reader of check 5, live in tools/twin-checks.mjs. It is loaded here,
+// not by a static import, so a missing or broken file is reported as a FAIL by those three checks
+// instead of stopping the run.
 const twin = await import(pathToFileURL(join(ROOT, 'tools/twin-checks.mjs')).href).catch((err) => ({
   loadError: err?.message || String(err),
 }))
@@ -306,12 +307,14 @@ check('rule-id resolution', (fail, note) => {
   const defined = new Set()
   // The standard defines its rules, and only outside a fence: the worked example quotes P1's heading
   // in a fence, and a plain heading with an id in any other file would stand in for a lost rule too.
-  let inFence = false
-  for (const line of (read('SPRITE-DESIGN-DATUM.md') || '').split('\n')) {
-    if (/^\s*(```|~~~)/.test(line)) inFence = !inFence
-    const m = !inFence && /^#{1,6}\s+([APLE]\d)\b/.exec(line)
+  if (twin.loadError)
+    return fail('tools/twin-checks.mjs', `could not load, NOT checked (${twin.loadError})`)
+  const standard = (read('SPRITE-DESIGN-DATUM.md') || '').split(/\r?\n/)
+  const inFence = twin.fenced(standard)
+  standard.forEach((line, i) => {
+    const m = !inFence[i] && /^#{1,6}\s+([APLE]\d)\b/.exec(line)
     if (m) defined.add(m[1])
-  }
+  })
   if (!defined.size) return fail('SPRITE-DESIGN-DATUM.md', 'no rule-defining headings found at all')
 
   let refs = 0

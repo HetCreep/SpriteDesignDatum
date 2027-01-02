@@ -109,6 +109,12 @@ test('rows cut off from their header by a stray line are named and fail the run'
   assert.match(r.stderr, /not read as rows: line 8\b/)
 })
 
+test('a table whose only row lost its id names the line, and does not say only that it holds no row', () => {
+  const r = run(['|  | Example spec | 10 | SPECIFICATION | x | 1.0 | 2026-09-01 | 90d |'])
+  assert.equal(r.status, CANNOT_WATCH, r.out)
+  assert.match(r.stderr, /not read as rows: line 5\b/)
+})
+
 test('an escaped pipe in a cell stays in its cell, so the columns after it do not shift', () => {
   const r = run([NEVER.replace('Example corpus', 'one \\| other')])
   assert.equal(r.status, 0, r.out)
