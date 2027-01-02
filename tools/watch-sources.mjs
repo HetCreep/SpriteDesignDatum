@@ -19,7 +19,7 @@
 //   reachable / moved / dead        what this script can observe   (machine)
 //   held / moved / unreachable      what a re-read concludes       (human)
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync, appendFileSync, existsSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -65,15 +65,20 @@ if (!existsSync(SOURCES)) {
 // --- parse the locator table -----------------------------------------------
 // Schema: | id | cited as | line | class | url | version | accessed | revalidate |
 // Read by column NAME, not position, so a later column insertion does not silently
-// shift every field by one.
+// shift every field by one. A pipe written \| belongs to its cell.
 
 const cells = (line) =>
   line
     .trim()
     .replace(/^\|/, '')
-    .replace(/\|$/, '')
-    .split('|')
-    .map((s) => s.trim())
+    .replace(/(?<!\\)\|$/, '')
+    .split(/(?<!\\)\|/)
+    .map((s) => s.trim().replace(/\\\|/g, '|'))
+
+// Lines that look like a locator row and were not read as one: a row of the table with no id, or an
+// id with no header above it (a stray line cuts a table in two). Left unsaid, such a source would
+// leave the sweep and its count together, and the run would still be green.
+const lost = []
 
 function parseRows(src) {
   const lines = src.split('\n')
@@ -89,11 +94,13 @@ function parseRows(src) {
     if (/^:?-{2,}:?$/.test(c[0])) continue // the |---|---| separator
     if (!cols) {
       if (c.map((h) => h.toLowerCase()).includes('id')) cols = c.map((h) => h.toLowerCase())
+      else if (/^S-\d+$/.test(c[0])) lost.push(i + 1)
       continue
     }
     const row = { line: i + 1 }
     cols.forEach((name, j) => (row[name] = c[j] ?? ''))
     if (row.id) rows.push(row)
+    else lost.push(i + 1)
   }
   return rows
 }
@@ -109,8 +116,8 @@ const urlOf = (cell) => (/(https?:\/\/[^\s)\]>`]+)/.exec(cell || '') || [])[1] |
 // comparison files a locale bounce as a finding — every month, forever, on rows nothing is wrong
 // with. That is how a report teaches people to stop reading it.
 //
-// Same origin and same path, differing only in query or fragment, is the same document. A changed
-// path is a real move and still reports. Deliberately narrow: it does not try to strip locale
+// Same origin and same path, differing only in query, fragment or a trailing slash, is the same
+// document. A changed path or scheme is a real move and still reports. Deliberately narrow: it does not try to strip locale
 // SEGMENTS (`/en-us/`), because a path is where a real move shows up and guessing which segments
 // are decorative would start hiding the thing this exists to catch.
 function sameDocument(from, to) {
@@ -118,7 +125,7 @@ function sameDocument(from, to) {
     const a = new URL(from)
     const b = new URL(to)
     const strip = (p) => p.replace(/\/+$/, '')
-    return a.host === b.host && strip(a.pathname) === strip(b.pathname)
+    return a.origin === b.origin && strip(a.pathname) === strip(b.pathname)
   } catch {
     return false
   }
@@ -311,36 +318,47 @@ console.log(out)
 
 // Called on both paths, after the sweep's output, so the rows that could be watched are still
 // reported (and, without --dry-run, still recorded) before the run fails.
-function failOnBlankUrls() {
-  if (!blankUrls.length) return
-  console.error(
-    `${blankUrls.length} row(s) revalidate but carry no URL: ${blankUrls.join(', ')}. ` +
-      'Those rows were not checked, so this is not a pass. Give each a URL, or mark it ' +
-      'UNREACHABLE with the reason, or set its revalidate to never.',
-  )
-  process.exit(CANNOT_WATCH)
+function failOnUnwatched() {
+  if (lost.length)
+    console.error(
+      `SOURCES.md holds ${lost.length} line(s) not read as rows: line ${lost.join(', line ')}. ` +
+        'Those sources were not checked, so this is not a pass. Give each row its id, and keep a ' +
+        'table together under its header.',
+    )
+  if (blankUrls.length)
+    console.error(
+      `${blankUrls.length} row(s) revalidate but carry no URL: ${blankUrls.join(', ')}. ` +
+        'Those rows were not checked, so this is not a pass. Give each a URL, or mark it ' +
+        'UNREACHABLE with the reason, or set its revalidate to never.',
+    )
+  if (lost.length || blankUrls.length) process.exit(CANNOT_WATCH)
 }
 
 if (DRY) {
   console.log('--dry-run: REVALIDATION.md was not written.')
-  failOnBlankUrls()
+  failOnUnwatched()
   process.exit(0)
 }
 
 // Append only. A previous verdict is evidence that somebody looked on that day, and
-// deleting it destroys the only thing this register is for.
-const prior = existsSync(REGISTER) ? readFileSync(REGISTER, 'utf8') : '# Revalidation register\n'
-writeFileSync(REGISTER, prior.replace(/\s*$/, '\n') + out, 'utf8')
+// deleting it destroys the only thing this register is for. So the file is added to, never written
+// again: a run that is cut, or a second run beside this one, cannot take an older sweep with it.
+if (!existsSync(REGISTER)) writeFileSync(REGISTER, '# Revalidation register\n', 'utf8')
+appendFileSync(REGISTER, '\n' + out, 'utf8')
 
 // Best effort: keep the register formatted so tools/check.mjs stays green after a sweep.
 // One command string, so the shell gets no argument array: an array with `shell: true` raises
 // DEP0190, and Windows refuses `npx.cmd` with no shell (EINVAL), so the register stayed unformatted.
-spawnSync('npx --yes prettier@3.10.3 --write REVALIDATION.md', {
+const formatted = spawnSync('npx --yes prettier@3.10.3 --write REVALIDATION.md', {
   cwd: ROOT,
   shell: true,
   stdio: 'ignore',
   timeout: 120000,
 })
+if (formatted.status !== 0)
+  console.error(
+    'REVALIDATION.md was not formatted (npx prettier did not finish). The sweep is in it.',
+  )
 
 console.log(`Appended sweep ${TODAY} to REVALIDATION.md.`)
-failOnBlankUrls()
+failOnUnwatched()

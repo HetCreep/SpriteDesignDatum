@@ -242,7 +242,12 @@ check('provenance counts', (fail, note) => {
     .map((s) => s.trim())
     .filter(Boolean)
   const fails = lines.filter((l) => l.startsWith('FAIL '))
-  if (r.status === 0 && !fails.length) return note(lines.join(', '))
+  if (r.status === 0 && !fails.length) {
+    // An exit of 0 with no count behind it is a tool that did not count.
+    const counts = lines.filter((l) => /: \d+$/.test(l))
+    if (counts.length !== 3) return fail(tool, `printed ${counts.length} of its 3 counts`)
+    return note(lines.join(', '))
+  }
   for (const l of fails) fail(tool, l.slice(5))
   if (!fails.length)
     fail(tool, `exited ${r.status}: ${`${r.stderr || ''}`.trim().split('\n').slice(-1)[0]}`)
