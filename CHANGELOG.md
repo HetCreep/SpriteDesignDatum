@@ -17,18 +17,17 @@ No rule, no value and no status of the example changes.
 
 - The worked example says near its top that it answers v2.0.3, and that a later edition is followed
   where it files a value elsewhere. The headroom line under `P1` says that 48% is by the formula and
-  that packed sheets take more. The alignment sentence speaks of the eleven sets that were measured.
-  The transparent share of the `hero`'s idle frames is called computed, and is the part outside the
-  bounding box. The shared-canvas row says that reading the JSON closes `E2` and not that row. The
-  cadence row and the campfire's line name what the record leaves out.
+  that packed sheets take more. The cadence row and the campfire's line name what the record leaves
+  out.
 - `tools/watch-sources.mjs`: a row with no id, or cut off from its header, is named and fails the
   run, where before it left the sweep and its count together. A pipe written `\|` stays in its cell.
-  A change of scheme counts as a move. The register is only added to, and a formatter that did not
-  finish is said.
+  A change of scheme counts as a move. The script itself only adds to the register, and it says so
+  when the formatter that follows did not finish. A piped report is written out before the process
+  ends.
 - `tools/check.mjs`: a rule is defined by its heading in the standard, outside a fence, where before
-  a heading of the worked example, or one quoted in a fence there, would have stood in for a lost
-  rule. An empty `CITATION.cff` fails. The provenance counter passes only when it prints its three
-  counts. A piped report is written out before the process ends.
+  the heading of `P1` that the worked example quotes in a fence would have stood in for a lost one.
+  An empty `CITATION.cff` fails. The provenance counter passes only when it prints its three counts.
+  A piped report is written out before the process ends.
 - `.coderabbit.yaml`: two sentences say what the repository does, that a correction ships in the
   next version of the corrected file and that a contents link reads as its heading.
 

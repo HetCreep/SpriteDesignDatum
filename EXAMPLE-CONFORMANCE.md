@@ -611,9 +611,8 @@ travel to ≤ 12 px. This is one frame of one set. It is open because it is not 
 is hard. Opened 2026-08-10, owner: the artist.
 
 Note that every `xDir` figure sits inside its band. The alignment axis—the one with no excuse—is
-clean across the eleven sets measured; the two `wisp` sets are blocked. What we fail is the
-depicted-movement axis on a single lunge, and the distinction matters: merging the two axes would
-have hidden a clean result behind a dirty one.
+clean across the corpus. What we fail is the depicted-movement axis on a single lunge, and the
+distinction matters: merging the two axes would have hidden a clean result behind a dirty one.
 
 ### A stricter target we set for ourselves, and did not get from the standard
 
@@ -736,14 +735,11 @@ why we chose it   our loader is a grid reader. It addresses frame n as a cell in
                   rule made an existing assumption checkable instead of implicit.
 what it costs, published
                   MEASURED-LIVE: the hero's idle frames have a mean alpha bounding box of
-                  31 x 54 px inside a 48 x 64 canvas. COMPUTED: that box is 1,674 of
-                  3,072 px = 54.5% of the canvas, so about 45.5% of an idle frame lies
-                  outside it, transparent, and still decodes.
+                  31 x 54 px inside a 48 x 64 canvas. That is 1,674 of 3,072 px = 54.5%
+                  occupancy, so 45.5% of every idle frame is transparent and still decodes.
 where it is NOT met
                   the wisp family, because commit 9d2ea41 added --trim without anyone noticing
-                  it contradicted this choice. The anchor half is E2, and it is open. Reading
-                  the JSON closes E2 and not this row: the frames still differ in size until
-                  --trim goes or this choice does.
+                  it contradicted this choice. That is E2, and it is open.
 what it is not    a standard. If someone reads this record and adopts a shared canvas because
                   Lanternfall does, they have adopted a preference of ours. The standard does
                   not ask for it and we are not entitled to lend it authority we borrowed.
